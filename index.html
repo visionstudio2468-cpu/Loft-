@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ISLAM SAEID PHOTOGRAPHY - نظام إدارة الحجوزات</title>
+    <title>DEGO OWAYS PHOTOGRAPHY - نظام إدارة الحجوزات</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -18,9 +18,9 @@
             --border-subtle: #3a3b3c;
             --text-primary: #e4e6eb;
             --text-secondary: #b0b3b8;
-            --accent-dark: #3f6212;
-            --accent-rich: #4d7c0f;
-            --accent-bright: #a3e635;
+            --crimson-dark: #991b1b;
+            --crimson-rich: #b91c1c;
+            --crimson-bright: #ef4444;
         }
 
         * {
@@ -85,8 +85,8 @@
         }
 
         .fb-input:focus {
-            border-color: #4d7c0f;
-            box-shadow: 0 0 0 2px rgba(77, 124, 15, 0.25);
+            border-color: #b91c1c;
+            box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.25);
         }
 
         .fb-input::placeholder {
@@ -119,13 +119,13 @@
 
         /* Upcoming Alert Bar Animation */
         @keyframes softAlertPulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.28); }
-            50% { box-shadow: 0 0 0 4px rgba(163, 230, 53, 0); }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.25); }
+            50% { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0); }
         }
 
-        .alert-olive-bar {
-            background: linear-gradient(135deg, rgba(63, 98, 18, 0.55), rgba(20, 26, 12, 0.78));
-            border: 1px solid rgba(163, 230, 53, 0.55);
+        .alert-crimson-bar {
+            background: linear-gradient(135deg, rgba(127, 29, 29, 0.42), rgba(69, 10, 10, 0.55));
+            border: 1px solid rgba(239, 68, 68, 0.5);
             animation: softAlertPulse 2.8s infinite;
         }
 
@@ -139,11 +139,11 @@
         }
     </style>
 </head>
-<body class="antialiased selection:bg-[#4d7c0f] selection:text-white">
+<body class="antialiased selection:bg-[#b91c1c] selection:text-white">
 
     <!-- Toast Notification Banner -->
-    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 translate-y-3 px-4 py-2.5 rounded-xl bg-[#242526] border border-[#a3e635]/60 text-white text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-2 max-w-[92vw]">
-        <span id="toastIcon" class="text-[#a3e635]">●</span>
+    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 translate-y-3 px-4 py-2.5 rounded-xl bg-[#242526] border border-[#ef4444]/60 text-white text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-2 max-w-[92vw]">
+        <span id="toastIcon" class="text-[#ef4444]">●</span>
         <span id="toastMsg">تم الحفظ بنجاح</span>
     </div>
 
@@ -153,20 +153,26 @@
         <!-- TOP BAR -->
         <header class="mb-2.5 px-1"></header>
 
-        <!-- CENTERED DARK CARD WITH CIRCULAR BLACK EMBLEM & WHITE TEXT -->
+        <!-- CENTERED DARK CARD WITH CIRCULAR WHITE EMBLEM -->
         <section class="fb-card overflow-hidden mb-3">
             <div class="h-16 sm:h-20 w-full relative overflow-hidden"
-                style="background: radial-gradient(circle at 50% 0%, rgba(77, 124, 15, 0.34), rgba(11, 13, 14, 0.96) 75%);">
+                style="background: radial-gradient(circle at 50% 0%, rgba(185, 28, 28, 0.32), rgba(11, 13, 14, 0.96) 75%);">
                 <div class="absolute inset-0 opacity-20"
                     style="background-image: linear-gradient(to right, #3a3b3c 1px, transparent 1px), linear-gradient(to bottom, #3a3b3c 1px, transparent 1px); background-size: 22px 22px;"></div>
+                <button type="button" id="groomTopBackToMainBtn"
+                    aria-label="Back to main view"
+                    class="hidden group fixed top-2.5 left-2.5 z-40 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#18191a]/90 hover:bg-[#242526] border border-[#3a3b3c] hover:border-[#ef4444]/70 text-[#e4e6eb] hover:text-white text-[9px] font-en font-bold tracking-wider uppercase shadow-md backdrop-blur-sm transition-all duration-150 active:scale-[0.96]">
+                    <span class="text-[10px] leading-none text-[#ef4444] transition-transform duration-150 group-hover:-translate-x-0.5" aria-hidden="true">←</span>
+                    <span>BACK</span>
+                </button>
             </div>
 
             <div class="px-4 pb-5 -mt-12 sm:-mt-14 relative flex flex-col items-center text-center">
-                <div class="w-[136px] h-[136px] sm:w-[144px] sm:h-[144px] rounded-full bg-[#000000] border-2 border-[#3a3b3c] shadow-2xl flex items-center justify-center p-2 overflow-hidden" title="ISLAM SAEID PHOTOGRAPHY">
-                    <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ISLAM SAEID PHOTOGRAPHY">
-                        <circle cx="120" cy="120" r="118" fill="#000000"/>
-                        <text x="120" y="114" text-anchor="middle" fill="#ffffff" font-family="'Montserrat', Arial, sans-serif" font-size="22" font-weight="900" letter-spacing="0.5">ISLAM SAEID</text>
-                        <text x="120" y="140" text-anchor="middle" fill="#ffffff" font-family="'Montserrat', Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="2">PHOTOGRAPHY</text>
+                <div class="w-[136px] h-[136px] sm:w-[144px] sm:h-[144px] rounded-full bg-white border-2 border-[#3a3b3c] shadow-2xl flex items-center justify-center p-2 overflow-hidden" title="DEGO OWAYS - WEDDING POTOGRAPHY">
+                    <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DEGO OWAYS WEDDING POTOGRAPHY">
+                        <circle cx="120" cy="120" r="118" fill="#ffffff"/>
+                        <text x="120" y="114" text-anchor="middle" fill="#5f5f5f" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="400" letter-spacing="1.8">DEGO OWAYS</text>
+                        <text x="120" y="138" text-anchor="middle" fill="#5f5f5f" font-family="Georgia, 'Times New Roman', serif" font-size="10.8" font-weight="400" letter-spacing="1.2">WEDDING POTOGRAPHY</text>
                     </svg>
                 </div>
             </div>
@@ -178,30 +184,27 @@
         <main id="adminDashboardView">
 
             <!-- ULTRA-SLIM (~0.5 CM) DAY-BASED UPCOMING BOOKINGS ALERT BANNER -->
-            <div id="upcomingAlertBanner" class="hidden alert-olive-bar rounded-lg px-2 py-0.5 mb-2">
+            <div id="upcomingAlertBanner" class="hidden alert-crimson-bar rounded-lg px-2 py-0.5 mb-2">
                 <div class="flex items-center justify-between gap-1.5 min-h-[19px] max-h-[22px]">
                     <div id="upcomingAlertPhrasesBar" class="flex items-center gap-1 min-w-0 flex-1 overflow-x-auto"></div>
                     <div class="flex items-center gap-1 shrink-0">
                         <button type="button" id="bellMuteToggleBtn"
-                            class="inline-flex items-center justify-center w-4 h-4 rounded bg-[#18191a]/90 hover:bg-[#242526] border border-[#a3e635]/40 text-[9px] leading-none transition cursor-pointer"
+                            class="inline-flex items-center justify-center w-4 h-4 rounded bg-[#18191a]/90 hover:bg-[#242526] border border-[#ef4444]/40 text-[9px] leading-none transition cursor-pointer"
                             aria-label="كتم أو تفعيل الصوت"
                             title="كتم / تفعيل الصوت">🔔</button>
                         <button type="button" id="dismissAlertBannerBtn"
-                            class="inline-flex items-center justify-center w-4 h-4 rounded bg-[#18191a]/90 hover:bg-[#3f6212] border border-[#a3e635]/40 text-[9px] leading-none font-black text-[#ecfccb] hover:text-white transition cursor-pointer"
+                            class="inline-flex items-center justify-center w-4 h-4 rounded bg-[#18191a]/90 hover:bg-[#991b1b] border border-[#ef4444]/40 text-[9px] leading-none font-black text-[#fecaca] hover:text-white transition cursor-pointer"
                             aria-label="إخفاء التنبيهات خلال هذه الجلسة"
                             title="إخفاء التنبيهات خلال هذه الجلسة">✕</button>
                     </div>
                 </div>
-                <div id="upcomingAlertChips" class="hidden flex-wrap gap-1 pt-1 mt-1 border-t border-[#a3e635]/25"></div>
+                <div id="upcomingAlertChips" class="hidden flex-wrap gap-1 pt-1 mt-1 border-t border-[#ef4444]/25"></div>
             </div>
-
-            <!-- DEDICATED GROOM BOOKING REQUESTS CONTAINER DIRECTLY UNDER ALERT BANNER -->
-            <div id="groomRequestsBelowAlert" class="hidden mb-2.5 space-y-2"></div>
 
             <!-- MAIN 4 NAVIGATION TABS -->
             <nav id="adminMainNav" class="grid grid-cols-4 gap-1.5 sm:gap-2 mb-3.5 bg-[#18191a] p-1.5 rounded-2xl border border-[#3a3b3c]">
                 <button type="button" id="mainTabBookings" data-main-tab="bookings"
-                    class="py-2.5 px-1.5 sm:px-2 rounded-xl text-[11px] sm:text-sm font-extrabold transition flex items-center justify-center gap-1 bg-[#3f6212] text-white shadow whitespace-nowrap">
+                    class="py-2.5 px-1.5 sm:px-2 rounded-xl text-[11px] sm:text-sm font-extrabold transition flex items-center justify-center gap-1 bg-[#991b1b] text-white shadow whitespace-nowrap">
                     <span>📅</span>
                     <span>الحجوزات</span>
                 </button>
@@ -228,9 +231,19 @@
             <section id="sectionBookings">
                 <div id="bookingsToolbar" class="flex items-center gap-2 mb-3">
                     <button type="button" id="openNewBookingModalBtn"
-                        class="flex-1 min-w-0 inline-flex items-center justify-center gap-1 px-2.5 py-2.5 rounded-xl bg-[#4d7c0f] hover:bg-[#3f6212] text-white text-xs sm:text-sm font-extrabold shadow-lg transition active:scale-[0.98] whitespace-nowrap">
+                        class="flex-1 min-w-0 inline-flex items-center justify-center gap-1 px-2.5 py-2.5 rounded-xl bg-[#b91c1c] hover:bg-[#991b1b] text-white text-xs sm:text-sm font-extrabold shadow-lg transition active:scale-[0.98] whitespace-nowrap">
                         <span class="text-sm sm:text-base leading-none">+</span>
                         <span class="truncate">حجز جديد</span>
+                    </button>
+
+                    <button type="button" id="openGroomLinkModalBtn"
+                        aria-label="لينك صفحة العريس"
+                        title="لينك صفحة العريس"
+                        class="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-lg bg-[#242526] hover:bg-[#2f3031] border border-[#3a3b3c] text-[#e4e6eb] hover:text-white transition">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                        </svg>
                     </button>
                 </div>
 
@@ -266,7 +279,7 @@
                     <button type="button" id="openNewPackageModalBtn"
                         aria-label="إضافة باقة أو إضافة"
                         title="إضافة باقة أو إضافة"
-                        class="w-9 h-9 rounded-full bg-[#4d7c0f] hover:bg-[#3f6212] text-white text-xl font-black leading-none flex items-center justify-center shadow transition active:scale-[0.95]">
+                        class="w-9 h-9 rounded-full bg-[#b91c1c] hover:bg-[#991b1b] text-white text-xl font-black leading-none flex items-center justify-center shadow transition active:scale-[0.95]">
                         <span>+</span>
                     </button>
                 </div>
@@ -306,7 +319,7 @@
                     </div>
                     <div class="fb-card p-3.5">
                         <span class="block text-[11px] font-bold text-[#b0b3b8]">المتبقي تحصيله</span>
-                        <span id="accTotalRemaining" class="block font-en text-lg sm:text-xl font-black text-[#a3e635] mt-1">0 EGP</span>
+                        <span id="accTotalRemaining" class="block font-en text-lg sm:text-xl font-black text-[#ef4444] mt-1">0 EGP</span>
                     </div>
                 </div>
 
@@ -315,11 +328,11 @@
                     <div class="space-y-2">
                         <div class="fb-row px-3 py-2.5 flex items-center justify-between">
                             <span class="text-xs sm:text-sm font-bold text-[#e4e6eb]">📱 فودافون كاش</span>
-                            <span id="accVodafoneTotal" class="font-en text-xs sm:text-sm font-black text-[#a3e635]">0 EGP</span>
+                            <span id="accVodafoneTotal" class="font-en text-xs sm:text-sm font-black text-[#ef4444]">0 EGP</span>
                         </div>
                         <div class="fb-row px-3 py-2.5 flex items-center justify-between">
                             <span class="text-xs sm:text-sm font-bold text-[#e4e6eb]">🏦 انستا باي</span>
-                            <span id="accInstaPayTotal" class="font-en text-xs sm:text-sm font-black text-[#bef264]">0 EGP</span>
+                            <span id="accInstaPayTotal" class="font-en text-xs sm:text-sm font-black text-[#60a5fa]">0 EGP</span>
                         </div>
                         <div class="fb-row px-3 py-2.5 flex items-center justify-between">
                             <span class="text-xs sm:text-sm font-bold text-[#e4e6eb]">💵 نقدي</span>
@@ -340,46 +353,26 @@
         <!-- ========================================================= -->
         <section id="groomSelfBookingView" class="hidden space-y-4">
 
-            <!-- TOP BAR INSIDE GROOM VIEW: SMALL BACK ON LEFT, GROOM LINK ON RIGHT -->
-            <div class="flex items-center justify-between gap-2 px-0.5" dir="ltr">
-                <button type="button" id="groomTopBackToMainBtn"
-                    aria-label="Back to main view"
-                    class="group inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#18191a]/95 hover:bg-[#242526] border border-[#3a3b3c] hover:border-[#a3e635]/70 text-[#e4e6eb] hover:text-white text-[9px] font-en font-bold tracking-wider uppercase shadow-md transition-all duration-150 active:scale-[0.96]">
-                    <span class="text-[10px] leading-none text-[#a3e635] transition-transform duration-150 group-hover:-translate-x-0.5" aria-hidden="true">←</span>
-                    <span>BACK</span>
-                </button>
-
-                <button type="button" id="groomPageLinkBtn" data-open-groom-link="1"
-                    aria-label="لينك صفحة العريس"
-                    title="لينك صفحة العريس"
-                    class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#18191a]/95 hover:bg-[#242526] border border-[#3a3b3c] hover:border-[#a3e635]/70 text-[#e4e6eb] hover:text-[#a3e635] shadow-md transition-all duration-150 active:scale-[0.96]">
-                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                    </svg>
-                </button>
-            </div>
-
             <!-- DIRECT CONTACT LINKS IN DEDICATED CARD ABOVE PACKAGES -->
             <div class="fb-card p-2.5 sm:p-3">
                 <h2 class="text-xs font-black text-[#b0b3b8] mb-2 text-center">تواصل معنا مباشرة</h2>
                 <div class="grid grid-cols-4 gap-1.5">
-                    <a href="tel:01008194341"
-                        class="fb-row py-1.5 px-1 flex items-center justify-center gap-1 text-[9.5px] sm:text-[10px] font-en font-extrabold text-[#a3e635] whitespace-nowrap">
+                    <a href="tel:01069696229"
+                        class="fb-row py-1.5 px-1 flex items-center justify-center gap-1 text-[9.5px] sm:text-[10px] font-en font-extrabold text-white whitespace-nowrap">
                         <span class="text-[10px] leading-none shrink-0">📞</span>
                         <span>Call</span>
                     </a>
-                    <a href="https://wa.me/201008194341" target="_blank" rel="noopener noreferrer"
+                    <a href="https://wa.me/201069696229" target="_blank" rel="noopener noreferrer"
                         class="fb-row py-1.5 px-1 flex items-center justify-center gap-1 text-[9.5px] sm:text-[10px] font-en font-extrabold text-[#4ade80] whitespace-nowrap">
                         <span class="text-[10px] leading-none shrink-0">💬</span>
                         <span>WhatsApp</span>
                     </a>
-                    <a href="https://www.instagram.com/islamsaeidphotographer?cnvx=MXZ5c3BhMjJ6amh2Yw==" target="_blank" rel="noopener noreferrer"
+                    <a href="https://www.instagram.com/dego.oways.photography/" target="_blank" rel="noopener noreferrer"
                         class="fb-row py-1.5 px-1 flex items-center justify-center gap-1 text-[9.5px] sm:text-[10px] font-en font-extrabold text-[#c084fc] whitespace-nowrap">
                         <span class="text-[10px] leading-none shrink-0">📸</span>
                         <span>Instagram</span>
                     </a>
-                    <a href="https://www.facebook.com/share/1Dvv19Jv7h/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
+                    <a href="https://www.facebook.com/share/19DMmczWPX/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
                         class="fb-row py-1.5 px-1 flex items-center justify-center gap-1 text-[9.5px] sm:text-[10px] font-en font-extrabold text-[#60a5fa] whitespace-nowrap">
                         <span class="text-[10px] leading-none shrink-0">📘</span>
                         <span>Facebook</span>
@@ -397,7 +390,7 @@
 
             <!-- 3. GROOM BOOKING FORM -->
             <form id="groomSelfBookingForm" class="fb-card p-4 space-y-3.5">
-                <h2 class="text-lg sm:text-xl font-black text-[#a3e635]">للتسجيل وحجز اليوم، ادخل البيانات</h2>
+                <h2 class="text-lg sm:text-xl font-black text-[#ef4444]">للتسجيل وحجز اليوم، ادخل البيانات</h2>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
@@ -459,7 +452,7 @@
                     <div>
                         <label class="block text-[11px] font-bold text-[#b0b3b8] mb-1">الباقي</label>
                         <div id="groomFormRemainingDisplay"
-                            class="fb-input w-full py-2 px-2.5 text-xs sm:text-sm font-en font-black text-[#a3e635] bg-[#18191a] flex items-center">
+                            class="fb-input w-full py-2 px-2.5 text-xs sm:text-sm font-en font-black text-[#ef4444] bg-[#18191a] flex items-center">
                             0 EGP
                         </div>
                     </div>
@@ -468,16 +461,16 @@
                 <div>
                     <span class="block text-xs font-bold text-[#b0b3b8] mb-1">طريقة دفع العربون</span>
                     <div class="grid grid-cols-3 gap-2">
-                        <label class="fb-row py-2 px-2.5 flex items-center justify-center gap-1.5 cursor-pointer text-xs font-bold text-[#ef4444]">
-                            <input type="radio" name="groomPaymentMethod" value="فودافون كاش" class="accent-[#ef4444]">
+                        <label class="fb-row py-2 px-2.5 flex items-center justify-center gap-1.5 cursor-pointer text-xs font-bold">
+                            <input type="radio" name="groomPaymentMethod" value="فودافون كاش" class="accent-[#b91c1c]">
                             <span>فودافون كاش</span>
                         </label>
                         <label id="payOptInstaPay" class="fb-row py-2 px-2.5 flex items-center justify-center gap-1.5 cursor-pointer text-xs font-bold">
-                            <input type="radio" name="groomPaymentMethod" value="انستا باي" class="accent-[#4d7c0f]">
+                            <input type="radio" name="groomPaymentMethod" value="انستا باي" class="accent-[#b91c1c]">
                             <span>انستا باي</span>
                         </label>
                         <label class="fb-row py-2 px-2.5 flex items-center justify-center gap-1.5 cursor-pointer text-xs font-bold">
-                            <input type="radio" name="groomPaymentMethod" value="نقدي" checked class="accent-[#4d7c0f]">
+                            <input type="radio" name="groomPaymentMethod" value="نقدي" checked class="accent-[#b91c1c]">
                             <span>نقدي</span>
                         </label>
                     </div>
@@ -491,15 +484,15 @@
                 </div>
 
                 <button type="submit"
-                    class="w-full py-3 px-4 rounded-xl bg-[#4d7c0f] hover:bg-[#3f6212] text-white text-xs sm:text-sm font-black shadow-lg transition active:scale-[0.99]">
+                    class="w-full py-3 px-4 rounded-xl bg-[#b91c1c] hover:bg-[#991b1b] text-white text-xs sm:text-sm font-black shadow-lg transition active:scale-[0.99]">
                     تأكيد وإرسال طلب الحجز
                 </button>
 
                 <div id="groomSubmittedSummaryCard" class="hidden p-3.5 rounded-xl bg-[#0b0d0e] border border-[#22c55e]/60 space-y-1.5 text-xs">
-                    <div class="font-black text-[#4ade80] text-sm">✓ تم تسجيل وتأكيد حجزك بنجاح</div>
+                    <div class="font-black text-[#4ade80] text-sm">✓ تم تسجيل طلب حجزك بنجاح (حالة: معلق)</div>
                     <div class="text-[#e4e6eb]">العريس: <span id="submittedGroomName" class="font-bold"></span></div>
                     <div class="text-[#e4e6eb]">التاريخ: <span id="submittedGroomDate" class="font-en font-bold"></span></div>
-                    <div class="text-[#e4e6eb]">الإجمالي: <span id="submittedGroomTotal" class="font-en font-black text-[#a3e635]"></span></div>
+                    <div class="text-[#e4e6eb]">الإجمالي: <span id="submittedGroomTotal" class="font-en font-black text-[#ef4444]"></span></div>
                 </div>
             </form>
         </section>
@@ -590,7 +583,7 @@
                         <div>
                             <label class="block text-[11px] font-bold text-[#b0b3b8] mb-1">المتبقي</label>
                             <div id="bkRemainingDisplay"
-                                class="fb-input w-full py-2 px-2.5 text-xs sm:text-sm font-en font-black text-[#a3e635] bg-[#18191a] flex items-center">
+                                class="fb-input w-full py-2 px-2.5 text-xs sm:text-sm font-en font-black text-[#ef4444] bg-[#18191a] flex items-center">
                                 0 EGP
                             </div>
                         </div>
@@ -613,7 +606,7 @@
 
                     <div class="flex items-center gap-2.5 pt-2">
                         <button type="submit"
-                            class="flex-1 py-2.5 px-4 rounded-xl bg-[#4d7c0f] hover:bg-[#3f6212] text-white text-xs sm:text-sm font-extrabold shadow transition">
+                            class="flex-1 py-2.5 px-4 rounded-xl bg-[#b91c1c] hover:bg-[#991b1b] text-white text-xs sm:text-sm font-extrabold shadow transition">
                             حفظ بيانات الحجز
                         </button>
                         <button type="button" data-close-modal="bookingFormModal"
@@ -711,7 +704,7 @@
 
                     <div class="flex items-center gap-2.5 pt-2">
                         <button type="submit"
-                            class="flex-1 py-2.5 px-4 rounded-xl bg-[#4d7c0f] hover:bg-[#3f6212] text-white text-xs sm:text-sm font-extrabold shadow transition">
+                            class="flex-1 py-2.5 px-4 rounded-xl bg-[#b91c1c] hover:bg-[#991b1b] text-white text-xs sm:text-sm font-extrabold shadow transition">
                             حفظ العنصر
                         </button>
                         <button type="button" data-close-modal="packageFormModal"
@@ -736,7 +729,7 @@
             </div>
 
             <div class="bg-[#0b0d0e] p-2 rounded-xl border border-[#3a3b3c] flex justify-center mb-3">
-                <img id="receiptRenderedImg" alt="إيصال حجز ISLAM SAEID PHOTOGRAPHY" class="w-full max-w-[330px] h-auto rounded-lg shadow-xl bg-white">
+                <img id="receiptRenderedImg" alt="إيصال حجز DEGO OWAYS" class="w-full max-w-[330px] h-auto rounded-lg shadow-xl bg-white">
                 <canvas id="receiptHiddenCanvas" class="hidden"></canvas>
             </div>
 
@@ -747,7 +740,7 @@
                     <span>إرسال كصورة</span>
                 </button>
                 <button type="button" id="downloadReceiptPngBtn"
-                    class="py-2.5 px-3 rounded-xl bg-[#4d7c0f] hover:bg-[#3f6212] text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 shadow transition">
+                    class="py-2.5 px-3 rounded-xl bg-[#b91c1c] hover:bg-[#991b1b] text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 shadow transition">
                     <span>⬇️</span>
                     <span>تحميل PNG</span>
                 </button>
@@ -760,9 +753,8 @@
             // =========================================================================
             // 1. SAFE STORAGE WRAPPER
             // =========================================================================
-            var STORAGE_KEY = 'islam_saeid_photo_v2026_11_29_seed_v1';
+            var STORAGE_KEY = 'dego_oways_v2026_11_29_v40';
             var PRIOR_STORAGE_KEYS = [
-                'dego_oways_v2026_11_29_v40',
                 'dego_oways_v2026_11_29_v39',
                 'dego_oways_v2026_11_29_v38',
                 'dego_oways_v2026_11_29_v37',
@@ -957,13 +949,6 @@
                             details: 'Katb El-Kitab + Main Wedding Day + Grand Album 35x85 + 2x Mini Albums + 2x Tabluo 50x70'
                         },
                         {
-                            id: 'pkg_photo_editorial_studio',
-                            category: 'PHOTO PACKAGES',
-                            name: 'Editorial Studio & Location Pack',
-                            price: 8400,
-                            details: 'Indoor Studio Lighting Setup + Outdoor Session + Album 30x70 + Tabluo 50x70 + 140 Edited Photos'
-                        },
-                        {
                             id: 'pkg_eng_classic',
                             category: 'ENGAGEMENT PACKAGES',
                             name: 'Classic Engagement Package',
@@ -976,13 +961,6 @@
                             name: 'Royal Engagement & Couple Session',
                             price: 6200,
                             details: 'Full Engagement Event & Session + 110 Edited Photos + Album 25x60 + Tabluo 50x70 + Highlight Reel'
-                        },
-                        {
-                            id: 'pkg_eng_nile_sunset',
-                            category: 'ENGAGEMENT PACKAGES',
-                            name: 'Nile & Garden Engagement Pack',
-                            price: 4900,
-                            details: '3 Hours Sunset Engagement Session + 85 Retouched Photos + Album 20x50 + Framed Tabluo 40x60'
                         },
                         {
                             id: 'pkg_promo_cinema',
@@ -1025,13 +1003,6 @@
                             name: 'Luxury 4K Documentary & Reels Bundle',
                             price: 12800,
                             details: '2 Cinema Cameras + Full Ceremony Film + 5-Min Highlight + 4 Vertical Reels + Aerial Drone'
-                        },
-                        {
-                            id: 'pkg_promo_engagement_reel',
-                            category: 'PROMO PACKAGES',
-                            name: 'Engagement Highlight & Reels Pack',
-                            price: 4700,
-                            details: '4K Engagement Highlight (2.5 Mins) + 2 Vertical Social Reels + Crisp Sound Mastering'
                         },
                         {
                             id: 'addon_katb_elkitab',
@@ -1102,34 +1073,9 @@
                             name: 'Bridal Prep Extra Photographer',
                             price: 1900,
                             details: 'Dedicated Second Shooter for Bride Morning Preparation & Styling'
-                        },
-                        {
-                            id: 'addon_acrylic_table_frame',
-                            category: 'ADDONS',
-                            name: 'Acrylic Desk & Gift Frame Set',
-                            price: 850,
-                            details: 'Two Crystal Acrylic Table Frames (20x30 cm) with Selected Portraits'
                         }
                     ],
                     bookings: [
-                        {
-                            id: 'bk_groom_test_request_1',
-                            groomName: 'محمد محمود عبد الله (طلب عريس تجريبي)',
-                            brideName: 'سلمى إبراهيم حسن',
-                            phone: '01098765432',
-                            secondPhone: '01123456789',
-                            date: getOffsetDateYMD(10),
-                            location: 'قاعة الفيروز - طنطا',
-                            status: 'unconfirmed',
-                            isGroomRequest: true,
-                            packageId: 'pkg_photo_gold',
-                            packageName: 'Gold Royal Photo Package',
-                            addonIds: ['addon_tabluo_50x70', 'addon_extra_reel'],
-                            totalPrice: 11250,
-                            depositPaid: 3000,
-                            paymentMethod: 'فودافون كاش',
-                            notes: 'اختبار إرسال طلب حجز من صفحة العريس - جاهز للقبول أو الرفض'
-                        },
                         {
                             id: 'bk_seed_1',
                             groomName: 'أحمد سامي عبد الرحمن',
@@ -1146,23 +1092,6 @@
                             depositPaid: 5000,
                             paymentMethod: 'فودافون كاش',
                             notes: 'تواجد الفريق الساعة 3 عصراً للتصوير الخارجي في الاستاد بطنطا'
-                        },
-                        {
-                            id: 'bk_seed_1b',
-                            groomName: 'سيف الدين محمود هلال',
-                            brideName: 'نورهان أحمد شوقي',
-                            phone: '01055667788',
-                            secondPhone: '01188776655',
-                            date: getOffsetDateYMD(1),
-                            location: 'قاعة جراند - المحلة الكبرى',
-                            status: 'unconfirmed',
-                            packageId: 'pkg_eng_royal',
-                            packageName: 'Royal Engagement & Couple Session',
-                            addonIds: ['addon_extra_reel'],
-                            totalPrice: 7300,
-                            depositPaid: 2000,
-                            paymentMethod: 'انستا باي',
-                            notes: 'موعد حجز بعد يوم - بانتظار تأكيد باقي العربون'
                         },
                         {
                             id: 'bk_seed_2',
@@ -1233,23 +1162,6 @@
                             notes: 'تنبيه قبل الموعد بـ 3 أيام - تجهيز معدات السيشن المسائي'
                         },
                         {
-                            id: 'bk_seed_2d',
-                            groomName: 'أدهم طارق عبد المقصود',
-                            brideName: 'حبيبة ياسر جاد',
-                            phone: '01077223344',
-                            secondPhone: '01166554433',
-                            date: getOffsetDateYMD(3),
-                            location: 'قاعة الوفاء - المحلة الكبرى',
-                            status: 'unconfirmed',
-                            packageId: 'pkg_photo_editorial_studio',
-                            packageName: 'Editorial Studio & Location Pack',
-                            addonIds: ['addon_tabluo_50x70'],
-                            totalPrice: 9050,
-                            depositPaid: 2500,
-                            paymentMethod: 'نقدي',
-                            notes: 'حجز بعد 3 أيام - مراجعة تفاصيل الكوافير والسيشن'
-                        },
-                        {
                             id: 'bk_seed_3',
                             groomName: 'مصطفى حسن عبد العظيم',
                             brideName: 'سلمى يحيى رمضان',
@@ -1316,23 +1228,6 @@
                             depositPaid: 9000,
                             paymentMethod: 'فودافون كاش',
                             notes: 'حجز يومين متتاليين كتب كتاب وفرح'
-                        },
-                        {
-                            id: 'bk_seed_4d',
-                            groomName: 'باسم عادل الديب',
-                            brideName: 'ميادة سمير خطاب',
-                            phone: '01019283746',
-                            secondPhone: '01219283746',
-                            date: getOffsetDateYMD(32),
-                            location: 'قاعة المجد - طنطا',
-                            status: 'confirmed',
-                            packageId: 'pkg_promo_luxury_doc',
-                            packageName: 'Luxury 4K Documentary & Reels Bundle',
-                            addonIds: ['addon_acrylic_table_frame'],
-                            totalPrice: 13650,
-                            depositPaid: 6500,
-                            paymentMethod: 'انستا باي',
-                            notes: 'توثيق سينمائي 4K كامل + ريلز سوشيال ميديا'
                         },
                         {
                             id: 'bk_seed_5',
@@ -1486,23 +1381,6 @@
                             depositPaid: 6500,
                             paymentMethod: 'انستا باي',
                             notes: 'تم تسليم فيلم قصة الحب والريلز الإضافي'
-                        },
-                        {
-                            id: 'bk_seed_12',
-                            groomName: 'أكرم جمال عبد الحميد',
-                            brideName: 'يارا محمد الصاوي',
-                            phone: '01044998877',
-                            secondPhone: '01199887744',
-                            date: getOffsetDateYMD(-9),
-                            location: 'قاعة النجوم - طنطا',
-                            status: 'finished',
-                            packageId: 'pkg_eng_nile_sunset',
-                            packageName: 'Nile & Garden Engagement Pack',
-                            addonIds: ['addon_mini_album'],
-                            totalPrice: 6100,
-                            depositPaid: 6100,
-                            paymentMethod: 'فودافون كاش',
-                            notes: 'تم تسليم ألبوم الخطوبة والصور كاملة'
                         }
                     ]
                 };
@@ -1830,7 +1708,7 @@
             }
 
             // =========================================================================
-            // 6. UPCOMING BOOKINGS ALERT (1, 2, or 3 Days Ahead) & GROOM REQUESTS STRIP
+            // 6. UPCOMING BOOKINGS ALERT (1, 2, or 3 Days Ahead)
             // =========================================================================
             function getUpcomingAlertsList() {
                 return appState.bookings.filter(function (b) {
@@ -1842,79 +1720,6 @@
                 });
             }
 
-            function getPendingGroomRequestsList() {
-                return appState.bookings.filter(function (b) {
-                    return b && b.isGroomRequest === true && b.status === 'unconfirmed';
-                }).sort(function (a, b) {
-                    return (b.id || '').localeCompare(a.id || '');
-                });
-            }
-
-            function renderGroomRequestsBelowAlert() {
-                var container = document.getElementById('groomRequestsBelowAlert');
-                if (!container) return;
-
-                if (focusedBookingId || isGroomViewMode) {
-                    container.classList.add('hidden');
-                    container.innerHTML = '';
-                    return;
-                }
-
-                var requests = getPendingGroomRequestsList();
-                if (requests.length === 0) {
-                    container.classList.add('hidden');
-                    container.innerHTML = '';
-                    return;
-                }
-
-                container.classList.remove('hidden');
-
-                var rowsHtml = '';
-                for (var i = 0; i < requests.length; i++) {
-                    var req = requests[i];
-                    var dayName = getArabicDayName(req.date);
-                    var tot = Number(req.totalPrice) || 0;
-                    var paid = Number(req.depositPaid) || 0;
-
-                    rowsHtml += '<div class="fb-row p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">' +
-                        '<div class="min-w-0 flex-1 cursor-pointer" data-focus-booking="' + escapeHtml(req.id) + '">' +
-                            '<div class="flex items-center gap-2 flex-wrap">' +
-                                '<span class="text-sm font-black text-white">' + escapeHtml(req.groomName || 'عريس') + '</span>' +
-                                '<span class="px-2 py-0.5 rounded bg-[#3f6212]/45 border border-[#a3e635]/50 text-[#ecfccb] text-[10px] font-black">طلب حجز جديد</span>' +
-                            '</div>' +
-                            '<div class="flex items-center gap-2 flex-wrap mt-1 text-xs font-bold text-[#b0b3b8]">' +
-                                '<span>📅 <span class="font-en text-white">' + escapeHtml(req.date || '-') + '</span>' + (dayName ? ' (' + escapeHtml(dayName) + ')' : '') + '</span>' +
-                                (req.location ? '<span>• 📍 ' + escapeHtml(req.location) + '</span>' : '') +
-                            '</div>' +
-                            '<div class="flex items-center gap-2 flex-wrap mt-1 text-[11px] font-bold text-[#b0b3b8]">' +
-                                (req.packageName ? '<span class="font-en text-[#e4e6eb]">📦 ' + escapeHtml(req.packageName) + '</span>' : '') +
-                                '<span class="font-en text-[#a3e635]">الإجمالي: ' + formatCurrency(tot) + '</span>' +
-                                (paid > 0 ? '<span class="font-en text-[#22c55e]">العربون: ' + formatCurrency(paid) + ' (' + escapeHtml(req.paymentMethod || 'نقدي') + ')</span>' : '') +
-                            '</div>' +
-                        '</div>' +
-                        '<div class="flex items-center gap-2 shrink-0">' +
-                            '<button type="button" data-stop-toggle="1" data-accept-booking="' + escapeHtml(req.id) + '" ' +
-                                'class="flex-1 sm:flex-initial px-3 py-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] text-white text-xs font-black whitespace-nowrap shadow transition cursor-pointer">' +
-                                '✓ قبول' +
-                            '</button>' +
-                            '<button type="button" data-stop-toggle="1" data-reject-booking="' + escapeHtml(req.id) + '" ' +
-                                'class="flex-1 sm:flex-initial px-3 py-2 rounded-xl bg-[#dc2626] hover:bg-[#b91c1c] text-white text-xs font-black whitespace-nowrap shadow transition cursor-pointer">' +
-                                '✕ رفض' +
-                            '</button>' +
-                        '</div>' +
-                    '</div>';
-                }
-
-                container.innerHTML =
-                    '<div class="fb-card p-3 border border-[#a3e635]/45">' +
-                        '<div class="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b border-[#3a3b3c]">' +
-                            '<span class="text-xs font-black text-[#a3e635]">📩 طلبات حجز العرسان الواردة (' + requests.length + ')</span>' +
-                            '<span class="text-[10px] font-bold text-[#b0b3b8]">تظهر أسفل التنبيهات</span>' +
-                        '</div>' +
-                        '<div class="space-y-2">' + rowsHtml + '</div>' +
-                    '</div>';
-            }
-
             function renderUpcomingAlerts() {
                 var banner = document.getElementById('upcomingAlertBanner');
                 var phrasesBarEl = document.getElementById('upcomingAlertPhrasesBar');
@@ -1922,7 +1727,6 @@
                 if (!banner || !phrasesBarEl || !chipsEl) return;
 
                 syncPersistentAlertLoop();
-                renderGroomRequestsBelowAlert();
 
                 if (focusedBookingId || isAlertDismissedForSession) {
                     expandedAlertDayDiff = null;
@@ -1956,9 +1760,9 @@
                         phraseHtml += '<button type="button" data-toggle-alert-day="' + dVal + '" ' +
                             'class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-extrabold leading-none whitespace-nowrap transition cursor-pointer ' +
                             (isSelectedDay
-                                ? 'bg-[#3f6212] text-white border border-[#bef264]/70'
-                                : 'bg-[#18191a]/65 hover:bg-[#242526] text-[#ecfccb] border border-[#a3e635]/30') + '">' +
-                            '<span class="w-1.5 h-1.5 rounded-full bg-[#a3e635] animate-ping shrink-0"></span>' +
+                                ? 'bg-[#991b1b] text-white border border-[#fca5a5]/70'
+                                : 'bg-[#18191a]/65 hover:bg-[#242526] text-[#fecaca] border border-[#ef4444]/30') + '">' +
+                            '<span class="w-1.5 h-1.5 rounded-full bg-[#ef4444] animate-ping shrink-0"></span>' +
                             '<span>' + escapeHtml(getDayAlertPhrase(dVal)) + '</span>' +
                             '</button>';
                     }
@@ -1982,10 +1786,10 @@
                     var item = matchingItems[i];
                     var whenText = getDayAlertPhrase(expandedAlertDayDiff);
                     html += '<button type="button" data-jump-booking="' + escapeHtml(item.id) + '" ' +
-                        'class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#18191a]/90 hover:bg-[#242526] border border-[#a3e635]/40 text-[10px] font-bold text-white transition cursor-pointer">' +
-                        '<span class="text-[#bef264]">●</span>' +
+                        'class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#18191a]/90 hover:bg-[#242526] border border-[#ef4444]/40 text-[10px] font-bold text-white transition cursor-pointer">' +
+                        '<span class="text-[#fca5a5]">●</span>' +
                         '<span>' + escapeHtml(item.groomName) + '</span>' +
-                        '<span class="text-[#bef264]">(' + escapeHtml(whenText) + ')</span>' +
+                        '<span class="text-[#fca5a5]">(' + escapeHtml(whenText) + ')</span>' +
                         '</button>';
                 }
                 chipsEl.innerHTML = html;
@@ -2078,7 +1882,7 @@
                     var fMeta = getStatusMeta(focusedBk.status);
                     var fDayName = getArabicDayName(focusedBk.date);
                     var groomClean = (focusedBk.phone || '').replace(/[^0-9+]/g, '');
-                    var groomTelHref = groomClean ? 'tel:' + groomClean : 'tel:01008194341';
+                    var groomTelHref = groomClean ? 'tel:' + groomClean : 'tel:01069696229';
                     var groomWaNum = formatWhatsAppPhone(focusedBk.phone);
 
                     var secondClean = (focusedBk.secondPhone || '').replace(/[^0-9+]/g, '');
@@ -2109,12 +1913,12 @@
                                         escapeHtml(fMeta.label) +
                                     '</span>' +
                                     (focusedBk.isGroomRequest
-                                        ? '<span class="px-2 py-1 rounded-md bg-[#3f6212]/35 border border-[#a3e635]/50 text-[#ecfccb] text-[10px] font-black leading-none">طلب من العريس</span>'
+                                        ? '<span class="px-2 py-1 rounded-md bg-[#991b1b]/30 border border-[#ef4444]/50 text-[#fca5a5] text-[10px] font-black leading-none">طلب من العريس</span>'
                                         : '') +
                                 '</div>' +
                                 '<button type="button" data-exit-focused-booking="1" ' +
-                                    'class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#242526] hover:bg-[#2f3031] border border-[#a3e635]/50 text-xs font-black transition" ' +
-                                    'style="color: #a3e635;" title="العودة إلى قائمة الحجوزات">' +
+                                    'class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#242526] hover:bg-[#2f3031] border border-[#ef4444]/50 text-xs font-black transition" ' +
+                                    'style="color: #ef4444;" title="العودة إلى قائمة الحجوزات">' +
                                     '<span>الحجوزات</span>' +
                                     '<span class="text-base leading-none font-black">←</span>' +
                                 '</button>' +
@@ -2129,7 +1933,7 @@
                                               '<span>قبول الحجز</span>' +
                                           '</button>' +
                                           '<button type="button" data-reject-booking="' + escapeHtml(focusedBk.id) + '" ' +
-                                              'class="py-2.5 px-3 rounded-xl bg-[#3f6212] hover:bg-[#365314] text-white text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 shadow transition">' +
+                                              'class="py-2.5 px-3 rounded-xl bg-[#991b1b] hover:bg-[#7f1d1d] text-white text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 shadow transition">' +
                                               '<span>✕</span>' +
                                               '<span>رفض الطلب</span>' +
                                           '</button>' +
@@ -2141,7 +1945,7 @@
                                         ? '<div class="text-xs font-bold text-[#e4e6eb] mt-0.5">العروسة: ' + escapeHtml(focusedBk.brideName) + '</div>'
                                         : '') +
                                     '<div class="flex items-center gap-1.5 mt-1.5 text-xs font-bold text-[#b0b3b8]">' +
-                                        '<span class="text-[#a3e635]">📅</span>' +
+                                        '<span class="text-[#ef4444]">📅</span>' +
                                         '<span class="font-en text-white/90">' + escapeHtml(focusedBk.date) + '</span>' +
                                         (fDayName ? '<span class="text-[11px] text-[#8a8d91]">(' + escapeHtml(fDayName) + ')</span>' : '') +
                                     '</div>' +
@@ -2220,7 +2024,7 @@
                                     '</div>' +
                                     '<div>' +
                                         '<span class="block text-[10px] text-[#8a8d91] font-bold">المتبقي</span>' +
-                                        '<span class="font-en text-xs sm:text-sm font-black text-[#a3e635] mt-0.5 block">' + formatCurrency(fRemaining) + '</span>' +
+                                        '<span class="font-en text-xs sm:text-sm font-black text-[#ef4444] mt-0.5 block">' + formatCurrency(fRemaining) + '</span>' +
                                     '</div>' +
                                 '</div>' +
 
@@ -2237,12 +2041,12 @@
                                         '<span>إيصال PNG</span>' +
                                     '</button>' +
                                     '<button type="button" data-edit-booking="' + escapeHtml(focusedBk.id) + '" ' +
-                                        'class="py-2 px-2.5 rounded-xl bg-[#242526] hover:bg-[#2f3031] border border-[#3a3b3c] text-[#a3e635] text-xs font-extrabold flex items-center justify-center gap-1 transition">' +
+                                        'class="py-2 px-2.5 rounded-xl bg-[#242526] hover:bg-[#2f3031] border border-[#3a3b3c] text-[#60a5fa] text-xs font-extrabold flex items-center justify-center gap-1 transition">' +
                                         '<span>✏️</span>' +
                                         '<span>تعديل</span>' +
                                     '</button>' +
                                     '<button type="button" data-delete-booking="' + escapeHtml(focusedBk.id) + '" ' +
-                                        'class="py-2 px-2.5 rounded-xl bg-[#242526] hover:bg-[#3f6212]/30 border border-[#3a3b3c] text-[#a3e635] text-xs font-extrabold flex items-center justify-center gap-1 transition">' +
+                                        'class="py-2 px-2.5 rounded-xl bg-[#242526] hover:bg-[#991b1b]/30 border border-[#3a3b3c] text-[#ef4444] text-xs font-extrabold flex items-center justify-center gap-1 transition">' +
                                         '<span>🗑️</span>' +
                                         '<span>حذف</span>' +
                                     '</button>' +
@@ -2297,11 +2101,11 @@
                                         escapeHtml(b.groomName) +
                                     '</span>' +
                                     (b.isGroomRequest
-                                        ? '<span class="shrink-0 px-2 py-0.5 rounded bg-[#3f6212]/40 border border-[#a3e635]/50 text-[#ecfccb] text-[10px] font-black">طلب عريس</span>'
+                                        ? '<span class="shrink-0 px-2 py-0.5 rounded bg-[#991b1b]/35 border border-[#ef4444]/50 text-[#fca5a5] text-[10px] font-black">طلب عريس</span>'
                                         : '') +
                                 '</div>' +
                                 '<div class="flex items-center gap-1.5 mt-1.5 text-xs sm:text-sm font-bold text-[#b0b3b8]">' +
-                                    '<span class="text-[#a3e635]">📅</span>' +
+                                    '<span class="text-[#ef4444]">📅</span>' +
                                     '<span class="font-en text-white/90">' + escapeHtml(b.date) + '</span>' +
                                     (dayName ? '<span class="text-[11px] text-[#8a8d91]">(' + escapeHtml(dayName) + ')</span>' : '') +
                                 '</div>' +
@@ -2313,7 +2117,7 @@
                                           '✓ قبول' +
                                       '</button>' +
                                       '<button type="button" data-stop-toggle="1" data-reject-booking="' + escapeHtml(b.id) + '" ' +
-                                          'class="px-2.5 py-1.5 rounded-lg bg-[#3f6212] hover:bg-[#365314] text-white text-[11px] font-black leading-none whitespace-nowrap shadow transition">' +
+                                          'class="px-2.5 py-1.5 rounded-lg bg-[#991b1b] hover:bg-[#7f1d1d] text-white text-[11px] font-black leading-none whitespace-nowrap shadow transition">' +
                                           '✕ رفض' +
                                       '</button>'
                                     : '<span class="px-2.5 py-1 rounded-md bg-[#18191a] border border-[#3a3b3c] text-[11px] font-black leading-none whitespace-nowrap" style="color:' + meta.textColor + ';">' +
@@ -2357,7 +2161,7 @@
 
                     html += '<div class="fb-card p-3.5">' +
                         '<div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#3a3b3c]">' +
-                            '<h3 class="font-en tracking-wide text-base sm:text-lg font-black" style="color: #a3e635;" dir="ltr">' +
+                            '<h3 class="font-en tracking-wide text-base sm:text-lg font-black" style="color: #ef4444;" dir="ltr">' +
                                 escapeHtml(grp.title) +
                             '</h3>' +
                             '<span class="text-[11px] font-bold text-[#8a8d91]">' + items.length + ' عنصر</span>' +
@@ -2373,11 +2177,11 @@
                                 '<div class="flex items-center justify-between gap-2 mb-1.5">' +
                                     '<span class="font-en text-xs sm:text-sm font-extrabold text-white truncate">' + escapeHtml(item.name) + '</span>' +
                                     '<div class="flex items-center gap-1.5 shrink-0">' +
-                                        '<span class="font-en text-[11px] font-black text-[#a3e635]">' + formatCurrency(item.price) + '</span>' +
+                                        '<span class="font-en text-[11px] font-black text-[#ef4444]">' + formatCurrency(item.price) + '</span>' +
                                         '<button type="button" data-edit-pkg="' + escapeHtml(item.id) + '" ' +
-                                            'class="w-5 h-5 rounded-md bg-[#18191a] hover:bg-[#3a3b3c] border border-[#3a3b3c] text-[#a3e635] text-[9px] flex items-center justify-center" title="تعديل">✏️</button>' +
+                                            'class="w-5 h-5 rounded-md bg-[#18191a] hover:bg-[#3a3b3c] border border-[#3a3b3c] text-[#60a5fa] text-[9px] flex items-center justify-center" title="تعديل">✏️</button>' +
                                         '<button type="button" data-delete-pkg="' + escapeHtml(item.id) + '" ' +
-                                            'class="w-5 h-5 rounded-md bg-[#18191a] hover:bg-[#3f6212]/40 border border-[#3a3b3c] text-[#a3e635] text-[9px] flex items-center justify-center" title="حذف">🗑️</button>' +
+                                            'class="w-5 h-5 rounded-md bg-[#18191a] hover:bg-[#991b1b]/40 border border-[#3a3b3c] text-[#ef4444] text-[9px] flex items-center justify-center" title="حذف">🗑️</button>' +
                                     '</div>' +
                                 '</div>' +
                                 (item.details
@@ -2525,7 +2329,7 @@
                         '</div>' +
                         '<div class="text-left shrink-0">' +
                             '<div class="font-en text-xs font-black text-[#22c55e]">+' + formatCurrency(item.depositPaid) + '</div>' +
-                            '<div class="font-en text-[10px] font-bold text-[#a3e635]">متبقي: ' + formatCurrency(remAmt) + '</div>' +
+                            '<div class="font-en text-[10px] font-bold text-[#ef4444]">متبقي: ' + formatCurrency(remAmt) + '</div>' +
                         '</div>' +
                     '</div>';
                 }
@@ -2636,7 +2440,7 @@
                 ctx.fillStyle = '#111111';
                 ctx.textAlign = 'center';
                 ctx.font = '700 17px Arial, sans-serif';
-                ctx.fillText('ISLAM SAEID', W / 2, 40);
+                ctx.fillText('DEGO OWAYS', W / 2, 40);
 
                 ctx.fillStyle = '#444444';
                 ctx.font = '600 8.5px Arial, sans-serif';
@@ -2758,7 +2562,7 @@
                 ctx.textAlign = 'center';
                 ctx.fillStyle = '#444444';
                 ctx.font = '600 9.5px Arial, sans-serif';
-                ctx.fillText('01008194341', W / 2, footerTop + 16);
+                ctx.fillText('01069696229', W / 2, footerTop + 16);
 
                 imgEl.src = canvas.toDataURL('image/png');
                 openModal('receiptPreviewModal');
@@ -2768,7 +2572,7 @@
                 var canvas = document.getElementById('receiptHiddenCanvas');
                 if (!canvas) return;
 
-                var fileName = 'Islam_Saeid_Photography_Receipt_' + (currentReceiptBookingId || 'Booking') + '.png';
+                var fileName = 'Dego_Oways_Receipt_' + (currentReceiptBookingId || 'Booking') + '.png';
 
                 if (mode === 'download') {
                     var link = document.createElement('a');
@@ -2790,8 +2594,8 @@
                         var file = new File([blob], fileName, { type: 'image/png' });
                         if (navigator.canShare({ files: [file] })) {
                             navigator.share({
-                                title: 'إيصال حجز - Islam Saeid Photography',
-                                text: 'إيصال حجز رسمي من Islam Saeid Photography',
+                                title: 'إيصال حجز - Dego Oways Photography',
+                                text: 'إيصال حجز رسمي من Dego Oways Photography',
                                 files: [file]
                             }).catch(function () {
                                 // User canceled share sheet
@@ -2824,19 +2628,7 @@
                 renderGroomPaymentActionPanel(false);
             }
 
-            function toggleGroomAddonSelection(addonId) {
-                if (!addonId) return;
-                if (groomSelectedAddonsMap[addonId]) {
-                    delete groomSelectedAddonsMap[addonId];
-                } else {
-                    groomSelectedAddonsMap[addonId] = true;
-                }
-                renderGroomSelectedSummary();
-                syncGroomCatalogSelectionUI();
-                updateGroomLiveTotal();
-            }
-
-            var STUDIO_WALLET_NUMBER = '01008194341';
+            var STUDIO_WALLET_NUMBER = '01069696229';
 
             function copyTextSilently(text, toastMessage) {
                 var str = String(text || '');
@@ -2932,7 +2724,7 @@
 
                     panel.innerHTML =
                         '<div class="flex items-center justify-between gap-2">' +
-                            '<span class="font-extrabold text-[#ef4444]">📱 تحويل فودافون كاش مباشر</span>' +
+                            '<span class="font-extrabold text-white">📱 تحويل فودافون كاش مباشر</span>' +
                             '<span class="font-en font-black text-[#ef4444]" dir="ltr">' + escapeHtml(STUDIO_WALLET_NUMBER) + '</span>' +
                         '</div>' +
                         '<div class="text-[11px] text-[#b0b3b8]">' +
@@ -2942,7 +2734,7 @@
                         '</div>' +
                         '<div class="grid grid-cols-2 gap-2 pt-0.5">' +
                             '<a href="' + escapeHtml(ussdHref) + '" ' +
-                                'class="py-2 px-2.5 rounded-lg bg-[#dc2626] hover:bg-[#b91c1c] text-white text-center font-extrabold transition">' +
+                                'class="py-2 px-2.5 rounded-lg bg-[#b91c1c] hover:bg-[#991b1b] text-white text-center font-extrabold transition">' +
                                 'تحويل فودافون كاش الآن' +
                             '</a>' +
                             '<button type="button" data-copy-wallet-num="' + escapeHtml(STUDIO_WALLET_NUMBER) + '" ' +
@@ -2961,7 +2753,7 @@
                     panel.innerHTML =
                         '<div class="flex items-center justify-between gap-2">' +
                             '<span class="font-extrabold text-white">🏦 تحويل انستا باي (InstaPay)</span>' +
-                            '<span class="font-en font-black text-[#a3e635]" dir="ltr">' + escapeHtml(STUDIO_WALLET_NUMBER) + '</span>' +
+                            '<span class="font-en font-black text-[#60a5fa]" dir="ltr">' + escapeHtml(STUDIO_WALLET_NUMBER) + '</span>' +
                         '</div>' +
                         '<div class="text-[11px] text-[#b0b3b8]">' +
                             (depositAmt > 0
@@ -2970,7 +2762,7 @@
                         '</div>' +
                         '<div class="grid grid-cols-2 gap-2 pt-0.5">' +
                             '<button type="button" id="launchInstaPayNowBtn" data-launch-instapay="1" ' +
-                                'class="py-2 px-2.5 rounded-lg bg-[#4d7c0f] hover:bg-[#3f6212] text-white font-extrabold transition">' +
+                                'class="py-2 px-2.5 rounded-lg bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-extrabold transition">' +
                                 'فتح انستا باي للتحويل' +
                             '</button>' +
                             '<button type="button" data-copy-wallet-num="' + escapeHtml(STUDIO_WALLET_NUMBER) + '" ' +
@@ -2991,8 +2783,20 @@
                         '<span class="text-[11px] font-bold text-[#b0b3b8]">بدون تحويل إلكتروني</span>' +
                     '</div>' +
                     '<p class="text-[11px] text-[#b0b3b8] leading-relaxed">' +
-                        'يمكنك إرسال طلب الحجز الآن مباشرة، وسيتم تسجيل وتأكيد حجزك فوراً.' +
+                        'يمكنك إرسال طلب الحجز الآن مباشرة، وسيصل الطلب إلى المصور للمراجعة والقبول.' +
                     '</p>';
+            }
+
+            function toggleGroomAddonSelection(addonId) {
+                if (!addonId) return;
+                if (groomSelectedAddonsMap[addonId]) {
+                    delete groomSelectedAddonsMap[addonId];
+                } else {
+                    groomSelectedAddonsMap[addonId] = true;
+                }
+                renderGroomSelectedSummary();
+                syncGroomCatalogSelectionUI();
+                updateGroomLiveTotal();
             }
 
             function getAllSelectedGroomItems() {
@@ -3029,7 +2833,7 @@
                     html += '<div class="fb-row p-3">' +
                         '<div class="flex items-center justify-between gap-2">' +
                             '<span class="font-en text-xs sm:text-sm font-extrabold text-white">' + escapeHtml(it.name) + '</span>' +
-                            '<span class="font-en text-xs sm:text-sm font-black" style="color: #a3e635;">' + formatCurrency(it.price) + '</span>' +
+                            '<span class="font-en text-xs sm:text-sm font-black" style="color: #ef4444;">' + formatCurrency(it.price) + '</span>' +
                         '</div>' +
                         (it.details
                             ? '<p class="font-en text-[11px] text-[#b0b3b8] mt-1.5 leading-relaxed select-none" dir="ltr">' + escapeHtml(it.details) + '</p>'
@@ -3051,13 +2855,13 @@
                 for (var p = 0; p < pkgCards.length; p++) {
                     var pId = pkgCards[p].getAttribute('data-groom-catalog-pkg');
                     var isPkgActive = !!selectedMap[pId];
-                    pkgCards[p].style.borderColor = isPkgActive ? '#a3e635' : '#3a3b3c';
-                    pkgCards[p].style.backgroundColor = isPkgActive ? '#222b16' : '#242526';
+                    pkgCards[p].style.borderColor = isPkgActive ? '#ef4444' : '#3a3b3c';
+                    pkgCards[p].style.backgroundColor = isPkgActive ? '#2c2526' : '#242526';
                     var badge = pkgCards[p].querySelector('[data-groom-pkg-badge]');
                     if (badge) {
                         badge.textContent = isPkgActive ? '✓ مختارة' : 'اختيار الباقة';
-                        badge.style.color = isPkgActive ? '#ffffff' : '#a3e635';
-                        badge.style.backgroundColor = isPkgActive ? '#3f6212' : '#18191a';
+                        badge.style.color = isPkgActive ? '#ffffff' : '#b91c1c';
+                        badge.style.backgroundColor = isPkgActive ? '#991b1b' : '#18191a';
                     }
                     var pkgHint = pkgCards[p].querySelector('[data-groom-tap-hint]');
                     if (pkgHint) {
@@ -3069,13 +2873,13 @@
                 for (var a = 0; a < addonCards.length; a++) {
                     var aId = addonCards[a].getAttribute('data-groom-catalog-addon');
                     var isAddonActive = !!groomSelectedAddonsMap[aId];
-                    addonCards[a].style.borderColor = isAddonActive ? '#a3e635' : '#3a3b3c';
-                    addonCards[a].style.backgroundColor = isAddonActive ? '#222b16' : '#242526';
+                    addonCards[a].style.borderColor = isAddonActive ? '#ef4444' : '#3a3b3c';
+                    addonCards[a].style.backgroundColor = isAddonActive ? '#2c2526' : '#242526';
                     var aBadge = addonCards[a].querySelector('[data-groom-addon-badge]');
                     if (aBadge) {
                         aBadge.textContent = isAddonActive ? '✓ مضافة' : 'إضافة';
-                        aBadge.style.color = isAddonActive ? '#ffffff' : '#a3e635';
-                        aBadge.style.backgroundColor = isAddonActive ? '#3f6212' : '#18191a';
+                        aBadge.style.color = isAddonActive ? '#ffffff' : '#b91c1c';
+                        aBadge.style.backgroundColor = isAddonActive ? '#991b1b' : '#18191a';
                     }
                     var addonHint = addonCards[a].querySelector('[data-groom-tap-hint]');
                     if (addonHint) {
@@ -3104,7 +2908,7 @@
                     if (items.length === 0) continue;
 
                     showcaseHtml += '<div>' +
-                        '<h3 class="font-en tracking-wide text-base sm:text-lg font-black mb-2" style="color: #a3e635;" dir="ltr">' +
+                        '<h3 class="font-en tracking-wide text-base sm:text-lg font-black mb-2" style="color: #ef4444;" dir="ltr">' +
                             escapeHtml(grp.title) +
                         '</h3>' +
                         '<div class="space-y-2">';
@@ -3120,8 +2924,8 @@
                             '<div class="flex items-center justify-between gap-2">' +
                                 '<span class="font-en text-xs sm:text-sm font-extrabold text-white">' + escapeHtml(it.name) + '</span>' +
                                 '<div class="flex items-center gap-2 shrink-0">' +
-                                    '<span ' + badgeAttr + ' class="text-[10px] font-black px-2 py-0.5 rounded-md border border-[#3a3b3c] bg-[#18191a]" style="color: #a3e635;">' + badgeText + '</span>' +
-                                    '<span class="font-en text-xs sm:text-sm font-black" style="color: #a3e635;">' + formatCurrency(it.price) + '</span>' +
+                                    '<span ' + badgeAttr + ' class="text-[10px] font-black px-2 py-0.5 rounded-md border border-[#3a3b3c] bg-[#18191a]" style="color: #b91c1c;">' + badgeText + '</span>' +
+                                    '<span class="font-en text-xs sm:text-sm font-black" style="color: #ef4444;">' + formatCurrency(it.price) + '</span>' +
                                 '</div>' +
                             '</div>' +
                             (it.details
@@ -3228,10 +3032,10 @@
                 for (var j = 0; j < addons.length; j++) {
                     adHtml += '<label class="fb-row px-2.5 py-2 flex items-center justify-between gap-2 cursor-pointer">' +
                         '<span class="flex items-center gap-1.5 min-w-0">' +
-                            '<input type="checkbox" class="admin-bk-addon accent-[#4d7c0f]" value="' + escapeHtml(addons[j].id) + '">' +
+                            '<input type="checkbox" class="admin-bk-addon accent-[#b91c1c]" value="' + escapeHtml(addons[j].id) + '">' +
                             '<span class="font-en text-[11px] font-bold text-white truncate">' + escapeHtml(addons[j].name) + '</span>' +
                         '</span>' +
-                        '<span class="font-en text-[10px] font-bold text-[#a3e635] shrink-0">+' + addons[j].price + '</span>' +
+                        '<span class="font-en text-[10px] font-bold text-[#ef4444] shrink-0">+' + addons[j].price + '</span>' +
                     '</label>';
                 }
                 addonsBox.innerHTML = adHtml;
@@ -3324,7 +3128,7 @@
                     if (sections[k]) sections[k].classList.toggle('hidden', !isSel);
                     if (buttons[k]) {
                         buttons[k].className = isSel
-                            ? 'py-2.5 px-1.5 sm:px-2 rounded-xl text-[11px] sm:text-sm font-extrabold transition flex items-center justify-center gap-1 bg-[#3f6212] text-white shadow whitespace-nowrap'
+                            ? 'py-2.5 px-1.5 sm:px-2 rounded-xl text-[11px] sm:text-sm font-extrabold transition flex items-center justify-center gap-1 bg-[#991b1b] text-white shadow whitespace-nowrap'
                             : 'py-2.5 px-1.5 sm:px-2 rounded-xl text-[11px] sm:text-sm font-extrabold transition flex items-center justify-center gap-1 text-[#b0b3b8] hover:text-white hover:bg-[#242526] whitespace-nowrap';
                     }
                 }
@@ -3341,17 +3145,20 @@
                 isGroomViewMode = !!enabled;
                 var adminView = document.getElementById('adminDashboardView');
                 var groomView = document.getElementById('groomSelfBookingView');
+                var topBackBtn = document.getElementById('groomTopBackToMainBtn');
                 var labelEl = document.getElementById('toggleGroomPreviewLabel');
                 var iconEl = document.getElementById('toggleGroomPreviewIcon');
 
                 if (isGroomViewMode) {
                     if (adminView) adminView.classList.add('hidden');
                     if (groomView) groomView.classList.remove('hidden');
+                    if (topBackBtn) topBackBtn.classList.remove('hidden');
                     if (labelEl) labelEl.textContent = 'العودة للوحة الإدارة';
                     if (iconEl) iconEl.textContent = '🔙';
                     renderGroomSelfBookingView();
                 } else {
                     if (groomView) groomView.classList.add('hidden');
+                    if (topBackBtn) topBackBtn.classList.add('hidden');
                     if (adminView) adminView.classList.remove('hidden');
                     if (labelEl) labelEl.textContent = 'صفحة العريس';
                     if (iconEl) iconEl.textContent = '👁️';
@@ -3368,40 +3175,27 @@
                 renderAccounts();
             }
 
-            function getGroomBookingShareUrl(optionalPhone) {
-                var cleanPhone = String(optionalPhone || '').replace(/[^0-9]/g, '');
+            function getGroomBookingShareUrl() {
                 try {
                     var url = new URL(window.location.href);
                     url.hash = '';
-                    var queryParts = ['book=1'];
-                    if (cleanPhone) {
-                        queryParts.push('phone=' + encodeURIComponent(cleanPhone));
-                    }
-                    url.search = '?' + queryParts.join('&');
+                    url.search = '?book=1';
                     return url.toString();
                 } catch (e) {
                     var base = window.location.href.split('#')[0].split('?')[0];
-                    return base + '?book=1' + (cleanPhone ? ('&phone=' + encodeURIComponent(cleanPhone)) : '');
+                    return base + '?book=1';
                 }
-            }
-
-            function syncGroomDirectLinkPreview() {
-                var linkInput = document.getElementById('groomDirectLinkInput');
-                var phoneInput = document.getElementById('groomWhatsAppTargetPhone');
-                if (!linkInput) return;
-                var rawPhone = phoneInput ? phoneInput.value.trim() : '';
-                linkInput.value = getGroomBookingShareUrl(rawPhone);
             }
 
             function openGroomLinkShareModal() {
+                var linkInput = document.getElementById('groomDirectLinkInput');
                 var phoneInput = document.getElementById('groomWhatsAppTargetPhone');
-                if (phoneInput && !phoneInput.value) {
-                    var groomFormPhone = document.getElementById('groomFormPhone');
-                    if (groomFormPhone && groomFormPhone.value.trim()) {
-                        phoneInput.value = groomFormPhone.value.trim();
-                    }
+                if (linkInput) {
+                    linkInput.value = getGroomBookingShareUrl();
                 }
-                syncGroomDirectLinkPreview();
+                if (phoneInput) {
+                    phoneInput.value = '';
+                }
                 openModal('groomLinkModal');
                 if (phoneInput) {
                     setTimeout(function () {
@@ -3414,8 +3208,8 @@
                 }
             }
 
-            function buildGroomWhatsAppMessage(optionalPhone) {
-                var shareUrl = getGroomBookingShareUrl(optionalPhone);
+            function buildGroomWhatsAppMessage() {
+                var shareUrl = getGroomBookingShareUrl();
                 return 'لباكدجات التصوير والحجز المباشر ندخل على اللينك\n' + shareUrl;
             }
 
@@ -3429,19 +3223,24 @@
                     return;
                 }
 
-                syncGroomDirectLinkPreview();
-                var shareUrl = getGroomBookingShareUrl(rawPhone);
-                var messageText = buildGroomWhatsAppMessage(rawPhone);
+                var messageText = buildGroomWhatsAppMessage();
                 var encodedMsg = encodeURIComponent(messageText);
-                var waMeUrl = 'https://wa.me/' + formattedPhone + '?text=' + encodedMsg;
+                var webWhatsAppUrl = 'https://api.whatsapp.com/send?phone=' + formattedPhone + '&text=' + encodedMsg;
                 var appWhatsAppUrl = 'whatsapp://send?phone=' + formattedPhone + '&text=' + encodedMsg;
 
-                copyTextSilently(shareUrl, 'تم نسخ اللينك وجاري فتح واتساب على رقم العريس...');
-
+                var openedTab = null;
                 try {
-                    window.location.href = waMeUrl;
+                    openedTab = window.open(webWhatsAppUrl, '_blank', 'noopener,noreferrer');
                 } catch (e) {
-                    window.location.href = appWhatsAppUrl;
+                    openedTab = null;
+                }
+
+                if (!openedTab) {
+                    try {
+                        window.location.href = appWhatsAppUrl;
+                    } catch (err) {
+                        window.location.href = webWhatsAppUrl;
+                    }
                 }
             }
 
@@ -3498,22 +3297,18 @@
                     });
                 }
 
-                var openGroomLinkTriggers = document.querySelectorAll('#groomPageLinkBtn, [data-open-groom-link]');
-                for (var gl = 0; gl < openGroomLinkTriggers.length; gl++) {
-                    openGroomLinkTriggers[gl].addEventListener('click', function (e) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        openGroomLinkShareModal();
-                    });
+                var openGroomLinkBtn = document.getElementById('openGroomLinkModalBtn');
+                if (openGroomLinkBtn) {
+                    openGroomLinkBtn.addEventListener('click', openGroomLinkShareModal);
                 }
 
                 var copyGroomLinkBtn = document.getElementById('copyGroomDirectLinkBtn');
                 if (copyGroomLinkBtn) {
                     copyGroomLinkBtn.addEventListener('click', function () {
-                        syncGroomDirectLinkPreview();
+                        var directUrl = getGroomBookingShareUrl();
                         var linkInput = document.getElementById('groomDirectLinkInput');
-                        var directUrl = linkInput ? linkInput.value : getGroomBookingShareUrl();
                         if (linkInput) {
+                            linkInput.value = directUrl;
                             try {
                                 linkInput.select();
                                 linkInput.setSelectionRange(0, linkInput.value.length);
@@ -3527,15 +3322,11 @@
 
                 var sendGroomWaBtn = document.getElementById('sendGroomLinkWhatsAppBtn');
                 if (sendGroomWaBtn) {
-                    sendGroomWaBtn.addEventListener('click', function (e) {
-                        e.preventDefault();
-                        launchDirectWhatsAppToGroom();
-                    });
+                    sendGroomWaBtn.addEventListener('click', launchDirectWhatsAppToGroom);
                 }
 
                 var groomWaPhoneInput = document.getElementById('groomWhatsAppTargetPhone');
                 if (groomWaPhoneInput) {
-                    groomWaPhoneInput.addEventListener('input', syncGroomDirectLinkPreview);
                     groomWaPhoneInput.addEventListener('keydown', function (e) {
                         if (e.key === 'Enter') {
                             e.preventDefault();
@@ -3707,7 +3498,7 @@
                             }
                         }
 
-                        var newConfirmedBooking = {
+                        var newRequest = {
                             id: 'bk_groom_' + Date.now(),
                             groomName: gName,
                             brideName: bName,
@@ -3715,8 +3506,8 @@
                             secondPhone: gSecondPhone,
                             date: gDate,
                             location: gLoc,
-                            status: 'confirmed',
-                            isGroomRequest: false,
+                            status: 'unconfirmed',
+                            isGroomRequest: true,
                             packageId: mainPkgObj ? mainPkgObj.id : '',
                             packageName: mainPkgObj ? mainPkgObj.name : 'Custom Groom Selection',
                             addonIds: addonIdsArr,
@@ -3726,10 +3517,8 @@
                             notes: gNotes
                         };
 
-                        appState.bookings.unshift(newConfirmedBooking);
-                        activeStatusFilter = 'confirmed';
+                        appState.bookings.unshift(newRequest);
                         saveState();
-                        renderGroomRequestsBelowAlert();
 
                         var summaryCard = document.getElementById('groomSubmittedSummaryCard');
                         var subName = document.getElementById('submittedGroomName');
@@ -3741,7 +3530,7 @@
                         if (subTotal) subTotal.textContent = formatCurrency(calcTotal);
                         if (summaryCard) summaryCard.classList.remove('hidden');
 
-                        showToast('تم تسجيل وتأكيد الحجز بنجاح');
+                        showToast('تم إرسال طلب الحجز بنجاح');
                     });
                 }
 
@@ -3823,7 +3612,6 @@
                         for (var ab = 0; ab < appState.bookings.length; ab++) {
                             if (appState.bookings[ab].id === accId) {
                                 appState.bookings[ab].status = 'confirmed';
-                                appState.bookings[ab].isGroomRequest = false;
                                 break;
                             }
                         }
@@ -3936,28 +3724,15 @@
                 updateBellMuteButtonUI();
 
                 var isBookParam = false;
-                var presetPhoneParam = '';
                 try {
                     var params = new URLSearchParams(window.location.search);
                     isBookParam = params.get('book') === '1';
-                    presetPhoneParam = (params.get('phone') || '').trim();
                 } catch (e) {
                     isBookParam = window.location.search.indexOf('book=1') !== -1;
                 }
 
                 if (isBookParam) {
                     setGroomViewMode(true);
-                    if (presetPhoneParam) {
-                        var gPhoneInput = document.getElementById('groomFormPhone');
-                        var waTargetInput = document.getElementById('groomWhatsAppTargetPhone');
-                        if (gPhoneInput && !gPhoneInput.value) {
-                            gPhoneInput.value = presetPhoneParam;
-                        }
-                        if (waTargetInput && !waTargetInput.value) {
-                            waTargetInput.value = presetPhoneParam;
-                        }
-                        syncGroomDirectLinkPreview();
-                    }
                 } else {
                     setGroomViewMode(false);
                     ensureAudioContextUnlocked();
