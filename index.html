@@ -2306,6 +2306,36 @@
                         'Promo Packages': 2
                     };
 
+                    // Compact ID shortcuts for ultra-short URLs while preserving custom IDs
+                    var pkgIdShortMap = {
+                        'pkg_photo_1': 'p1',
+                        'pkg_photo_2': 'p2',
+                        'pkg_photo_3': 'p3',
+                        'pkg_photo_4': 'p4',
+                        'pkg_eng_1': 'e1',
+                        'pkg_eng_2': 'e2',
+                        'pkg_promo_1': 'r1',
+                        'pkg_promo_2': 'r2'
+                    };
+                    var pkgIdExpandMap = {};
+                    Object.keys(pkgIdShortMap).forEach(function (k) {
+                        pkgIdExpandMap[pkgIdShortMap[k]] = k;
+                    });
+
+                    var addonIdShortMap = {
+                        'addon_1': 'a1',
+                        'addon_2': 'a2',
+                        'addon_3': 'a3'
+                    };
+                    var addonIdExpandMap = {};
+                    Object.keys(addonIdShortMap).forEach(function (k) {
+                        addonIdExpandMap[addonIdShortMap[k]] = k;
+                    });
+
+                    function packPkgId(id) {
+                        return pkgIdShortMap[id] || id;
+                    }
+
                     // Encode only packages modified from defaults or newly created
                     var pkgDiffs = [];
                     var currentPkgIds = {};
@@ -2313,9 +2343,10 @@
                         var pkg = state.packages[pIdx];
                         currentPkgIds[pkg.id] = true;
                         var defPkg = defaultPkgMap[pkg.id];
+                        var packedId = packPkgId(pkg.id);
                         if (!defPkg) {
                             pkgDiffs.push([
-                                pkg.id,
+                                packedId,
                                 catCodeMap[pkg.category] !== undefined ? catCodeMap[pkg.category] : pkg.category,
                                 pkg.name,
                                 pkg.badge || '',
@@ -2323,7 +2354,7 @@
                                 pkg.details || ''
                             ]);
                         } else {
-                            var diffObj = [pkg.id];
+                            var diffObj = [packedId];
                             var hasChange = false;
                             if (Number(pkg.price) !== Number(defPkg.price)) {
                                 diffObj[1] = Number(pkg.price) || 0;
@@ -2354,7 +2385,7 @@
                     var removedDefaultPkgs = [];
                     for (var rIdx = 0; rIdx < defaults.packages.length; rIdx++) {
                         if (!currentPkgIds[defaults.packages[rIdx].id]) {
-                            removedDefaultPkgs.push(defaults.packages[rIdx].id);
+                            removedDefaultPkgs.push(packPkgId(defaults.packages[rIdx].id));
                         }
                     }
 
@@ -2365,22 +2396,23 @@
                         var adn = state.addons[aIdx];
                         currentAddonIds[adn.id] = true;
                         var defAdn = defaultAddonMap[adn.id];
+                        var packedAddonId = addonIdShortMap[adn.id] || adn.id;
                         if (!defAdn) {
-                            addonDiffs.push([adn.id, adn.name, adn.badge || '', Number(adn.price) || 0, adn.details || '']);
+                            addonDiffs.push([packedAddonId, adn.name, adn.badge || '', Number(adn.price) || 0, adn.details || '']);
                         } else if (
                             Number(adn.price) !== Number(defAdn.price) ||
                             adn.name !== defAdn.name ||
                             (adn.badge || '') !== (defAdn.badge || '') ||
                             (adn.details || '') !== (defAdn.details || '')
                         ) {
-                            addonDiffs.push([adn.id, adn.name, adn.badge || '', Number(adn.price) || 0, adn.details || '']);
+                            addonDiffs.push([packedAddonId, adn.name, adn.badge || '', Number(adn.price) || 0, adn.details || '']);
                         }
                     }
 
                     var removedDefaultAddons = [];
                     for (var raIdx = 0; raIdx < defaults.addons.length; raIdx++) {
                         if (!currentAddonIds[defaults.addons[raIdx].id]) {
-                            removedDefaultAddons.push(defaults.addons[raIdx].id);
+                            removedDefaultAddons.push(addonIdShortMap[defaults.addons[raIdx].id] || defaults.addons[raIdx].id);
                         }
                     }
 
@@ -2393,7 +2425,7 @@
                             var expMs = getOfferExpiryMs(x);
                             expMin = expMs > 0 ? Math.floor(expMs / 60000) : 0;
                         }
-                        var tIds = Array.isArray(x.targetPackageIds) ? x.targetPackageIds : [];
+                        var tIds = Array.isArray(x.targetPackageIds) ? x.targetPackageIds.map(packPkgId) : [];
                         var row = [
                             x.title,
                             mCode,
@@ -2433,9 +2465,9 @@
                     if (addonDiffs.length > 0) compactPayload.a = addonDiffs;
                     if (removedDefaultAddons.length > 0) compactPayload.ra = removedDefaultAddons;
 
-                    // If nothing customized and no active offers, return ultra-short #p=1
+                    // Distinct compact showcase tag when there are no diffs/active offers
                     if (Object.keys(compactPayload).length === 0) {
-                        return Promise.resolve(base + '#p=1');
+                        return Promise.resolve(base + '#p=v0');
                     }
 
                     var jsonStr = JSON.stringify(compactPayload);
@@ -2458,17 +2490,17 @@
                         return new Response(cs.readable).arrayBuffer().then(function (compressedBuf) {
                             var compressedBytes = new Uint8Array(compressedBuf);
                             if (compressedBytes.length < utf8Bytes.length) {
-                                return bytesToBase64Url(compressedBytes, 'z');
+                                return bytesToBase64Url(compressedBytes, 'c');
                             }
-                            return bytesToBase64Url(utf8Bytes, 'j');
+                            return bytesToBase64Url(utf8Bytes, 't');
                         }).catch(function () {
-                            return bytesToBase64Url(utf8Bytes, 'j');
+                            return bytesToBase64Url(utf8Bytes, 't');
                         });
                     }
 
-                    return Promise.resolve(bytesToBase64Url(utf8Bytes, 'j'));
+                    return Promise.resolve(bytesToBase64Url(utf8Bytes, 't'));
                 } catch (e) {
-                    return Promise.resolve(base + '#p=1');
+                    return Promise.resolve(base + '#p=v0');
                 }
             }
 
@@ -2480,13 +2512,13 @@
                 } else if (h.indexOf('data=') !== -1) {
                     token = h.slice(h.indexOf('data=') + 5).split('&')[0];
                 }
-                if (!token || token === '1') return Promise.resolve(null);
+                if (!token || token === '1' || token === 'v0') return Promise.resolve(null);
 
                 try {
                     var encodingFlag = '';
                     var payloadToken = token;
                     var firstChar = token.charAt(0);
-                    if (firstChar === 'z' || firstChar === 'j' || firstChar === 'u') {
+                    if (firstChar === 'c' || firstChar === 't' || firstChar === 'z' || firstChar === 'j' || firstChar === 'u') {
                         encodingFlag = firstChar;
                         payloadToken = token.slice(1);
                     }
@@ -2499,6 +2531,29 @@
                     var rawBytes = new Uint8Array(binStr.length);
                     for (var i = 0; i < binStr.length; i++) {
                         rawBytes[i] = binStr.charCodeAt(i);
+                    }
+
+                    function expandPkgId(id) {
+                        var map = {
+                            'p1': 'pkg_photo_1',
+                            'p2': 'pkg_photo_2',
+                            'p3': 'pkg_photo_3',
+                            'p4': 'pkg_photo_4',
+                            'e1': 'pkg_eng_1',
+                            'e2': 'pkg_eng_2',
+                            'r1': 'pkg_promo_1',
+                            'r2': 'pkg_promo_2'
+                        };
+                        return map[id] || id;
+                    }
+
+                    function expandAddonId(id) {
+                        var map = {
+                            'a1': 'addon_1',
+                            'a2': 'addon_2',
+                            'a3': 'addon_3'
+                        };
+                        return map[id] || id;
                     }
 
                     function decodeJsonBytes(bytesArr) {
@@ -2531,15 +2586,15 @@
                                 var expRaw = Number(row[5]) || 0;
                                 var expMsVal = expRaw > 0 ? (expRaw < 10000000000 ? expRaw * 60000 : expRaw) : 0;
                                 expIso = expMsVal > 0 ? new Date(expMsVal).toISOString() : '';
-                                if (Array.isArray(row[6])) targetIds = row[6];
+                                if (Array.isArray(row[6])) targetIds = row[6].map(expandPkgId);
                             } else if (mappedMode === 'annual' || mappedMode === 'weekly') {
-                                if (Array.isArray(row[4])) targetIds = row[4];
+                                if (Array.isArray(row[4])) targetIds = row[4].map(expandPkgId);
                             } else {
-                                if (Array.isArray(row[4])) targetIds = row[4];
+                                if (Array.isArray(row[4])) targetIds = row[4].map(expandPkgId);
                                 if (Array.isArray(row[5])) actDays = row[5];
                                 if (Array.isArray(row[6])) specDates = row[6];
                                 if (Array.isArray(row[6]) && row.length > 7) {
-                                    targetIds = Array.isArray(row[6]) ? row[6] : [];
+                                    targetIds = Array.isArray(row[6]) ? row[6].map(expandPkgId) : [];
                                     actDays = Array.isArray(row[7]) ? row[7] : [];
                                     specDates = Array.isArray(row[8]) ? row[8] : [];
                                 }
@@ -2564,7 +2619,7 @@
                         var removedPSet = {};
                         if (Array.isArray(parsed.rp)) {
                             for (var rp = 0; rp < parsed.rp.length; rp++) {
-                                removedPSet[parsed.rp[rp]] = true;
+                                removedPSet[expandPkgId(parsed.rp[rp])] = true;
                             }
                         }
                         var mergedPackages = baseCatalog.packages.filter(function (item) {
@@ -2575,7 +2630,7 @@
                             for (var p = 0; p < parsed.p.length; p++) {
                                 var parr = parsed.p[p];
                                 if (!Array.isArray(parr)) continue;
-                                var pId = parr[0];
+                                var pId = expandPkgId(parr[0]);
                                 var existingIdx = mergedPackages.findIndex(function (item) { return item.id === pId; });
                                 if (existingIdx !== -1) {
                                     var curItem = Object.assign({}, mergedPackages[existingIdx]);
@@ -2607,7 +2662,7 @@
                         var removedASet = {};
                         if (Array.isArray(parsed.ra)) {
                             for (var ra = 0; ra < parsed.ra.length; ra++) {
-                                removedASet[parsed.ra[ra]] = true;
+                                removedASet[expandAddonId(parsed.ra[ra])] = true;
                             }
                         }
                         var mergedAddons = baseCatalog.addons.filter(function (item) {
@@ -2619,7 +2674,7 @@
                                 var aarr = parsed.a[a];
                                 if (!Array.isArray(aarr)) continue;
                                 var aObj = {
-                                    id: aarr[0],
+                                    id: expandAddonId(aarr[0]),
                                     category: 'Add-ons',
                                     name: aarr[1] || '',
                                     badge: aarr[2] || '',
@@ -2644,7 +2699,7 @@
                         };
                     }
 
-                    if (encodingFlag === 'z' && typeof DecompressionStream !== 'undefined') {
+                    if ((encodingFlag === 'c' || encodingFlag === 'z') && typeof DecompressionStream !== 'undefined') {
                         var ds = new DecompressionStream('deflate-raw');
                         var writer = ds.writable.getWriter();
                         writer.write(rawBytes);
