@@ -2752,102 +2752,6 @@
                 }
             }
 
-            function parseSharedCatalogFromHash(rawHash) {
-                var h = String(rawHash || '');
-                var token = '';
-                if (h.indexOf('#p=') === 0) {
-                    token = h.slice(3).split('&')[0];
-                } else if (h.indexOf('data=') !== -1) {
-                    token = h.slice(h.indexOf('data=') + 5).split('&')[0];
-                }
-                if (!token || token === '1') return null;
-                try {
-                    var b64 = token.replace(/-/g, '+').replace(/_/g, '/');
-                    while (b64.length % 4 !== 0) {
-                        b64 += '=';
-                    }
-                    var binStr = atob(b64);
-                    var bytes = new Uint8Array(binStr.length);
-                    for (var i = 0; i < binStr.length; i++) {
-                        bytes[i] = binStr.charCodeAt(i);
-                    }
-                    var jsonStr = new TextDecoder().decode(bytes);
-                    var parsed = JSON.parse(jsonStr);
-                    if (!parsed || typeof parsed !== 'object') return null;
-
-                    var modeCodeMap = {
-                        'c': 'countdown_days',
-                        'm': 'monthly',
-                        'a': 'annual',
-                        'w': 'weekly',
-                        'd': 'specific_days'
-                    };
-
-                    var restoredOffers = Array.isArray(parsed.o) ? parsed.o.map(function (row, idx) {
-                        if (!Array.isArray(row)) {
-                            return Object.assign({}, row, { active: true });
-                        }
-                        var mappedMode = modeCodeMap[row[1]] || row[1] || 'specific_days';
-                        var expMsVal = Number(row[5]) || 0;
-                        return {
-                            id: 'shared_off_' + idx,
-                            title: row[0] || 'عرض خاص',
-                            durationType: mappedMode,
-                            discountType: (row[2] === 'p' || row[2] === 'percent') ? 'percent' : 'fixed',
-                            discountValue: Number(row[3]) || 0,
-                            countdownDays: Number(row[4]) || 0,
-                            expiresAt: expMsVal > 0 ? new Date(expMsVal).toISOString() : '',
-                            targetPackageIds: Array.isArray(row[6]) ? row[6] : [],
-                            activeDays: Array.isArray(row[7]) ? row[7] : [],
-                            specificDates: Array.isArray(row[8]) ? row[8] : [],
-                            active: true
-                        };
-                    }) : (Array.isArray(parsed.offers) ? parsed.offers : []);
-
-                    var baseCatalog = buildDefaultRichState();
-                    var mergedPackages = baseCatalog.packages.slice();
-                    if (Array.isArray(parsed.p)) {
-                        for (var p = 0; p < parsed.p.length; p++) {
-                            var parr = parsed.p[p];
-                            if (!Array.isArray(parr)) continue;
-                            var pObj = {
-                                id: parr[0],
-                                category: parr[1],
-                                name: parr[2],
-                                badge: parr[3] || '',
-                                price: Number(parr[4]) || 0,
-                                details: parr[5] || ''
-                            };
-                            var existingIdx = mergedPackages.findIndex(function (item) { return item.id === pObj.id; });
-                            if (existingIdx !== -1) {
-                                mergedPackages[existingIdx] = pObj;
-                            } else {
-                                mergedPackages.push(pObj);
-                            }
-                        }
-                    } else if (Array.isArray(parsed.packages)) {
-                        mergedPackages = parsed.packages;
-                    }
-
-                    return {
-                        packages: mergedPackages,
-                        addons: Array.isArray(parsed.a) ? parsed.a.map(function (arr) {
-                            return {
-                                id: arr[0],
-                                category: 'Add-ons',
-                                name: arr[1],
-                                badge: arr[2] || '',
-                                price: Number(arr[3]) || 0,
-                                details: arr[4] || ''
-                            };
-                        }) : (Array.isArray(parsed.addons) ? parsed.addons : baseCatalog.addons),
-                        offers: restoredOffers
-                    };
-                } catch (e) {
-                    return null;
-                }
-            }
-
             function sendShareLinkViaWhatsapp(phoneInputVal, preLinkMsgVal, urlVal) {
                 var digits = String(phoneInputVal || '').replace(/\D/g, '');
                 if (!digits) {
@@ -5139,19 +5043,6 @@
                         document.getElementById('sharePackagesUrlField').value = pkgUrl;
                         sendShareLinkViaWhatsapp(ph, preMsg, pkgUrl);
                     });
-                });
-
-                document.getElementById('copyPackagesUrlNowBtn').addEventListener('click', function () {
-                    copyTextToClipboard(document.getElementById('sharePackagesUrlField').value, 'تم نسخ رابط عرض الباكدجات');
-                });
-
-                document.getElementById('sendPackagesUrlWhatsappBtn').addEventListener('click', function () {
-                    var ph = document.getElementById('sharePackagesWaPhoneInput').value;
-                    var preMsg = document.getElementById('sharePackagesPreLinkMsgInput').value;
-                    state.shareConfig.packagesPhone = ph.trim();
-                    state.shareConfig.packagesPreMessage = preMsg;
-                    saveStateSafely();
-                    sendShareLinkViaWhatsapp(ph, preMsg, document.getElementById('sharePackagesUrlField').value);
                 });
 
                 document.getElementById('openBackupModalBtn').addEventListener('click', function () {
