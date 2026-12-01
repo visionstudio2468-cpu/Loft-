@@ -587,6 +587,16 @@
 
     <!-- Main Application Container -->
     <div class="max-w-3xl mx-auto px-3 sm:px-5 pt-3.5 pb-20">
+        <!-- Small Top Corner Cloud Icon -->
+        <div id="topCornerCloudWrap" class="flex items-center justify-end mb-1.5">
+            <button type="button" id="topCornerCloudBtn" aria-label="السحابة" title="السحابة"
+                class="top-action-pill-item cursor-pointer !flex-none !px-2.5 !py-1 !text-[10px]">
+                <svg class="w-3.5 h-3.5 text-[#60A5FA] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17.5 19H7a5 5 0 0 1-.4-9.97A7 7 0 0 1 19.8 7.5 4.5 4.5 0 0 1 17.5 19Z"/>
+                </svg>
+                <span>السحابة</span>
+            </button>
+        </div>
 
         <!-- Standalone Studio Logo & Brand Header Card -->
         <header id="standardStudioHeader" class="studio-card p-4 sm:p-5 mb-3 relative overflow-hidden">
@@ -1793,7 +1803,7 @@
                     حفظ وتفعيل القفل
                 </button>
             </form>
-
+            <!-- Admin Password & Lock Settings Modal -->
             <div id="panel_manage_existing_password" class="hidden space-y-3">
                 <form id="form_change_password" class="space-y-2.5">
                     <div>
@@ -1826,6 +1836,76 @@
                         إلغاء كلمة المرور (فتح بدون كلمة مرور)
                     </button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cloud Firestore Sync Modal -->
+    <div id="modal_cloud_sync" class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center p-3 overflow-y-auto">
+        <div class="modal-card w-full max-w-md p-4 sm:p-5 space-y-3.5 my-auto border-[#3B82F6]/50">
+            <div class="flex items-center justify-between pb-2.5 border-b border-[#2E3340]">
+                <div>
+                    <h3 class="text-base font-black text-white">مزامنة السحابة (Firestore)</h3>
+                    <p class="text-[11px] font-bold text-[#9CA3AF] mt-0.5">استقبال طلبات حجز العرسان تلقائياً</p>
+                </div>
+                <button type="button" data-close-modal="modal_cloud_sync" class="w-8 h-8 rounded-lg bg-[#16181D] border border-[#2E3340] text-[#9CA3AF] hover:text-white font-bold cursor-pointer">✕</button>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-[#16181D] border border-[#2E3340] flex items-center justify-between text-xs font-extrabold">
+                <span class="text-[#9CA3AF]">حالة الاتصال:</span>
+                <span id="cloudSyncStatusLabel" class="text-[#9CA3AF]">غير متصل</span>
+            </div>
+
+            <form id="form_cloud_sync" class="space-y-2.5">
+                <div>
+                    <label for="cloud_projectId" class="block text-xs font-bold text-[#9CA3AF] mb-1">Firebase Project ID</label>
+                    <input type="text" id="cloud_projectId" placeholder="my-studio-project"
+                        class="studio-input w-full py-2 px-3 text-xs font-en" dir="ltr">
+                </div>
+                <div>
+                    <label for="cloud_apiKey" class="block text-xs font-bold text-[#9CA3AF] mb-1">Firebase Web API Key</label>
+                    <input type="text" id="cloud_apiKey" placeholder="AIzaSy..."
+                        class="studio-input w-full py-2 px-3 text-xs font-en" dir="ltr">
+                </div>
+                <div>
+                    <label for="cloud_studioId" class="block text-xs font-bold text-[#9CA3AF] mb-1">Studio ID</label>
+                    <input type="text" id="cloud_studioId" placeholder="dego_oways_main"
+                        class="studio-input w-full py-2 px-3 text-xs font-en" dir="ltr">
+                </div>
+                <div>
+                    <label for="cloud_rawConfigInput" class="block text-xs font-bold text-[#9CA3AF] mb-1">أو الصق كود firebaseConfig من Firebase مباشرة</label>
+                    <textarea id="cloud_rawConfigInput" rows="2" placeholder='{"apiKey":"AIza...","projectId":"..."}'
+                        class="studio-input w-full py-2 px-3 text-[11px] font-en" dir="ltr"></textarea>
+                </div>
+
+                <label class="flex items-center gap-2 text-xs font-bold text-white cursor-pointer pt-1">
+                    <input type="checkbox" id="cloud_autoSync" checked class="w-4 h-4 accent-[#2D6BFF]">
+                    <span>مزامنة تلقائية مستمرة للطلبات الجديدة</span>
+                </label>
+
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="submit" class="btn-blue-primary py-2.5 px-3 text-xs font-black cursor-pointer">
+                        حفظ وتشغيل المزامنة
+                    </button>
+                    <button type="button" id="cloudSyncNowBtn" class="btn-dark-pill py-2.5 px-3 text-xs font-black text-[#93C5FD] cursor-pointer">
+                        مزامنة الآن
+                    </button>
+                </div>
+            </form>
+
+            <div class="bg-[#16181D] border border-[#2E3340] rounded-xl p-3 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-[#93C5FD]">قواعد Firestore Security Rules</span>
+                    <button type="button" id="copyFirestoreRulesBtn" class="btn-dark-pill px-2.5 py-1 text-[11px] font-bold text-[#93C5FD] cursor-pointer">نسخ القواعد</button>
+                </div>
+                <pre id="firestoreRulesCode" class="text-[11px] font-en text-[#E5E7EB] bg-[#121418] p-2.5 rounded-lg overflow-x-auto leading-relaxed" dir="ltr">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /dego_oways_studios/{studioId}/client_requests/{requestId} {
+      allow read, write: if true;
+    }
+  }
+}</pre>
             </div>
         </div>
     </div>
@@ -1864,6 +1944,12 @@
                 return {
                     adminLockEnabled: false,
                     adminPassword: '',
+                    cloudSync: {
+                        projectId: '',
+                        apiKey: '',
+                        studioId: 'dego_oways_main',
+                        autoSync: true
+                    },
                     unitCosts: {
                         album30x80Cost: 650,
                         tabluo50x70Cost: 350,
@@ -2160,7 +2246,8 @@
                         adminLockEnabled: Boolean(parsed.adminLockEnabled && parsed.adminPassword),
                         adminPassword: parsed.adminPassword ? String(parsed.adminPassword) : '',
                         unitCosts: Object.assign({}, fallback.unitCosts, parsed.unitCosts || {}),
-                        shareConfig: Object.assign({}, fallback.shareConfig, parsed.shareConfig || {}),
+                    cloudSync: Object.assign({}, fallback.cloudSync, parsed.cloudSync || {}),
+                    shareConfig: Object.assign({}, fallback.shareConfig, parsed.shareConfig || {}),
                         packages: Array.isArray(parsed.packages) && parsed.packages.length > 0 ? parsed.packages : fallback.packages,
                         addons: Array.isArray(parsed.addons) ? parsed.addons : fallback.addons,
                         offers: Array.isArray(parsed.offers) ? parsed.offers : fallback.offers,
@@ -2350,6 +2437,215 @@
                 if (activeTab === 'calendar') renderCalendarView();
                 if (activeTab === 'accounts') renderAccountsView();
                 showToast('تم رفض وحذف طلب الحجز');
+            }
+
+            // =====================================================================
+            // CLOUD FIRESTORE SYNC FOR CLIENT BOOKING REQUESTS
+            // =====================================================================
+            var cloudPollTimer = null;
+            var cloudSyncInFlight = false;
+
+            function getFirestoreCollectionUrl(cfg) {
+                var projectId = String((cfg && cfg.projectId) || '').trim();
+                var studioId = encodeURIComponent(String((cfg && cfg.studioId) || 'dego_oways_main').trim() || 'dego_oways_main');
+                if (!projectId) return '';
+                var base = 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(projectId) +
+                    '/databases/(default)/documents/dego_oways_studios/' + studioId + '/client_requests';
+                var apiKey = String((cfg && cfg.apiKey) || '').trim();
+                return apiKey ? (base + '?key=' + encodeURIComponent(apiKey)) : base;
+            }
+
+            function parseFirebaseConfigInput(rawText, fallbackProjectId, fallbackApiKey) {
+                var projectId = String(fallbackProjectId || '').trim();
+                var apiKey = String(fallbackApiKey || '').trim();
+                var raw = String(rawText || '').trim();
+
+                if (raw) {
+                    var pidMatch = raw.match(/projectId\s*[:=]\s*["']([^"']+)["']/i);
+                    var keyMatch = raw.match(/apiKey\s*[:=]\s*["']([^"']+)["']/i);
+                    if (pidMatch && pidMatch[1]) projectId = pidMatch[1].trim();
+                    if (keyMatch && keyMatch[1]) apiKey = keyMatch[1].trim();
+                }
+
+                // If user pasted a full Firebase console URL containing /project/<id>
+                var urlPidMatch = projectId.match(/\/project\/([a-zA-Z0-9_-]+)/);
+                if (urlPidMatch && urlPidMatch[1]) {
+                    projectId = urlPidMatch[1].trim();
+                }
+
+                return { projectId: projectId, apiKey: apiKey };
+            }
+
+            function toFirestoreValue(val) {
+                if (typeof val === 'number') {
+                    return Number.isInteger(val) ? { integerValue: String(val) } : { doubleValue: val };
+                }
+                if (typeof val === 'boolean') {
+                    return { booleanValue: val };
+                }
+                if (Array.isArray(val)) {
+                    return { arrayValue: { values: val.map(toFirestoreValue) } };
+                }
+                return { stringValue: String(val == null ? '' : val) };
+            }
+
+            function fromFirestoreValue(fVal) {
+                if (!fVal || typeof fVal !== 'object') return '';
+                if (Object.prototype.hasOwnProperty.call(fVal, 'stringValue')) return fVal.stringValue;
+                if (Object.prototype.hasOwnProperty.call(fVal, 'integerValue')) return Number(fVal.integerValue);
+                if (Object.prototype.hasOwnProperty.call(fVal, 'doubleValue')) return Number(fVal.doubleValue);
+                if (Object.prototype.hasOwnProperty.call(fVal, 'booleanValue')) return Boolean(fVal.booleanValue);
+                if (Object.prototype.hasOwnProperty.call(fVal, 'arrayValue')) {
+                    var arr = (fVal.arrayValue && fVal.arrayValue.values) || [];
+                    return arr.map(fromFirestoreValue);
+                }
+                return '';
+            }
+
+            function parseFirestoreClientRequestDoc(doc) {
+                try {
+                    if (!doc || !doc.fields) return null;
+                    var f = doc.fields;
+                    var docId = doc.name ? String(doc.name).split('/').pop() : '';
+                    var idVal = String(fromFirestoreValue(f.id) || docId || ('bk_cloud_' + Date.now()));
+                    var groomName = String(fromFirestoreValue(f.groomName) || '').trim();
+                    if (!groomName) return null;
+                    var eventDate = String(fromFirestoreValue(f.date) || getTodayStr());
+                    return {
+                        id: idVal,
+                        groomName: groomName,
+                        brideName: String(fromFirestoreValue(f.brideName) || '').trim(),
+                        phone: String(fromFirestoreValue(f.phone) || '').trim(),
+                        secondPhone: String(fromFirestoreValue(f.secondPhone) || '').trim(),
+                        photoLocation: String(fromFirestoreValue(f.photoLocation) || '').trim(),
+                        date: eventDate,
+                        packageIds: Array.isArray(fromFirestoreValue(f.packageIds)) ? fromFirestoreValue(f.packageIds) : [],
+                        addonIds: Array.isArray(fromFirestoreValue(f.addonIds)) ? fromFirestoreValue(f.addonIds) : [],
+                        totalPrice: Number(fromFirestoreValue(f.totalPrice)) || 0,
+                        paidAmount: Number(fromFirestoreValue(f.paidAmount)) || 0,
+                        paymentMethod: String(fromFirestoreValue(f.paymentMethod) || 'نقدي'),
+                        status: (eventDate < getTodayStr()) ? 'منتهي' : 'معلق',
+                        isClientRequest: true,
+                        notes: String(fromFirestoreValue(f.notes) || '').trim()
+                    };
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function updateCloudStatusUi(text, colorClass) {
+                var el = document.getElementById('cloudSyncStatusLabel');
+                if (!el) return;
+                el.textContent = text;
+                el.className = colorClass || 'text-[#9CA3AF]';
+            }
+
+            function pushBookingToFirestore(record) {
+                try {
+                    var cfg = state.cloudSync || {};
+                    var url = getFirestoreDocumentUrl(cfg, record.id);
+                    if (!url) return;
+                    var payload = {
+                        fields: {
+                            id: toFirestoreValue(record.id),
+                            groomName: toFirestoreValue(record.groomName),
+                            brideName: toFirestoreValue(record.brideName),
+                            phone: toFirestoreValue(record.phone),
+                            secondPhone: toFirestoreValue(record.secondPhone),
+                            photoLocation: toFirestoreValue(record.photoLocation),
+                            date: toFirestoreValue(record.date),
+                            packageIds: toFirestoreValue(record.packageIds || []),
+                            addonIds: toFirestoreValue(record.addonIds || []),
+                            totalPrice: toFirestoreValue(Number(record.totalPrice) || 0),
+                            paidAmount: toFirestoreValue(Number(record.paidAmount) || 0),
+                            paymentMethod: toFirestoreValue(record.paymentMethod || 'نقدي'),
+                            status: toFirestoreValue('معلق'),
+                            notes: toFirestoreValue(record.notes || ''),
+                            createdAt: toFirestoreValue(new Date().toISOString())
+                        }
+                    };
+                    fetch(url, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    }).catch(function () {});
+                } catch (e) {}
+            }
+
+            function pullBookingsFromFirestore(showFeedback) {
+                var cfg = state.cloudSync || {};
+                var url = getFirestoreCollectionUrl(cfg);
+                if (!url) {
+                    updateCloudStatusUi('أدخل Project ID أولاً', 'text-[#9CA3AF]');
+                    if (showFeedback) showToast('أدخل Firebase Project ID لإتمام المزامنة السحابية');
+                    return;
+                }
+                if (cloudSyncInFlight) return;
+                cloudSyncInFlight = true;
+                updateCloudStatusUi('جاري المزامنة...', 'text-[#93C5FD]');
+
+                fetch(url)
+                    .then(function (res) {
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        return res.json();
+                    })
+                    .then(function (data) {
+                        var docs = (data && Array.isArray(data.documents)) ? data.documents : [];
+                        var addedCount = 0;
+                        for (var i = 0; i < docs.length; i++) {
+                            var parsedBk = parseFirestoreClientRequestDoc(docs[i]);
+                            if (parsedBk && upsertIncomingClientBooking(parsedBk, false)) {
+                                addedCount++;
+                            }
+                        }
+                        updateCloudStatusUi('متصل • مزامنة نشطة', 'text-[#34D399]');
+                        if (addedCount > 0 && !isViewOnlyPackagesMode && activeTab !== 'groom' && !isAdminGateBlocked()) {
+                            if (activeTab === 'bookings' && !activeDetailBookingId) renderBookingsView();
+                            if (activeTab === 'calendar') renderCalendarView();
+                            if (activeTab === 'accounts') renderAccountsView();
+                            showToast('وصل ' + addedCount + ' طلب حجز جديد من السحابة');
+                        } else if (showFeedback) {
+                            showToast('تمت مزامنة السحابة بنجاح');
+                        }
+                    })
+                    .catch(function () {
+                        updateCloudStatusUi('تعذر الاتصال بالسحابة', 'text-rose-400');
+                        if (showFeedback) showToast('تعذر الاتصال بـ Firestore؛ تحقق من البيانات والقواعد');
+                    })
+                    .finally(function () {
+                        cloudSyncInFlight = false;
+                    });
+            }
+
+            function restartCloudSyncPolling() {
+                if (cloudPollTimer) {
+                    clearInterval(cloudPollTimer);
+                    cloudPollTimer = null;
+                }
+                var cfg = state.cloudSync || {};
+                if (!String(cfg.projectId || '').trim()) {
+                    updateCloudStatusUi('غير متصل', 'text-[#9CA3AF]');
+                    return;
+                }
+                if (cfg.autoSync !== false) {
+                    pullBookingsFromFirestore(false);
+                    cloudPollTimer = setInterval(function () {
+                        pullBookingsFromFirestore(false);
+                    }, 12000);
+                } else {
+                    updateCloudStatusUi('جاهز للمزامنة اليدوية', 'text-[#93C5FD]');
+                }
+            }
+
+            function openCloudSyncModal() {
+                if (isViewOnlyPackagesMode || isAdminGateBlocked()) return;
+                var cfg = state.cloudSync || {};
+                document.getElementById('cloud_projectId').value = cfg.projectId || '';
+                document.getElementById('cloud_apiKey').value = cfg.apiKey || '';
+                document.getElementById('cloud_studioId').value = cfg.studioId || 'dego_oways_main';
+                document.getElementById('cloud_rawConfigInput').value = cfg.rawConfig || '';
+                document.getElementById('cloud_autoSync').checked = cfg.autoSync !== false;
+                document.getElementById('modal_cloud_sync').classList.remove('hidden');
             }
 
             // =====================================================================
@@ -4055,132 +4351,128 @@
                 return false;
             }
 
-            function toggleGroomCardSelection(itemId, kind, category) {
+            function toggleGroomItemSelection(itemId, kind, category) {
                 if (kind === 'package' && category === 'Photo Packages') {
                     groomSelectedBasePhotoId = (groomSelectedBasePhotoId === itemId) ? '' : itemId;
-                } else if (kind === 'package' && isSingleSelectGroomCategory(category)) {
-                    var existsSame = false;
-                    var filtered = [];
-                    for (var i = 0; i < groomExtraSelections.length; i++) {
-                        var cur = groomExtraSelections[i];
-                        if (cur.kind === 'package' && cur.category === category) {
-                            if (cur.id === itemId) {
-                                existsSame = true;
-                            }
-                        } else {
-                            filtered.push(cur);
-                        }
-                    }
-                    if (!existsSame) {
-                        filtered.push({
-                            kind: kind,
-                            category: category,
-                            id: itemId,
-                            groupLabel: category
-                        });
-                    }
-                    groomExtraSelections = filtered;
                 } else {
-                    var foundIdx = -1;
-                    for (var j = 0; j < groomExtraSelections.length; j++) {
-                        if (groomExtraSelections[j].id === itemId && groomExtraSelections[j].kind === kind) {
-                            foundIdx = j;
+                    var idx = -1;
+                    for (var i = 0; i < groomExtraSelections.length; i++) {
+                        if (groomExtraSelections[i].id === itemId && groomExtraSelections[i].kind === kind) {
+                            idx = i;
                             break;
                         }
                     }
-                    if (foundIdx !== -1) {
-                        groomExtraSelections.splice(foundIdx, 1);
+                    if (idx !== -1) {
+                        groomExtraSelections.splice(idx, 1);
                     } else {
+                        if (isSingleSelectGroomCategory(category)) {
+                            groomExtraSelections = groomExtraSelections.filter(function (sel) {
+                                if (sel.kind !== 'package') return true;
+                                var pObj = findPkg(sel.id);
+                                return !pObj || pObj.category !== category;
+                            });
+                        }
                         groomExtraSelections.push({
-                            kind: kind,
-                            category: category,
                             id: itemId,
-                            groupLabel: category
+                            kind: kind,
+                            category: category
                         });
                     }
                 }
-                renderGroomView();
+                renderGroomCatalog();
+                updateGroomLiveSummary();
             }
 
             function renderGroomView() {
                 var dateInput = document.getElementById('groomEventDate');
-                var chosenDate = (dateInput.value || '').trim();
                 var revealed = document.getElementById('groomRevealedContent');
                 var statusText = document.getElementById('groomDateOfferStatusText');
+                var chosenDate = (dateInput.value || '').trim();
 
-                if (!groomDateSelected || !chosenDate) {
+                if (!chosenDate || !groomDateSelected) {
                     revealed.classList.add('hidden');
                     statusText.textContent = 'اختر يوم المناسبة لإظهار الباكدجات والعروض وتفاصيل الحجز';
-                    statusText.className = 'text-[11px] font-bold text-[#9CA3AF] text-center';
                     return;
                 }
 
                 revealed.classList.remove('hidden');
+
                 var activeOffers = getActiveOffersForDate(chosenDate);
                 var bannerBox = document.getElementById('groomStandaloneOfferBanner');
 
                 if (activeOffers.length > 0) {
-                    statusText.textContent = 'يوجد عرض فعال في هذا اليوم';
-                    statusText.className = 'text-[11px] font-extrabold text-[#FBBF24] text-center';
-
+                    statusText.textContent = 'يوجد عرض فعال ليوم ' + chosenDate;
                     var bHtml = '';
                     for (var o = 0; o < activeOffers.length; o++) {
+                        var off = activeOffers[o];
                         bHtml += '<div class="crimson-standalone-banner flex items-center justify-between gap-2">' +
+                            '<div class="flex items-center gap-2 min-w-0">' +
                             '<span class="offer-flame-lg">🔥</span>' +
-                            '<span class="offer-headline-lg">' + escapeHtml(activeOffers[o].title) + ' — ' + formatOfferBadgeText(activeOffers[o]) + '</span>' +
+                            '<span class="offer-headline-lg">' + escapeHtml(off.title) + ' — ' + formatOfferBadgeText(off) + '</span>' +
+                            '</div>' +
+                            '<span class="px-2 py-0.5 rounded-full bg-black/35 border border-[#FFD54F] text-[10px] font-black text-[#FFD54F] shrink-0">عرض اليوم</span>' +
                             '</div>';
                     }
                     bannerBox.innerHTML = bHtml;
                     bannerBox.classList.remove('hidden');
                 } else {
-                    statusText.textContent = 'اليوم متاح للحجز — اختر الباكدج المناسب بالأسفل';
-                    statusText.className = 'text-[11px] font-extrabold text-[#10B981] text-center';
+                    statusText.textContent = 'الأسعار الأساسية ليوم ' + chosenDate;
                     bannerBox.innerHTML = '';
                     bannerBox.classList.add('hidden');
                 }
 
+                renderGroomCatalog();
+                updateGroomLiveSummary();
+            }
+
+            function renderGroomCatalog() {
+                var dateStr = (document.getElementById('groomEventDate').value || '').trim();
+                var container = document.getElementById('groomCatalogContainer');
                 var groups = getOrderedCatalogGroups();
-                var catHtml = '';
+                var html = '';
 
                 for (var g = 0; g < groups.length; g++) {
                     var grp = groups[g];
                     if (grp.items.length === 0) continue;
 
-                    catHtml += '<div class="studio-card p-4 space-y-2.5">' +
-                        '<div class="border-b border-[#2E3340] pb-2 flex items-center justify-between">' +
+                    var singleChoiceHint = isSingleSelectGroomCategory(grp.category)
+                        ? '<span class="text-[11px] font-bold text-[#9CA3AF]">اختيار باكدج واحدة</span>'
+                        : '<span class="text-[11px] font-bold text-[#9CA3AF]">اختيار متعدد</span>';
+
+                    html += '<div class="studio-card p-4 space-y-2.5">' +
+                        '<div class="flex items-center justify-between gap-2 border-b border-[#2E3340] pb-2">' +
                         '<h3 class="font-en text-sm sm:text-base font-extrabold text-[#93C5FD]" dir="ltr">' + escapeHtml(grp.category) + '</h3>' +
-                        '<span class="text-[11px] font-bold text-[#9CA3AF]">اضغط للاختيار</span>' +
+                        singleChoiceHint +
                         '</div>';
 
                     for (var i = 0; i < grp.items.length; i++) {
                         var it = grp.items[i];
                         var kind = it._isAddon ? 'addon' : 'package';
-                        var isSel = isGroomItemSelected(it.id, kind, grp.category);
-                        var discInfo = it._isAddon
+                        var isSelected = isGroomItemSelected(it.id, kind, grp.category);
+
+                        var pInfo = it._isAddon
                             ? { originalPrice: Number(it.price) || 0, finalPrice: Number(it.price) || 0, hasDiscount: false, offer: null }
-                            : getPackageDiscount(it, chosenDate);
+                            : getPackageDiscount(it, dateStr);
 
-                        var hasOfferRibbon = !it._isAddon && Boolean(discInfo.offer);
-                        var ribbonTitle = discInfo.offer ? discInfo.offer.title : 'عرض خاص';
-                        var ribbonTag = discInfo.offer ? formatOfferBadgeText(discInfo.offer) : '';
+                        var hasActiveOfferOnPkg = !it._isAddon && Boolean(pInfo.offer);
+                        var ribbonTitle = pInfo.offer ? pInfo.offer.title : 'عرض خاص';
+                        var ribbonTag = pInfo.offer ? formatOfferBadgeText(pInfo.offer) : '';
 
-                        catHtml += '<div class="space-y-0">';
-                        if (hasOfferRibbon) {
-                            catHtml += buildTopOfferRibbonHtml(ribbonTitle, ribbonTag);
+                        html += '<div class="space-y-0">';
+                        if (hasActiveOfferOnPkg) {
+                            html += buildTopOfferRibbonHtml(ribbonTitle, ribbonTag);
                         }
-
-                        catHtml += '<button type="button" data-groom-card-id="' + escapeHtml(it.id) + '" ' +
-                            'data-groom-card-kind="' + kind + '" ' +
-                            'data-groom-card-cat="' + escapeHtml(grp.category) + '" ' +
-                            'aria-pressed="' + (isSel ? 'true' : 'false') + '" ' +
-                            'class="studio-row w-full p-3.5 space-y-1.5 text-right cursor-pointer ' +
-                            (hasOfferRibbon ? 'studio-row-with-top-offer ' : '') +
-                            (isSel ? 'border-[#3B82F6] bg-[#2563EB]/20 ring-1 ring-[#60A5FA]' : '') + '">' +
+                        html += '<div data-groom-select-id="' + escapeHtml(it.id) + '" ' +
+                            'data-groom-select-kind="' + kind + '" ' +
+                            'data-groom-select-cat="' + escapeHtml(grp.category) + '" ' +
+                            'class="studio-row p-3.5 space-y-1.5 cursor-pointer transition ' +
+                            (hasActiveOfferOnPkg ? 'studio-row-with-top-offer ' : '') +
+                            (isSelected ? 'ring-2 ring-[#3B82F6] border-[#3B82F6] bg-[#1A202C]' : '') + '">' +
                             '<div class="flex items-start justify-between gap-2">' +
-                            '<div class="min-w-0 flex-1 text-right flex items-start gap-2">' +
-                            '<span class="mt-0.5 w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ' +
-                            (isSel ? 'border-[#60A5FA] bg-[#2563EB]' : 'border-[#6B7280]') + '">' +
-                            (isSel ? '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>' : '') +
+                            '<div class="flex items-start gap-2.5 min-w-0 flex-1 text-right">' +
+                            '<span class="w-4 h-4 mt-1 rounded-full border flex items-center justify-center shrink-0 ' +
+                            (isSelected ? 'border-[#60A5FA] bg-[#2563EB]' : 'border-[#6B7280]') + '">' +
+                            (isSelected ? '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>' : '') +
                             '</span>' +
                             '<div class="min-w-0 flex-1">' +
                             '<div class="pkg-title-text text-sm sm:text-base font-black text-white">' + escapeHtml(it.name) + '</div>' +
@@ -4188,137 +4480,193 @@
                             '</div>' +
                             '</div>' +
                             '<div class="text-left shrink-0 tabular-price">' +
-                            (discInfo.hasDiscount
-                                ? '<span class="block text-[11px] line-through text-[#9CA3AF]">' + fmtMoney(discInfo.originalPrice) + '</span>'
+                            (pInfo.hasDiscount
+                                ? '<span class="block text-[11px] line-through text-[#9CA3AF]">' + fmtMoney(pInfo.originalPrice) + '</span>'
                                 : '') +
-                            '<span class="text-xs sm:text-sm font-black ' + (discInfo.hasDiscount ? 'text-[#FBBF24]' : 'text-[#60A5FA]') + '">' + fmtMoney(discInfo.finalPrice) + '</span>' +
+                            '<span class="text-xs sm:text-sm font-black ' + (pInfo.hasDiscount ? 'text-[#FBBF24]' : 'text-[#60A5FA]') + '">' + fmtMoney(pInfo.finalPrice) + '</span>' +
                             '</div>' +
                             '</div>' +
                             '<div class="pkg-plain-details">' + escapeHtml(it.details || '') + '</div>' +
-                            '</button>' +
+                            '</div>' +
                             '</div>';
                     }
 
-                    catHtml += '</div>';
+                    html += '</div>';
                 }
 
-                document.getElementById('groomCatalogContainer').innerHTML = catHtml;
-                recalcGroomSummaryAndTotals();
+                container.innerHTML = html;
             }
 
-            function recalcGroomSummaryAndTotals() {
-                var chosenDate = (document.getElementById('groomEventDate').value || '').trim();
-                var summaryBox = document.getElementById('groomSelectedPackageDetailsBox');
-                var totalSum = 0;
-                var linesHtml = '';
+            function collectGroomSelectedEntries() {
+                var dateStr = (document.getElementById('groomEventDate').value || '').trim();
+                var entries = [];
 
                 if (groomSelectedBasePhotoId) {
-                    var basePkg = findPkg(groomSelectedBasePhotoId);
-                    if (basePkg) {
-                        var dBase = getPackageDiscount(basePkg, chosenDate);
-                        totalSum += dBase.finalPrice;
-                        linesHtml += '<div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#1E2128] border border-[#3B82F6]/45">' +
-                            '<span class="font-black text-white">' + escapeHtml(basePkg.name) + '</span>' +
-                            '<span class="tabular-price font-black text-[#60A5FA]">' + fmtMoney(dBase.finalPrice) + '</span>' +
-                            '</div>';
+                    var baseObj = findPkg(groomSelectedBasePhotoId);
+                    if (baseObj) {
+                        var baseDisc = getPackageDiscount(baseObj, dateStr);
+                        entries.push({
+                            id: baseObj.id,
+                            kind: 'package',
+                            name: baseObj.name,
+                            badge: baseObj.badge || '',
+                            details: baseObj.details || '',
+                            price: baseDisc.finalPrice
+                        });
                     }
                 }
 
                 for (var i = 0; i < groomExtraSelections.length; i++) {
-                    var ex = groomExtraSelections[i];
-                    var exName = getExtraItemNameOnly(ex);
-                    var exPrice = getExtraItemPrice(ex, chosenDate);
-                    totalSum += exPrice;
-                    linesHtml += '<div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#1E2128] border border-[#2E3340]">' +
-                        '<span class="font-bold text-[#E5E7EB]">' + escapeHtml(exName) + '</span>' +
-                        '<span class="tabular-price font-extrabold text-[#10B981]">' + fmtMoney(exPrice) + '</span>' +
-                        '</div>';
-                }
-
-                summaryBox.innerHTML = linesHtml || '<span class="text-[#9CA3AF] font-bold">لم يتم اختيار باكيدج</span>';
-
-                var depVal = Number(document.getElementById('groomInputDeposit').value) || 0;
-                var remVal = Math.max(0, totalSum - depVal);
-
-                document.getElementById('groomLiveTotalText').textContent = fmtMoney(totalSum);
-                document.getElementById('groomLiveRemainingText').textContent = fmtMoney(remVal);
-            }
-
-            function selectGroomPaymentMethod(methodName) {
-                document.getElementById('groomPaymentMethodInput').value = methodName;
-                var allMethods = ['فودافون كاش', 'إنستا باي', 'نقدي'];
-                for (var i = 0; i < allMethods.length; i++) {
-                    var m = allMethods[i];
-                    var btn = document.getElementById('groomPayBtn_' + m);
-                    if (!btn) continue;
-                    if (m === methodName) {
-                        btn.classList.add('ring-2', 'ring-white');
+                    var sel = groomExtraSelections[i];
+                    if (sel.kind === 'addon') {
+                        var aObj = findAddon(sel.id);
+                        if (aObj) {
+                            entries.push({
+                                id: aObj.id,
+                                kind: 'addon',
+                                name: aObj.name,
+                                badge: aObj.badge || '',
+                                details: aObj.details || '',
+                                price: Number(aObj.price) || 0
+                            });
+                        }
                     } else {
-                        btn.classList.remove('ring-2', 'ring-white');
+                        var pObj = findPkg(sel.id);
+                        if (pObj) {
+                            var pDisc = getPackageDiscount(pObj, dateStr);
+                            entries.push({
+                                id: pObj.id,
+                                kind: 'package',
+                                name: pObj.name,
+                                badge: pObj.badge || '',
+                                details: pObj.details || '',
+                                price: pDisc.finalPrice
+                            });
+                        }
                     }
                 }
 
-                var noteEl = document.getElementById('groomPaymentNoteText');
-                var panelEl = document.getElementById('groomPaymentInteractivePanel');
+                return entries;
+            }
 
-                if (methodName === 'نقدي') {
+            function updateGroomLiveSummary() {
+                var entries = collectGroomSelectedEntries();
+                var detailsBox = document.getElementById('groomSelectedPackageDetailsBox');
+                var totalEl = document.getElementById('groomLiveTotalText');
+                var remEl = document.getElementById('groomLiveRemainingText');
+                var depositInput = document.getElementById('groomInputDeposit');
+
+                var total = 0;
+                for (var i = 0; i < entries.length; i++) {
+                    total += entries[i].price;
+                }
+
+                if (entries.length === 0) {
+                    detailsBox.innerHTML = '<span class="text-[#9CA3AF] font-bold">لم يتم اختيار باكدج</span>';
+                } else {
+                    var dHtml = '';
+                    for (var j = 0; j < entries.length; j++) {
+                        var en = entries[j];
+                        dHtml += '<div class="p-2.5 rounded-xl bg-[#1E2128] border border-[#2E3340] space-y-1 text-right">' +
+                            '<div class="flex items-center justify-between gap-2">' +
+                            '<span class="text-xs sm:text-sm font-black text-white">' + escapeHtml(en.name) + '</span>' +
+                            '<span class="tabular-price text-xs font-black text-[#60A5FA]">' + fmtMoney(en.price) + '</span>' +
+                            '</div>' +
+                            (en.badge ? '<div class="text-[11px] font-bold text-[#93C5FD]">' + escapeHtml(en.badge) + '</div>' : '') +
+                            (en.details ? '<div class="text-xs text-[#D1D5DB] leading-relaxed">' + escapeHtml(en.details) + '</div>' : '') +
+                            '</div>';
+                    }
+                    detailsBox.innerHTML = dHtml;
+                }
+
+                var deposit = Math.max(0, Number(depositInput.value) || 0);
+                var remaining = Math.max(0, total - deposit);
+
+                totalEl.textContent = fmtMoney(total);
+                remEl.textContent = fmtMoney(remaining);
+            }
+
+            function renderGroomPaymentInteractivePanel(method) {
+                var panel = document.getElementById('groomPaymentInteractivePanel');
+                var noteEl = document.getElementById('groomPaymentNoteText');
+                if (!panel || !noteEl) return;
+
+                if (method === 'فودافون كاش') {
+                    noteEl.textContent = 'فودافون كاش - بانتظار قبول الإدارة للحجز';
+                    noteEl.className = 'text-[11px] font-bold text-rose-300 text-center';
+                    panel.className = 'pt-1';
+                    panel.innerHTML = '<div class="p-3 rounded-xl bg-[#16181D] border border-rose-500/50 flex items-center justify-between gap-2 text-xs">' +
+                        '<div>' +
+                        '<div class="text-[#9CA3AF] font-bold">رقم فودافون كاش للتحويل:</div>' +
+                        '<div class="tabular-price text-sm font-black text-white mt-0.5" dir="ltr">' + STUDIO_PHONE + '</div>' +
+                        '</div>' +
+                        '<button type="button" id="copyVodafoneNumberBtn" class="btn-dark-pill px-3 py-1.5 text-[11px] font-extrabold text-rose-300 cursor-pointer">نسخ الرقم</button>' +
+                        '</div>';
+                } else if (method === 'إنستا باي') {
+                    noteEl.textContent = 'إنستا باي - بانتظار قبول الإدارة للحجز';
+                    noteEl.className = 'text-[11px] font-bold text-violet-300 text-center';
+                    panel.className = 'pt-1';
+                    panel.innerHTML = '<div class="p-3 rounded-xl bg-[#16181D] border border-violet-500/50 flex items-center justify-between gap-2 text-xs">' +
+                        '<div>' +
+                        '<div class="text-[#9CA3AF] font-bold">حساب إنستا باي / رقم التحويل:</div>' +
+                        '<div class="tabular-price text-sm font-black text-white mt-0.5" dir="ltr">' + STUDIO_PHONE + '</div>' +
+                        '</div>' +
+                        '<button type="button" id="copyInstapayNumberBtn" class="btn-dark-pill px-3 py-1.5 text-[11px] font-extrabold text-violet-300 cursor-pointer">نسخ الرقم</button>' +
+                        '</div>';
+                } else {
                     noteEl.textContent = 'نقدي - بانتظار قبول الإدارة للحجز';
                     noteEl.className = 'text-[11px] font-bold text-[#86EFAC] text-center';
-                    panelEl.classList.add('hidden');
-                    panelEl.innerHTML = '';
-                } else if (methodName === 'فودافون كاش') {
-                    noteEl.textContent = 'التحويل على رقم فودافون كاش: ' + STUDIO_PHONE;
-                    noteEl.className = 'text-[11px] font-bold text-rose-300 text-center';
-                    panelEl.classList.remove('hidden');
-                    panelEl.innerHTML = '<div class="p-2.5 rounded-xl bg-[#16181D] border border-[#E11D48]/50 flex items-center justify-between gap-2">' +
-                        '<span class="text-xs font-extrabold text-white tabular-price" dir="ltr">' + STUDIO_PHONE + '</span>' +
-                        '<button type="button" id="copyVodafoneNumberBtn" class="px-3 py-1 rounded-lg bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-black cursor-pointer">نسخ الرقم</button>' +
-                        '</div>';
-                } else if (methodName === 'إنستا باي') {
-                    noteEl.textContent = 'التحويل عبر إنستا باي على رقم: ' + STUDIO_PHONE;
-                    noteEl.className = 'text-[11px] font-bold text-violet-300 text-center';
-                    panelEl.classList.remove('hidden');
-                    panelEl.innerHTML = '<div class="p-2.5 rounded-xl bg-[#16181D] border border-[#8B5CF6]/50 flex items-center justify-between gap-2">' +
-                        '<span class="text-xs font-extrabold text-white tabular-price" dir="ltr">' + STUDIO_PHONE + '</span>' +
-                        '<button type="button" id="copyInstapayNumberBtn" class="px-3 py-1 rounded-lg bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs font-black cursor-pointer">نسخ الرقم</button>' +
-                        '</div>';
+                    panel.className = 'hidden pt-1';
+                    panel.innerHTML = '';
                 }
             }
 
-            function collectGroomBookingPayload() {
+            function setGroomPaymentMethod(method) {
+                document.getElementById('groomPaymentMethodInput').value = method;
+                var btns = document.querySelectorAll('[data-groom-pay-method]');
+                for (var i = 0; i < btns.length; i++) {
+                    var b = btns[i];
+                    if (b.getAttribute('data-groom-pay-method') === method) {
+                        b.classList.add('ring-2', 'ring-white');
+                    } else {
+                        b.classList.remove('ring-2', 'ring-white');
+                    }
+                }
+                renderGroomPaymentInteractivePanel(method);
+            }
+
+            function buildGroomBookingRecordFromForm() {
                 var groomName = (document.getElementById('groomInputName').value || '').trim();
                 var brideName = (document.getElementById('groomInputBrideName').value || '').trim();
                 var phone = (document.getElementById('groomInputPhone').value || '').trim();
                 var secondPhone = (document.getElementById('groomInputAltPhone').value || '').trim();
                 var photoLocation = (document.getElementById('groomInputPhotoLocation').value || '').trim();
                 var dateVal = (document.getElementById('groomEventDate').value || '').trim();
-                var depositVal = Number(document.getElementById('groomInputDeposit').value) || 0;
-                var paymentMethod = document.getElementById('groomPaymentMethodInput').value || 'نقدي';
-                var notesVal = (document.getElementById('groomInputNotes').value || '').trim();
+                var deposit = Math.max(0, Number(document.getElementById('groomInputDeposit').value) || 0);
+                var payMethod = document.getElementById('groomPaymentMethodInput').value || 'نقدي';
+                var notes = (document.getElementById('groomInputNotes').value || '').trim();
 
+                if (!groomName || !brideName || !phone || !photoLocation || !dateVal) {
+                    showToast('من فضلك أكمل البيانات المطلوبة (اسم العريس، اسم العروسة، رقم العريس، لوكيشن التصوير، وتاريخ اليوم)');
+                    return null;
+                }
+
+                var entries = collectGroomSelectedEntries();
+                var totalPrice = 0;
                 var pkgIds = [];
                 var addonIds = [];
-                var totalSum = 0;
 
-                if (groomSelectedBasePhotoId) {
-                    var baseObj = findPkg(groomSelectedBasePhotoId);
-                    if (baseObj) {
-                        pkgIds.push(baseObj.id);
-                        totalSum += getPackageDiscount(baseObj, dateVal).finalPrice;
-                    }
-                }
-                for (var i = 0; i < groomExtraSelections.length; i++) {
-                    var sel = groomExtraSelections[i];
-                    if (sel.kind === 'package') {
-                        pkgIds.push(sel.id);
+                for (var i = 0; i < entries.length; i++) {
+                    totalPrice += entries[i].price;
+                    if (entries[i].kind === 'addon') {
+                        addonIds.push(entries[i].id);
                     } else {
-                        addonIds.push(sel.id);
+                        pkgIds.push(entries[i].id);
                     }
-                    totalSum += getExtraItemPrice(sel, dateVal);
                 }
 
                 return {
-                    id: 'bk_' + Date.now(),
+                    id: 'bk_groom_' + Date.now(),
                     groomName: groomName,
                     brideName: brideName,
                     phone: phone,
@@ -4327,19 +4675,80 @@
                     date: dateVal,
                     packageIds: pkgIds,
                     addonIds: addonIds,
-                    totalPrice: totalSum,
-                    paidAmount: depositVal,
-                    paymentMethod: paymentMethod,
-                    status: (dateVal && dateVal < getTodayStr()) ? 'منتهي' : 'معلق',
+                    totalPrice: totalPrice,
+                    paidAmount: deposit,
+                    paymentMethod: payMethod,
+                    status: dateVal < getTodayStr() ? 'منتهي' : 'معلق',
                     isClientRequest: true,
-                    notes: notesVal
+                    notes: notes
                 };
             }
 
+            function resetGroomFormAfterSubmit() {
+                document.getElementById('groomBookingSubmitForm').reset();
+                document.getElementById('groomInputDeposit').value = 1000;
+                groomSelectedBasePhotoId = '';
+                groomExtraSelections = [];
+                setGroomPaymentMethod('نقدي');
+                renderGroomCatalog();
+                updateGroomLiveSummary();
+            }
+
             // =====================================================================
-            // 11. PNG RECEIPT EXPORT
+            // 11. PNG RECEIPT CANVAS GENERATOR
             // =====================================================================
-            function openReceiptModalForBooking(bookingId) {
+            function drawRoundedRect(ctx, x, y, w, h, r) {
+                var radius = Math.min(r, w / 2, h / 2);
+                ctx.beginPath();
+                ctx.moveTo(x + radius, y);
+                ctx.arcTo(x + w, y, x + w, y + h, radius);
+                ctx.arcTo(x + w, y + h, x, y + h, radius);
+                ctx.arcTo(x, y + h, x, y, radius);
+                ctx.arcTo(x, y, x + w, y, radius);
+                ctx.closePath();
+            }
+
+            function drawStudioLogoEmblemOnCanvas(ctx, cx, cy, radius) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fill();
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = '#3B82F6';
+                ctx.stroke();
+
+                ctx.fillStyle = '#636363';
+                ctx.font = '700 ' + Math.round(radius * 0.25) + 'px Cinzel, Georgia, serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('DEGO OWAYS', cx, cy - Math.round(radius * 0.06));
+
+                ctx.fillStyle = '#6B6B6B';
+                ctx.font = '600 ' + Math.round(radius * 0.105) + 'px Cinzel, Georgia, serif';
+                ctx.fillText('WEDDING PHOTOGRAPHY', cx, cy + Math.round(radius * 0.15));
+                ctx.restore();
+            }
+
+            function wrapCanvasText(ctx, text, maxWidth) {
+                var words = String(text || '').split(/\s+/);
+                var lines = [];
+                var current = '';
+                for (var i = 0; i < words.length; i++) {
+                    var w = words[i];
+                    var test = current ? (current + ' ' + w) : w;
+                    if (ctx.measureText(test).width <= maxWidth) {
+                        current = test;
+                    } else {
+                        if (current) lines.push(current);
+                        current = w;
+                    }
+                }
+                if (current) lines.push(current);
+                return lines;
+            }
+
+            function openBookingReceiptModal(bookingId) {
                 var bk = null;
                 for (var i = 0; i < state.bookings.length; i++) {
                     if (state.bookings[i].id === bookingId) {
@@ -4352,105 +4761,137 @@
 
                 var canvas = document.getElementById('receiptExportCanvas');
                 var ctx = canvas.getContext('2d');
-                var W = 900;
-                var H = 1280;
-                canvas.width = W;
-                canvas.height = H;
+                var width = 900;
+
+                var pkgLines = [];
+                (bk.packageIds || []).forEach(function (pid) {
+                    var p = findPkg(pid);
+                    if (p) pkgLines.push({ title: p.name, price: p.price, details: p.details || '' });
+                });
+                (bk.addonIds || []).forEach(function (aid) {
+                    var a = findAddon(aid);
+                    if (a) pkgLines.push({ title: 'إضافة: ' + a.name, price: a.price, details: a.details || '' });
+                });
+
+                var height = 1120 + (pkgLines.length * 64);
+                canvas.width = width;
+                canvas.height = height;
 
                 ctx.fillStyle = '#121418';
-                ctx.fillRect(0, 0, W, H);
+                ctx.fillRect(0, 0, width, height);
 
+                drawRoundedRect(ctx, 36, 36, width - 72, height - 72, 28);
                 ctx.fillStyle = '#1E2128';
-                ctx.fillRect(36, 36, W - 72, H - 72);
-                ctx.strokeStyle = '#3B82F6';
-                ctx.lineWidth = 3;
-                ctx.strokeRect(36, 36, W - 72, H - 72);
-
-                ctx.fillStyle = '#FFFFFF';
-                ctx.beginPath();
-                ctx.arc(W / 2, 130, 56, 0, Math.PI * 2);
                 ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#2E3340';
+                ctx.stroke();
 
-                ctx.fillStyle = '#636363';
-                ctx.font = 'bold 15px Cinzel, Georgia, serif';
-                ctx.textAlign = 'center';
-                ctx.fillText('DEGO OWAYS', W / 2, 128);
-                ctx.font = '600 8px Cinzel, Georgia, serif';
-                ctx.fillText('WEDDING PHOTOGRAPHY', W / 2, 143);
+                drawStudioLogoEmblemOnCanvas(ctx, width / 2, 130, 62);
 
                 ctx.fillStyle = '#FFFFFF';
-                ctx.font = 'bold 28px "Plus Jakarta Sans", sans-serif';
-                ctx.fillText('DEGO OWAYS PHOTOGRAPHY', W / 2, 225);
+                ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('DEGO OWAYS PHOTOGRAPHY', width / 2, 222);
 
                 ctx.fillStyle = '#93C5FD';
-                ctx.font = 'bold 22px Cairo, sans-serif';
-                ctx.fillText('إيصال حجز رسمي', W / 2, 265);
+                ctx.font = '800 20px Cairo, sans-serif';
+                ctx.fillText('إيصال تأكيد حجز تصوير رسمي', width / 2, 258);
 
                 ctx.strokeStyle = '#2E3340';
                 ctx.lineWidth = 2;
                 ctx.beginPath();
-                ctx.moveTo(70, 290);
-                ctx.lineTo(W - 70, 290);
+                ctx.moveTo(80, 288);
+                ctx.lineTo(width - 80, 288);
                 ctx.stroke();
 
-                var pkgNames = [];
-                (bk.packageIds || []).forEach(function (pid) {
-                    var p = findPkg(pid);
-                    if (p) pkgNames.push(p.name);
-                });
-                (bk.addonIds || []).forEach(function (aid) {
-                    var a = findAddon(aid);
-                    if (a) pkgNames.push(a.name);
-                });
+                var y = 340;
+                ctx.textAlign = 'right';
+                ctx.font = '800 22px Cairo, sans-serif';
+
+                var infoRows = [
+                    ['اسم العريس:', bk.groomName || '-'],
+                    ['اسم العروسة:', bk.brideName || '-'],
+                    ['رقم الهاتف:', bk.phone || '-'],
+                    ['رقم إضافي:', bk.secondPhone || '-'],
+                    ['تاريخ المناسبة:', bk.date || '-'],
+                    ['لوكيشن التصوير:', bk.photoLocation || '-'],
+                    ['حالة الحجز:', normalizeBookingStatus(bk.status)],
+                    ['طريقة السداد:', bk.paymentMethod || 'نقدي']
+                ];
+
+                for (var r = 0; r < infoRows.length; r++) {
+                    ctx.fillStyle = '#9CA3AF';
+                    ctx.fillText(infoRows[r][0], width - 85, y);
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillText(infoRows[r][1], width - 290, y);
+                    y += 46;
+                }
+
+                y += 10;
+                ctx.fillStyle = '#93C5FD';
+                ctx.font = '800 22px Cairo, sans-serif';
+                ctx.fillText('الباكدجات والإضافات المختارة:', width - 85, y);
+                y += 38;
+
+                if (pkgLines.length === 0) {
+                    ctx.fillStyle = '#D1D5DB';
+                    ctx.font = '700 20px Cairo, sans-serif';
+                    ctx.fillText('باكدج متفق عليها', width - 85, y);
+                    y += 42;
+                } else {
+                    for (var k = 0; k < pkgLines.length; k++) {
+                        drawRoundedRect(ctx, 80, y - 24, width - 160, 52, 12);
+                        ctx.fillStyle = '#16181D';
+                        ctx.fill();
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.font = '800 20px Cairo, sans-serif';
+                        ctx.textAlign = 'right';
+                        ctx.fillText(pkgLines[k].title, width - 100, y + 6);
+                        ctx.fillStyle = '#60A5FA';
+                        ctx.textAlign = 'left';
+                        ctx.fillText(fmtMoney(pkgLines[k].price), 100, y + 6);
+                        y += 64;
+                    }
+                }
 
                 var total = Number(bk.totalPrice) || 0;
                 var paid = Number(bk.paidAmount) || 0;
                 var rem = Math.max(0, total - paid);
 
-                var rows = [
-                    ['اسم العريس:', bk.groomName || '-'],
-                    ['اسم العروسة:', bk.brideName || '-'],
-                    ['تاريخ المناسبة:', bk.date || '-'],
-                    ['رقم الهاتف:', bk.phone || '-'],
-                    ['لوكيشن التصوير:', bk.photoLocation || '-'],
-                    ['الباكدج:', pkgNames.join(' + ') || '-'],
-                    ['طريقة الدفع:', bk.paymentMethod || 'نقدي'],
-                    ['حالة الحجز:', normalizeBookingStatus(bk.status)],
-                    ['الإجمالي النهائي:', fmtMoney(total)],
-                    ['العربون المدفوع:', fmtMoney(paid)],
-                    ['المتبقي يوم الفرح:', fmtMoney(rem)]
-                ];
+                y += 8;
+                drawRoundedRect(ctx, 80, y - 22, width - 160, 148, 16);
+                ctx.fillStyle = '#16181D';
+                ctx.fill();
+                ctx.strokeStyle = '#3B82F6';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
 
-                var yPos = 340;
-                for (var r = 0; r < rows.length; r++) {
-                    ctx.fillStyle = '#16181D';
-                    ctx.fillRect(70, yPos - 32, W - 140, 48);
-
-                    ctx.textAlign = 'right';
-                    ctx.fillStyle = '#9CA3AF';
-                    ctx.font = 'bold 20px Cairo, sans-serif';
-                    ctx.fillText(rows[r][0], W - 90, yPos);
-
-                    ctx.textAlign = 'left';
-                    ctx.fillStyle = (r >= 8) ? '#60A5FA' : '#FFFFFF';
-                    ctx.font = 'bold 20px Cairo, sans-serif';
-                    ctx.fillText(String(rows[r][1]), 90, yPos);
-
-                    yPos += 62;
-                }
-
-                yPos += 20;
                 ctx.textAlign = 'right';
+                ctx.font = '800 21px Cairo, sans-serif';
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillText('الإجمالي النهائي: ' + fmtMoney(total), width - 105, y + 14);
+                ctx.fillStyle = '#10B981';
+                ctx.fillText('العربون المدفوع: ' + fmtMoney(paid), width - 105, y + 58);
+                ctx.fillStyle = '#60A5FA';
+                ctx.fillText('المتبقي يوم الفرح: ' + fmtMoney(rem), width - 105, y + 102);
+
+                y += 155;
                 ctx.fillStyle = '#FBBF24';
-                ctx.font = 'bold 19px Cairo, sans-serif';
-                ctx.fillText('ملاحظات هامة:', W - 75, yPos);
-                yPos += 32;
+                ctx.font = '800 20px Cairo, sans-serif';
+                ctx.textAlign = 'right';
+                ctx.fillText('ملاحظات هامة:', width - 85, y);
+                y += 32;
 
                 ctx.fillStyle = '#D1D5DB';
-                ctx.font = '600 17px Cairo, sans-serif';
+                ctx.font = '700 17px Cairo, sans-serif';
                 for (var n = 0; n < EXACT_BOOKING_NOTES_ITEMS.length; n++) {
-                    ctx.fillText((n + 1) + '. ' + EXACT_BOOKING_NOTES_ITEMS[n], W - 75, yPos);
-                    yPos += 28;
+                    var noteLine = (n + 1) + '. ' + EXACT_BOOKING_NOTES_ITEMS[n];
+                    var wrapped = wrapCanvasText(ctx, noteLine, width - 170);
+                    for (var w = 0; w < wrapped.length; w++) {
+                        ctx.fillText(wrapped[w], width - 85, y);
+                        y += 26;
+                    }
                 }
 
                 var dataUrl = canvas.toDataURL('image/png');
@@ -4459,23 +4900,280 @@
             }
 
             // =====================================================================
-            // 12. EVENT LISTENERS & INITIALIZATION
+            // 12. BACKUP EXPORT / IMPORT & EVENT BINDINGS
             // =====================================================================
+            function exportJsonBackup() {
+                var payload = {
+                    app: 'DEGO_OWAYS_PHOTOGRAPHY',
+                    exportedAt: new Date().toISOString(),
+                    data: state
+                };
+                var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = 'dego-oways-backup-' + getTodayStr() + '.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('تم تصدير النسخة الاحتياطية بنجاح');
+            }
+
+            function importJsonBackupFile(file) {
+                if (!file) return;
+                var reader = new FileReader();
+                reader.onload = function (ev) {
+                    try {
+                        var parsed = JSON.parse(ev.target.result);
+                        var src = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
+                        if (!src || !Array.isArray(src.packages) || !Array.isArray(src.bookings)) {
+                            showToast('ملف النسخة الاحتياطية غير صالح');
+                            return;
+                        }
+                        var fallback = buildDefaultRichState();
+                        state = {
+                            adminLockEnabled: Boolean(src.adminLockEnabled && src.adminPassword),
+                            adminPassword: src.adminPassword ? String(src.adminPassword) : '',
+                            unitCosts: Object.assign({}, fallback.unitCosts, src.unitCosts || {}),
+                            shareConfig: Object.assign({}, fallback.shareConfig, src.shareConfig || {}),
+                            packages: src.packages,
+                            addons: Array.isArray(src.addons) ? src.addons : [],
+                            offers: Array.isArray(src.offers) ? src.offers : [],
+                            bookings: src.bookings.map(function (b) {
+                                return Object.assign({}, b, {
+                                    status: normalizeBookingStatus(b.status),
+                                    isClientRequest: Boolean(b.isClientRequest)
+                                });
+                            }),
+                            expenses: Array.isArray(src.expenses) ? src.expenses : []
+                        };
+                        saveStateSafely();
+                        document.getElementById('modal_backup').classList.add('hidden');
+                        switchMainTab('bookings');
+                        showToast('تم استيراد النسخة الاحتياطية بنجاح');
+                    } catch (err) {
+                        showToast('تعذر قراءة ملف JSON');
+                    }
+                };
+                reader.readAsText(file);
+            }
+
             function bindAllEvents() {
-                document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
-                    btn.addEventListener('click', function () {
-                        var modalId = btn.getAttribute('data-close-modal');
-                        var m = document.getElementById(modalId);
-                        if (m) m.classList.add('hidden');
-                        setActiveTopPill(activeTab === 'groom' ? 'groom' : '');
-                    });
+                if (syncChannel) {
+                    syncChannel.onmessage = function (ev) {
+                        var msg = ev && ev.data;
+                        if (msg && msg.type === 'NEW_CLIENT_BOOKING' && msg.booking) {
+                            var added = upsertIncomingClientBooking(msg.booking, true);
+                            if (added && !isViewOnlyPackagesMode && activeTab !== 'groom' && !isAdminGateBlocked()) {
+                                if (activeTab === 'bookings') renderBookingsView();
+                                if (activeTab === 'calendar') renderCalendarView();
+                                if (activeTab === 'accounts') renderAccountsView();
+                            }
+                        }
+                    };
+                }
+
+                window.addEventListener('storage', function (ev) {
+                    if (ev && ev.key === STORAGE_KEY && ev.newValue) {
+                        loadStateSafely();
+                        archivePastBookings();
+                        updateFloatingClientRequestBadge();
+                        if (!isViewOnlyPackagesMode && activeTab !== 'groom' && !isAdminGateBlocked()) {
+                            if (activeTab === 'bookings' && !activeDetailBookingId) renderBookingsView();
+                            if (activeTab === 'calendar') renderCalendarView();
+                            if (activeTab === 'accounts') renderAccountsView();
+                        }
+                    }
                 });
 
-                document.querySelectorAll('[data-nav-tab]').forEach(function (btn) {
-                    btn.addEventListener('click', function () {
-                        switchMainTab(btn.getAttribute('data-nav-tab'));
+                var floatingBadge = document.getElementById('floatingClientRequestBadge');
+                if (floatingBadge) {
+                    floatingBadge.addEventListener('click', function () {
+                        if (isViewOnlyPackagesMode || isAdminGateBlocked()) return;
+                        activeBookingSection = 'pending';
+                        switchMainTab('bookings');
+                        showToast('تم الانتقال إلى طلبات الحجز المعلقة من العملاء');
                     });
+                }
+
+                var closeButtons = document.querySelectorAll('[data-close-modal]');
+                for (var c = 0; c < closeButtons.length; c++) {
+                    closeButtons[c].addEventListener('click', function () {
+                        var modalId = this.getAttribute('data-close-modal');
+                        var el = document.getElementById(modalId);
+                        if (el) el.classList.add('hidden');
+                        if (modalId === 'modal_password_settings') {
+                            setActiveTopPill(activeTab === 'groom' ? 'groom' : '');
+                        }
+                    });
+                }
+
+                document.getElementById('startupLockForm').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var entered = document.getElementById('startupLockPasswordInput').value || '';
+                    var errEl = document.getElementById('startupLockErrorMsg');
+                    if (entered === state.adminPassword) {
+                        isAdminSessionUnlocked = true;
+                        errEl.classList.add('hidden');
+                        hideStartupLockScreen();
+                        switchMainTab('bookings');
+                        showToast('مرحباً بك في نظام إدارة الاستوديو');
+                    } else {
+                        errEl.classList.remove('hidden');
+                    }
                 });
+
+                document.getElementById('toggleStartupPasswordVisibilityBtn').addEventListener('click', function () {
+                    var inp = document.getElementById('startupLockPasswordInput');
+                    inp.type = (inp.type === 'password') ? 'text' : 'password';
+                });
+
+                document.getElementById('lockScreenGoClientBtn').addEventListener('click', function () {
+                    switchMainTab('groom');
+                });
+
+                document.getElementById('lockScreenGoPackagesBtn').addEventListener('click', function () {
+                    enterViewOnlyPackagesMode(false);
+                });
+
+                document.getElementById('lockNowTopBtn').addEventListener('click', function () {
+                    if (!state.adminLockEnabled || !state.adminPassword) {
+                        openPasswordSettingsModal();
+                        showToast('قم بتعيين كلمة مرور أولاً لتفعيل قفل الإدارة');
+                        return;
+                    }
+                    isAdminSessionUnlocked = false;
+                    showStartupLockScreen();
+                });
+
+                document.getElementById('openAdminPinSettingsBtn').addEventListener('click', openPasswordSettingsModal);
+
+                var topCornerCloudBtn = document.getElementById('topCornerCloudBtn');
+                if (topCornerCloudBtn) {
+                    topCornerCloudBtn.addEventListener('click', openCloudSyncModal);
+                }
+
+                document.getElementById('form_cloud_sync').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var rawCfg = (document.getElementById('cloud_rawConfigInput').value || '').trim();
+                    var parsedCfg = parseFirebaseConfigInput(
+                        rawCfg,
+                        document.getElementById('cloud_projectId').value,
+                        document.getElementById('cloud_apiKey').value
+                    );
+                    document.getElementById('cloud_projectId').value = parsedCfg.projectId;
+                    document.getElementById('cloud_apiKey').value = parsedCfg.apiKey;
+
+                    state.cloudSync = {
+                        projectId: parsedCfg.projectId,
+                        apiKey: parsedCfg.apiKey,
+                        studioId: (document.getElementById('cloud_studioId').value || '').trim() || 'dego_oways_main',
+                        rawConfig: rawCfg,
+                        autoSync: Boolean(document.getElementById('cloud_autoSync').checked)
+                    };
+                    saveStateSafely();
+                    restartCloudSyncPolling();
+                    pullBookingsFromFirestore(true);
+                });
+
+                document.getElementById('cloudSyncNowBtn').addEventListener('click', function () {
+                    var rawCfg = (document.getElementById('cloud_rawConfigInput').value || '').trim();
+                    var parsedCfg = parseFirebaseConfigInput(
+                        rawCfg,
+                        document.getElementById('cloud_projectId').value,
+                        document.getElementById('cloud_apiKey').value
+                    );
+                    document.getElementById('cloud_projectId').value = parsedCfg.projectId;
+                    document.getElementById('cloud_apiKey').value = parsedCfg.apiKey;
+
+                    state.cloudSync = {
+                        projectId: parsedCfg.projectId,
+                        apiKey: parsedCfg.apiKey,
+                        studioId: (document.getElementById('cloud_studioId').value || '').trim() || 'dego_oways_main',
+                        rawConfig: rawCfg,
+                        autoSync: Boolean(document.getElementById('cloud_autoSync').checked)
+                    };
+                    saveStateSafely();
+                    pullBookingsFromFirestore(true);
+                });
+
+                document.getElementById('copyFirestoreRulesBtn').addEventListener('click', function () {
+                    var rulesEl = document.getElementById('firestoreRulesCode');
+                    copyTextToClipboard(rulesEl ? rulesEl.textContent : '', 'تم نسخ قواعد Firestore');
+                });
+
+                document.getElementById('form_enable_password').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var p1 = (document.getElementById('pwd_new_initial').value || '').trim();
+                    var p2 = (document.getElementById('pwd_confirm_initial').value || '').trim();
+                    if (!p1) {
+                        showToast('من فضلك أدخل كلمة المرور');
+                        return;
+                    }
+                    if (p1 !== p2) {
+                        showToast('كلمتا المرور غير متطابقتين');
+                        return;
+                    }
+                    state.adminPassword = p1;
+                    state.adminLockEnabled = true;
+                    isAdminSessionUnlocked = true;
+                    saveStateSafely();
+                    document.getElementById('modal_password_settings').classList.add('hidden');
+                    setActiveTopPill('');
+                    showToast('تم حفظ كلمة المرور وتفعيل قفل الإدارة');
+                });
+
+                document.getElementById('form_change_password').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var cur = (document.getElementById('pwd_current_verify').value || '').trim();
+                    var n1 = (document.getElementById('pwd_new_change').value || '').trim();
+                    var n2 = (document.getElementById('pwd_confirm_change').value || '').trim();
+
+                    if (cur !== state.adminPassword) {
+                        showToast('كلمة المرور الحالية غير صحيحة');
+                        return;
+                    }
+                    if (!n1) {
+                        showToast('من فضلك أدخل كلمة المرور الجديدة');
+                        return;
+                    }
+                    if (n1 !== n2) {
+                        showToast('تأكيد كلمة المرور الجديدة غير متطابق');
+                        return;
+                    }
+                    state.adminPassword = n1;
+                    state.adminLockEnabled = true;
+                    isAdminSessionUnlocked = true;
+                    saveStateSafely();
+                    document.getElementById('modal_password_settings').classList.add('hidden');
+                    setActiveTopPill('');
+                    showToast('تم تحديث كلمة المرور بنجاح');
+                });
+
+                document.getElementById('lockAppImmediatelyBtn').addEventListener('click', function () {
+                    document.getElementById('modal_password_settings').classList.add('hidden');
+                    setActiveTopPill('');
+                    isAdminSessionUnlocked = false;
+                    showStartupLockScreen();
+                });
+
+                document.getElementById('disableAdminPasswordBtn').addEventListener('click', function () {
+                    state.adminLockEnabled = false;
+                    state.adminPassword = '';
+                    isAdminSessionUnlocked = true;
+                    saveStateSafely();
+                    document.getElementById('modal_password_settings').classList.add('hidden');
+                    setActiveTopPill('');
+                    showToast('تم إلغاء كلمة المرور؛ الإدارة تفتح مباشرة');
+                });
+
+                var navButtons = document.querySelectorAll('[data-nav-tab]');
+                for (var n = 0; n < navButtons.length; n++) {
+                    navButtons[n].addEventListener('click', function () {
+                        switchMainTab(this.getAttribute('data-nav-tab'));
+                    });
+                }
 
                 document.getElementById('quickPackagesTopBtn').addEventListener('click', function () {
                     enterViewOnlyPackagesMode(false);
@@ -4497,196 +5195,64 @@
                     }
                 });
 
-                document.getElementById('floatingClientRequestBadge').addEventListener('click', function () {
-                    activeBookingSection = 'pending';
-                    if (isAdminGateBlocked()) {
-                        showStartupLockScreen();
-                    } else {
-                        switchMainTab('bookings');
-                    }
-                });
-
                 document.getElementById('copyShareLinksBtn').addEventListener('click', function () {
-                    if (isViewOnlyPackagesMode || isAdminGateBlocked()) return;
+                    if (isAdminGateBlocked()) return;
                     setActiveTopPill('share');
                     document.getElementById('shareGroomUrlField').value = getGroomShareUrl();
                     document.getElementById('sharePackagesUrlField').value = getPackagesShareUrl();
                     document.getElementById('shareGroomWaPhoneInput').value = state.shareConfig.groomPhone || '';
-                    document.getElementById('shareGroomPreLinkMsgInput').value = state.shareConfig.groomPreMessage || '';
+                    document.getElementById('shareGroomPreLinkMsgInput').value =
+                        state.shareConfig.groomPreMessage || 'ادخل على اللينك لتسجيل بيانات الحجز واختيار الباكدج:';
                     document.getElementById('sharePackagesWaPhoneInput').value = state.shareConfig.packagesPhone || '';
-                    document.getElementById('sharePackagesPreLinkMsgInput').value = state.shareConfig.packagesPreMessage || '';
+                    document.getElementById('sharePackagesPreLinkMsgInput').value =
+                        state.shareConfig.packagesPreMessage || 'ادخل على اللينك لتصفح الباكدجات والتفاصيل:';
                     document.getElementById('modal_share_links').classList.remove('hidden');
                 });
 
                 document.getElementById('copyGroomUrlNowBtn').addEventListener('click', function () {
-                    copyTextToClipboard(document.getElementById('shareGroomUrlField').value, 'تم نسخ رابط الحجز المباشر');
+                    copyTextToClipboard(getGroomShareUrl(), 'تم نسخ رابط صفحة العميل');
                 });
+
                 document.getElementById('copyPackagesUrlNowBtn').addEventListener('click', function () {
-                    copyTextToClipboard(document.getElementById('sharePackagesUrlField').value, 'تم نسخ رابط عرض الباكدجات');
+                    copyTextToClipboard(getPackagesShareUrl(), 'تم نسخ رابط عرض الباكدجات');
                 });
 
                 document.getElementById('sendGroomUrlWhatsappBtn').addEventListener('click', function () {
-                    var ph = document.getElementById('shareGroomWaPhoneInput').value;
-                    var msg = document.getElementById('shareGroomPreLinkMsgInput').value;
-                    state.shareConfig.groomPhone = ph;
-                    state.shareConfig.groomPreMessage = msg;
+                    var phoneVal = document.getElementById('shareGroomWaPhoneInput').value;
+                    var msgVal = document.getElementById('shareGroomPreLinkMsgInput').value;
+                    state.shareConfig.groomPhone = String(phoneVal || '').trim();
+                    state.shareConfig.groomPreMessage = String(msgVal || '').trim();
                     saveStateSafely();
-                    sendShareLinkViaWhatsapp(ph, msg, document.getElementById('shareGroomUrlField').value);
+                    sendShareLinkViaWhatsapp(phoneVal, msgVal, getGroomShareUrl());
                 });
 
                 document.getElementById('sendPackagesUrlWhatsappBtn').addEventListener('click', function () {
-                    var ph = document.getElementById('sharePackagesWaPhoneInput').value;
-                    var msg = document.getElementById('sharePackagesPreLinkMsgInput').value;
-                    state.shareConfig.packagesPhone = ph;
-                    state.shareConfig.packagesPreMessage = msg;
+                    var phoneVal = document.getElementById('sharePackagesWaPhoneInput').value;
+                    var msgVal = document.getElementById('sharePackagesPreLinkMsgInput').value;
+                    state.shareConfig.packagesPhone = String(phoneVal || '').trim();
+                    state.shareConfig.packagesPreMessage = String(msgVal || '').trim();
                     saveStateSafely();
-                    sendShareLinkViaWhatsapp(ph, msg, document.getElementById('sharePackagesUrlField').value);
-                });
-
-                document.getElementById('lockNowTopBtn').addEventListener('click', function () {
-                    if (!state.adminLockEnabled || !state.adminPassword) {
-                        openPasswordSettingsModal();
-                        showToast('قم بتعيين كلمة المرور أولاً لتفعيل قفل الإدارة');
-                        return;
-                    }
-                    isAdminSessionUnlocked = false;
-                    showStartupLockScreen();
-                });
-
-                document.getElementById('openAdminPinSettingsBtn').addEventListener('click', function () {
-                    openPasswordSettingsModal();
-                });
-
-                document.getElementById('toggleStartupPasswordVisibilityBtn').addEventListener('click', function () {
-                    var inp = document.getElementById('startupLockPasswordInput');
-                    inp.type = (inp.type === 'password') ? 'text' : 'password';
-                });
-
-                document.getElementById('startupLockForm').addEventListener('submit', function (e) {
-                    e.preventDefault();
-                    var entered = document.getElementById('startupLockPasswordInput').value || '';
-                    var errEl = document.getElementById('startupLockErrorMsg');
-                    if (entered === state.adminPassword) {
-                        isAdminSessionUnlocked = true;
-                        errEl.classList.add('hidden');
-                        hideStartupLockScreen();
-                        switchMainTab(activeTab || 'bookings');
-                    } else {
-                        errEl.classList.remove('hidden');
-                    }
-                });
-
-                document.getElementById('lockScreenGoClientBtn').addEventListener('click', function () {
-                    switchMainTab('groom');
-                });
-                document.getElementById('lockScreenGoPackagesBtn').addEventListener('click', function () {
-                    enterViewOnlyPackagesMode(false);
-                });
-
-                document.getElementById('form_enable_password').addEventListener('submit', function (e) {
-                    e.preventDefault();
-                    var p1 = document.getElementById('pwd_new_initial').value || '';
-                    var p2 = document.getElementById('pwd_confirm_initial').value || '';
-                    if (!p1 || p1 !== p2) {
-                        showToast('كلمتا المرور غير متطابقتين');
-                        return;
-                    }
-                    state.adminPassword = p1;
-                    state.adminLockEnabled = true;
-                    isAdminSessionUnlocked = true;
-                    saveStateSafely();
-                    document.getElementById('modal_password_settings').classList.add('hidden');
-                    setActiveTopPill('');
-                    showToast('تم حفظ وتفعيل كلمة مرور الإدارة');
-                });
-
-                document.getElementById('form_change_password').addEventListener('submit', function (e) {
-                    e.preventDefault();
-                    var cur = document.getElementById('pwd_current_verify').value || '';
-                    var n1 = document.getElementById('pwd_new_change').value || '';
-                    var n2 = document.getElementById('pwd_confirm_change').value || '';
-                    if (cur !== state.adminPassword) {
-                        showToast('كلمة المرور الحالية غير صحيحة');
-                        return;
-                    }
-                    if (!n1 || n1 !== n2) {
-                        showToast('كلمتا المرور الجديدتان غير متطابقتين');
-                        return;
-                    }
-                    state.adminPassword = n1;
-                    state.adminLockEnabled = true;
-                    isAdminSessionUnlocked = true;
-                    saveStateSafely();
-                    document.getElementById('modal_password_settings').classList.add('hidden');
-                    setActiveTopPill('');
-                    showToast('تم تغيير كلمة المرور بنجاح');
-                });
-
-                document.getElementById('lockAppImmediatelyBtn').addEventListener('click', function () {
-                    document.getElementById('modal_password_settings').classList.add('hidden');
-                    setActiveTopPill('');
-                    isAdminSessionUnlocked = false;
-                    showStartupLockScreen();
-                });
-
-                document.getElementById('disableAdminPasswordBtn').addEventListener('click', function () {
-                    state.adminLockEnabled = false;
-                    state.adminPassword = '';
-                    isAdminSessionUnlocked = true;
-                    saveStateSafely();
-                    document.getElementById('modal_password_settings').classList.add('hidden');
-                    setActiveTopPill('');
-                    showToast('تم إلغاء كلمة مرور الإدارة');
+                    sendShareLinkViaWhatsapp(phoneVal, msgVal, getPackagesShareUrl());
                 });
 
                 document.getElementById('openBackupModalBtn').addEventListener('click', function () {
-                    if (isViewOnlyPackagesMode || isAdminGateBlocked()) return;
+                    if (isAdminGateBlocked()) return;
                     setActiveTopPill('backup');
                     document.getElementById('modal_backup').classList.remove('hidden');
                 });
 
-                document.getElementById('exportJsonBackupBtn').addEventListener('click', function () {
-                    var jsonStr = JSON.stringify(state, null, 2);
-                    var blob = new Blob([jsonStr], { type: 'application/json' });
-                    var url = URL.createObjectURL(blob);
-                    var a = document.createElement('a');
-                    a.href = url;
-                    a.download = 'DEGO_OWAYS_BACKUP_' + getTodayStr() + '.json';
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    URL.revokeObjectURL(url);
-                    showToast('تم تصدير النسخة الاحتياطية بنجاح');
-                });
+                document.getElementById('exportJsonBackupBtn').addEventListener('click', exportJsonBackup);
 
-                document.getElementById('importJsonBackupInput').addEventListener('change', function (e) {
-                    var file = e.target.files && e.target.files[0];
-                    if (!file) return;
-                    var reader = new FileReader();
-                    reader.onload = function (ev) {
-                        try {
-                            var imported = JSON.parse(ev.target.result);
-                            if (!imported || typeof imported !== 'object') {
-                                showToast('ملف JSON غير صالح');
-                                return;
-                            }
-                            localStorage.setItem(STORAGE_KEY, JSON.stringify(imported));
-                            loadStateSafely();
-                            archivePastBookings();
-                            document.getElementById('modal_backup').classList.add('hidden');
-                            setActiveTopPill('');
-                            switchMainTab(activeTab || 'bookings');
-                            showToast('تم استيراد النسخة الاحتياطية واسترجاع البيانات');
-                        } catch (err) {
-                            showToast('تعذر قراءة ملف النسخة الاحتياطية');
-                        }
-                    };
-                    reader.readAsText(file);
-                    e.target.value = '';
+                document.getElementById('importJsonBackupInput').addEventListener('change', function () {
+                    if (this.files && this.files[0]) {
+                        importJsonBackupFile(this.files[0]);
+                        this.value = '';
+                    }
                 });
 
                 document.getElementById('resetDefaultDataBtn').addEventListener('click', function () {
                     state = buildDefaultRichState();
+                    isAdminSessionUnlocked = true;
                     saveStateSafely();
                     document.getElementById('modal_backup').classList.add('hidden');
                     setActiveTopPill('');
@@ -4694,20 +5260,23 @@
                     showToast('تمت إعادة ضبط البيانات الافتراضية');
                 });
 
-                document.querySelectorAll('[data-booking-section]').forEach(function (btn) {
-                    btn.addEventListener('click', function () {
-                        activeBookingSection = btn.getAttribute('data-booking-section');
-                        renderBookingsView();
-                    });
+                document.getElementById('openAddBookingBtn').addEventListener('click', function () {
+                    openBookingModal(null, null);
                 });
 
                 document.getElementById('bookingSearchInput').addEventListener('input', function () {
                     renderBookingsView();
                 });
 
-                document.getElementById('openAddBookingBtn').addEventListener('click', function () {
-                    openBookingModal(null, getTodayStr());
-                });
+                var secBtns = document.querySelectorAll('[data-booking-section]');
+                for (var sb = 0; sb < secBtns.length; sb++) {
+                    secBtns[sb].addEventListener('click', function () {
+                        activeBookingSection = this.getAttribute('data-booking-section');
+                        renderBookingsView();
+                    });
+                }
+
+                document.getElementById('backFromBookingDetailBtn').addEventListener('click', closeFullBookingDetailPage);
 
                 document.getElementById('bookingsCardsContainer').addEventListener('click', function (e) {
                     var acceptBtn = e.target.closest('[data-accept-pending-bk]');
@@ -4720,43 +5289,42 @@
                         rejectPendingClientBooking(rejectBtn.getAttribute('data-reject-pending-bk'));
                         return;
                     }
-                    var openTarget = e.target.closest('[data-open-full-detail]');
-                    if (openTarget) {
-                        openFullBookingDetailPage(openTarget.getAttribute('data-open-full-detail'));
+                    var detailTrigger = e.target.closest('[data-open-full-detail]');
+                    if (detailTrigger) {
+                        openFullBookingDetailPage(detailTrigger.getAttribute('data-open-full-detail'));
                     }
-                });
-
-                document.getElementById('backFromBookingDetailBtn').addEventListener('click', function () {
-                    closeFullBookingDetailPage();
                 });
 
                 document.getElementById('bookingFullDetailBody').addEventListener('click', function (e) {
-                    var acceptBtn = e.target.closest('[data-detail-accept-bk]');
-                    if (acceptBtn) {
-                        acceptPendingClientBooking(acceptBtn.getAttribute('data-detail-accept-bk'));
+                    var accBtn = e.target.closest('[data-detail-accept-bk]');
+                    if (accBtn) {
+                        acceptPendingClientBooking(accBtn.getAttribute('data-detail-accept-bk'));
                         return;
                     }
-                    var rejectBtn = e.target.closest('[data-detail-reject-bk]');
-                    if (rejectBtn) {
-                        rejectPendingClientBooking(rejectBtn.getAttribute('data-detail-reject-bk'));
+                    var rejBtn = e.target.closest('[data-detail-reject-bk]');
+                    if (rejBtn) {
+                        rejectPendingClientBooking(rejBtn.getAttribute('data-detail-reject-bk'));
                         return;
                     }
                     var editBtn = e.target.closest('[data-detail-edit-bk]');
                     if (editBtn) {
-                        var id = editBtn.getAttribute('data-detail-edit-bk');
-                        var found = state.bookings.filter(function (b) { return b.id === id; })[0];
-                        if (found) openBookingModal(found);
+                        var idEdit = editBtn.getAttribute('data-detail-edit-bk');
+                        var found = null;
+                        for (var i = 0; i < state.bookings.length; i++) {
+                            if (state.bookings[i].id === idEdit) { found = state.bookings[i]; break; }
+                        }
+                        if (found) openBookingModal(found, null);
                         return;
                     }
                     var recBtn = e.target.closest('[data-detail-receipt-bk]');
                     if (recBtn) {
-                        openReceiptModalForBooking(recBtn.getAttribute('data-detail-receipt-bk'));
+                        openBookingReceiptModal(recBtn.getAttribute('data-detail-receipt-bk'));
                         return;
                     }
                     var delBtn = e.target.closest('[data-detail-del-bk]');
                     if (delBtn) {
-                        var delId = delBtn.getAttribute('data-detail-del-bk');
-                        state.bookings = state.bookings.filter(function (b) { return b.id !== delId; });
+                        var idDel = delBtn.getAttribute('data-detail-del-bk');
+                        state.bookings = state.bookings.filter(function (b) { return b.id !== idDel; });
                         saveStateSafely();
                         updateFloatingClientRequestBadge();
                         closeFullBookingDetailPage();
@@ -4766,55 +5334,65 @@
 
                 document.getElementById('bk_basePackagesTrigger').addEventListener('click', function () {
                     var panel = document.getElementById('bk_basePackagesPanel');
-                    panel.classList.toggle('hidden');
-                    syncModalBaseAccordion();
+                    if (panel) {
+                        panel.classList.toggle('hidden');
+                        syncModalBaseAccordion();
+                    }
                 });
 
                 document.getElementById('bk_packageSelect').addEventListener('click', function (e) {
-                    var pickBtn = e.target.closest('[data-modal-base-photo]');
-                    if (pickBtn) {
-                        var pid = pickBtn.getAttribute('data-modal-base-photo');
-                        modalSelectedBasePhotoId = (modalSelectedBasePhotoId === pid) ? '' : pid;
-                        modalBaseListExpanded = false;
-                        renderBookingFormSelectors();
-                        recalcModalBookingTotals();
-                        return;
-                    }
-                    var chgBtn = e.target.closest('[data-modal-base-change]');
-                    if (chgBtn) {
+                    var changeBtn = e.target.closest('[data-modal-base-change]');
+                    if (changeBtn) {
                         modalBaseListExpanded = true;
                         renderBookingFormSelectors();
+                        return;
                     }
+                    var baseBtn = e.target.closest('[data-modal-base-photo]');
+                    if (!baseBtn) return;
+                    var clickedId = baseBtn.getAttribute('data-modal-base-photo');
+                    if (modalSelectedBasePhotoId === clickedId) {
+                        modalSelectedBasePhotoId = '';
+                        modalBaseListExpanded = false;
+                    } else {
+                        modalSelectedBasePhotoId = clickedId;
+                        modalBaseListExpanded = false;
+                    }
+                    renderBookingFormSelectors();
+                    recalcModalBookingTotals();
                 });
 
                 document.getElementById('bk_addonsChecklist').addEventListener('click', function (e) {
-                    var openBtn = e.target.closest('[data-mextra-open]');
-                    if (openBtn) {
+                    var remBtn = e.target.closest('[data-mextra-remove]');
+                    if (remBtn) {
+                        var rIdx = parseInt(remBtn.getAttribute('data-mextra-remove'), 10);
+                        if (!isNaN(rIdx) && rIdx >= 0 && rIdx < modalExtraSelections.length) {
+                            modalExtraSelections.splice(rIdx, 1);
+                            renderBookingFormSelectors();
+                            recalcModalBookingTotals();
+                        }
+                        return;
+                    }
+                    var openPickerBtn = e.target.closest('[data-mextra-open]');
+                    if (openPickerBtn) {
                         modalExtraPickerOpen = !modalExtraPickerOpen;
                         renderBookingFormSelectors();
                         return;
                     }
-                    var pickOpt = e.target.closest('[data-mextra-pick]');
-                    if (pickOpt) {
-                        modalExtraSelections.push({
-                            kind: pickOpt.getAttribute('data-pick-kind'),
-                            category: pickOpt.getAttribute('data-pick-cat'),
-                            id: pickOpt.getAttribute('data-pick-id'),
-                            groupLabel: pickOpt.getAttribute('data-pick-cat')
-                        });
+                    var pickItemBtn = e.target.closest('[data-mextra-pick]');
+                    if (pickItemBtn) {
+                        var slotIdx = parseInt(pickItemBtn.getAttribute('data-mextra-pick'), 10);
+                        var kind = pickItemBtn.getAttribute('data-pick-kind');
+                        var cat = pickItemBtn.getAttribute('data-pick-cat');
+                        var id = pickItemBtn.getAttribute('data-pick-id');
+                        var entry = { kind: kind, category: cat, id: id, groupLabel: cat };
+                        if (!isNaN(slotIdx) && slotIdx < modalExtraSelections.length) {
+                            modalExtraSelections[slotIdx] = entry;
+                        } else {
+                            modalExtraSelections.push(entry);
+                        }
                         modalExtraPickerOpen = false;
                         renderBookingFormSelectors();
                         recalcModalBookingTotals();
-                        return;
-                    }
-                    var remBtn = e.target.closest('[data-mextra-remove]');
-                    if (remBtn) {
-                        var idx = parseInt(remBtn.getAttribute('data-mextra-remove'), 10);
-                        if (!isNaN(idx)) {
-                            modalExtraSelections.splice(idx, 1);
-                            renderBookingFormSelectors();
-                            recalcModalBookingTotals();
-                        }
                     }
                 });
 
@@ -4823,76 +5401,103 @@
                     recalcModalBookingTotals();
                 });
 
-                document.getElementById('bk_total').addEventListener('input', function () {
-                    var tot = Number(document.getElementById('bk_total').value) || 0;
-                    var paid = Number(document.getElementById('bk_paid').value) || 0;
-                    document.getElementById('bk_remainingPreview').textContent = fmtMoney(Math.max(0, tot - paid));
+                document.getElementById('bk_paid').addEventListener('input', function () {
+                    var total = Number(document.getElementById('bk_total').value) || 0;
+                    var paid = Number(this.value) || 0;
+                    document.getElementById('bk_remainingPreview').textContent = fmtMoney(Math.max(0, total - paid));
                 });
 
-                document.getElementById('bk_paid').addEventListener('input', function () {
-                    var tot = Number(document.getElementById('bk_total').value) || 0;
+                document.getElementById('bk_total').addEventListener('input', function () {
+                    var total = Number(this.value) || 0;
                     var paid = Number(document.getElementById('bk_paid').value) || 0;
-                    document.getElementById('bk_remainingPreview').textContent = fmtMoney(Math.max(0, tot - paid));
+                    document.getElementById('bk_remainingPreview').textContent = fmtMoney(Math.max(0, total - paid));
                 });
 
                 document.getElementById('form_booking').addEventListener('submit', function (e) {
                     e.preventDefault();
-                    var editId = document.getElementById('bk_id').value;
+                    var idVal = document.getElementById('bk_id').value;
+                    var groomName = (document.getElementById('bk_groomName').value || '').trim();
+                    var brideName = (document.getElementById('bk_brideName').value || '').trim();
+                    var phone = (document.getElementById('bk_phone').value || '').trim();
+                    var secondPhone = (document.getElementById('bk_altPhone').value || '').trim();
+                    var photoLocation = (document.getElementById('bk_photoLocation').value || '').trim();
                     var dateVal = document.getElementById('bk_date').value || getTodayStr();
-                    var rawStatus = document.getElementById('bk_status').value;
-                    var finalStatus = (dateVal < getTodayStr()) ? 'منتهي' : normalizeBookingStatus(rawStatus);
+                    var statusVal = normalizeBookingStatus(document.getElementById('bk_status').value);
+                    if (dateVal < getTodayStr()) {
+                        statusVal = 'منتهي';
+                    }
+                    var payMethod = document.getElementById('bk_paymentMethod').value || 'نقدي';
+                    var totalPrice = Math.max(0, Number(document.getElementById('bk_total').value) || 0);
+                    var paidAmount = Math.max(0, Number(document.getElementById('bk_paid').value) || 0);
+                    var notes = (document.getElementById('bk_notes').value || '').trim();
+
+                    if (!groomName || !phone || !photoLocation) {
+                        showToast('من فضلك أدخل اسم العريس ورقم العريس ولوكيشن التصوير');
+                        return;
+                    }
 
                     var pkgIds = [];
                     var addonIds = [];
                     if (modalSelectedBasePhotoId) pkgIds.push(modalSelectedBasePhotoId);
                     for (var i = 0; i < modalExtraSelections.length; i++) {
-                        if (modalExtraSelections[i].kind === 'package') {
-                            pkgIds.push(modalExtraSelections[i].id);
-                        } else {
-                            addonIds.push(modalExtraSelections[i].id);
-                        }
+                        var s = modalExtraSelections[i];
+                        if (s.kind === 'addon') addonIds.push(s.id);
+                        else pkgIds.push(s.id);
                     }
 
-                    var payload = {
-                        id: editId || ('bk_' + Date.now()),
-                        groomName: document.getElementById('bk_groomName').value.trim(),
-                        brideName: document.getElementById('bk_brideName').value.trim(),
-                        phone: document.getElementById('bk_phone').value.trim(),
-                        secondPhone: document.getElementById('bk_altPhone').value.trim(),
-                        photoLocation: document.getElementById('bk_photoLocation').value.trim(),
-                        date: dateVal,
-                        packageIds: pkgIds,
-                        addonIds: addonIds,
-                        totalPrice: Number(document.getElementById('bk_total').value) || 0,
-                        paidAmount: Number(document.getElementById('bk_paid').value) || 0,
-                        paymentMethod: document.getElementById('bk_paymentMethod').value || 'نقدي',
-                        status: finalStatus,
-                        isClientRequest: false,
-                        notes: document.getElementById('bk_notes').value.trim()
-                    };
-
-                    if (editId) {
-                        for (var k = 0; k < state.bookings.length; k++) {
-                            if (state.bookings[k].id === editId) {
-                                state.bookings[k] = payload;
+                    if (idVal) {
+                        for (var j = 0; j < state.bookings.length; j++) {
+                            if (state.bookings[j].id === idVal) {
+                                state.bookings[j] = Object.assign({}, state.bookings[j], {
+                                    groomName: groomName,
+                                    brideName: brideName,
+                                    phone: phone,
+                                    secondPhone: secondPhone,
+                                    photoLocation: photoLocation,
+                                    date: dateVal,
+                                    status: statusVal,
+                                    paymentMethod: payMethod,
+                                    packageIds: pkgIds,
+                                    addonIds: addonIds,
+                                    totalPrice: totalPrice,
+                                    paidAmount: paidAmount,
+                                    notes: notes
+                                });
                                 break;
                             }
                         }
+                        showToast('تم تحديث بيانات الحجز');
                     } else {
-                        state.bookings.unshift(payload);
+                        state.bookings.unshift({
+                            id: 'bk_' + Date.now(),
+                            groomName: groomName,
+                            brideName: brideName,
+                            phone: phone,
+                            secondPhone: secondPhone,
+                            photoLocation: photoLocation,
+                            date: dateVal,
+                            status: statusVal,
+                            paymentMethod: payMethod,
+                            packageIds: pkgIds,
+                            addonIds: addonIds,
+                            totalPrice: totalPrice,
+                            paidAmount: paidAmount,
+                            notes: notes
+                        });
+                        showToast('تم إضافة الحجز بنجاح');
                     }
 
                     saveStateSafely();
                     updateFloatingClientRequestBadge();
                     document.getElementById('modal_booking').classList.add('hidden');
-                    activeBookingSection = classifyBookingSection(payload.status);
-
-                    if (activeDetailBookingId === payload.id) {
-                        openFullBookingDetailPage(payload.id);
+                    activeBookingSection = classifyBookingSection(statusVal);
+                    if (activeDetailBookingId === idVal && idVal) {
+                        openFullBookingDetailPage(idVal);
                     } else {
                         renderBookingsView();
                     }
-                    showToast('تم حفظ الحجز بنجاح');
+                    if (activeTab === 'calendar') renderCalendarView();
+                    if (activeTab === 'accounts') renderAccountsView();
                 });
 
                 document.getElementById('calPrevMonthBtn').addEventListener('click', function () {
@@ -4914,9 +5519,9 @@
                 });
 
                 document.getElementById('calendarDaysGrid').addEventListener('click', function (e) {
-                    var cell = e.target.closest('[data-cal-date]');
-                    if (!cell) return;
-                    calSelectedDateStr = cell.getAttribute('data-cal-date');
+                    var btn = e.target.closest('[data-cal-date]');
+                    if (!btn) return;
+                    calSelectedDateStr = btn.getAttribute('data-cal-date');
                     renderCalendarView();
                 });
 
@@ -4929,31 +5534,31 @@
                 });
 
                 document.getElementById('catalogGroupsContainer').addEventListener('click', function (e) {
-                    var editPkg = e.target.closest('[data-edit-pkg]');
-                    if (editPkg) {
-                        var p = findPkg(editPkg.getAttribute('data-edit-pkg'));
+                    var editPkgBtn = e.target.closest('[data-edit-pkg]');
+                    if (editPkgBtn) {
+                        var p = findPkg(editPkgBtn.getAttribute('data-edit-pkg'));
                         if (p) openCatalogItemModal(p, false);
                         return;
                     }
-                    var delPkg = e.target.closest('[data-del-pkg]');
-                    if (delPkg) {
-                        var pid = delPkg.getAttribute('data-del-pkg');
-                        state.packages = state.packages.filter(function (x) { return x.id !== pid; });
+                    var editAddonBtn = e.target.closest('[data-edit-addon]');
+                    if (editAddonBtn) {
+                        var a = findAddon(editAddonBtn.getAttribute('data-edit-addon'));
+                        if (a) openCatalogItemModal(a, true);
+                        return;
+                    }
+                    var delPkgBtn = e.target.closest('[data-del-pkg]');
+                    if (delPkgBtn) {
+                        var pid = delPkgBtn.getAttribute('data-del-pkg');
+                        state.packages = state.packages.filter(function (item) { return item.id !== pid; });
                         saveStateSafely();
                         renderCatalogView();
                         showToast('تم حذف الباكدج');
                         return;
                     }
-                    var editAdd = e.target.closest('[data-edit-addon]');
-                    if (editAdd) {
-                        var a = findAddon(editAdd.getAttribute('data-edit-addon'));
-                        if (a) openCatalogItemModal(a, true);
-                        return;
-                    }
-                    var delAdd = e.target.closest('[data-del-addon]');
-                    if (delAdd) {
-                        var aid = delAdd.getAttribute('data-del-addon');
-                        state.addons = state.addons.filter(function (x) { return x.id !== aid; });
+                    var delAddonBtn = e.target.closest('[data-del-addon]');
+                    if (delAddonBtn) {
+                        var aid = delAddonBtn.getAttribute('data-del-addon');
+                        state.addons = state.addons.filter(function (item) { return item.id !== aid; });
                         saveStateSafely();
                         renderCatalogView();
                         showToast('تم حذف الإضافة');
@@ -4962,103 +5567,60 @@
 
                 document.getElementById('form_catalog_item').addEventListener('submit', function (e) {
                     e.preventDefault();
-                    var editId = document.getElementById('cat_item_id').value;
-                    var origIsAddon = document.getElementById('cat_item_orig_is_addon').value === '1';
-                    var category = document.getElementById('cat_item_category').value;
-                    var isNowAddon = (category === 'Add-ons');
+                    var idVal = document.getElementById('cat_item_id').value;
+                    var origWasAddon = document.getElementById('cat_item_orig_is_addon').value === '1';
+                    var catVal = document.getElementById('cat_item_category').value;
+                    var nameVal = (document.getElementById('cat_item_name').value || '').trim();
+                    var badgeVal = (document.getElementById('cat_item_badge').value || '').trim();
+                    var priceVal = Math.max(0, Number(document.getElementById('cat_item_price').value) || 0);
+                    var detailsVal = (document.getElementById('cat_item_details').value || '').trim();
 
-                    var itemObj = {
-                        id: editId || ((isNowAddon ? 'addon_' : 'pkg_') + Date.now()),
-                        category: category,
-                        name: document.getElementById('cat_item_name').value.trim(),
-                        badge: document.getElementById('cat_item_badge').value.trim(),
-                        price: Number(document.getElementById('cat_item_price').value) || 0,
-                        details: document.getElementById('cat_item_details').value.trim()
-                    };
-
-                    if (editId) {
-                        if (origIsAddon) {
-                            state.addons = state.addons.filter(function (x) { return x.id !== editId; });
-                        } else {
-                            state.packages = state.packages.filter(function (x) { return x.id !== editId; });
-                        }
+                    if (!nameVal || !detailsVal) {
+                        showToast('من فضلك أدخل الاسم والتفاصيل');
+                        return;
                     }
 
-                    if (isNowAddon) {
-                        state.addons.push(itemObj);
+                    var targetIsAddon = (catVal === 'Add-ons');
+
+                    if (idVal) {
+                        if (origWasAddon) state.addons = state.addons.filter(function (x) { return x.id !== idVal; });
+                        else state.packages = state.packages.filter(function (x) { return x.id !== idVal; });
+
+                        var updatedObj = {
+                            id: idVal,
+                            category: catVal,
+                            name: nameVal,
+                            badge: badgeVal,
+                            price: priceVal,
+                            details: detailsVal
+                        };
+                        if (targetIsAddon) state.addons.push(updatedObj);
+                        else state.packages.push(updatedObj);
+                        showToast('تم تحديث العنصر');
                     } else {
-                        state.packages.push(itemObj);
+                        var newObj = {
+                            id: (targetIsAddon ? 'addon_' : 'pkg_') + Date.now(),
+                            category: catVal,
+                            name: nameVal,
+                            badge: badgeVal,
+                            price: priceVal,
+                            details: detailsVal
+                        };
+                        if (targetIsAddon) state.addons.push(newObj);
+                        else state.packages.push(newObj);
+                        showToast('تمت إضافة العنصر بنجاح');
                     }
 
                     saveStateSafely();
                     document.getElementById('modal_catalog_item').classList.add('hidden');
                     renderCatalogView();
-                    showToast('تم حفظ العنصر بنجاح');
                 });
 
                 document.getElementById('openAddOfferBtn').addEventListener('click', function () {
                     openOfferModal(null);
                 });
 
-                document.getElementById('offersListContainer').addEventListener('click', function (e) {
-                    var tog = e.target.closest('[data-toggle-offer]');
-                    if (tog) {
-                        var oid = tog.getAttribute('data-toggle-offer');
-                        for (var i = 0; i < state.offers.length; i++) {
-                            if (state.offers[i].id === oid) {
-                                state.offers[i].active = !state.offers[i].active;
-                                break;
-                            }
-                        }
-                        saveStateSafely();
-                        renderOffersView();
-                        showToast('تم تحديث حالة العرض');
-                        return;
-                    }
-                    var ed = e.target.closest('[data-edit-offer]');
-                    if (ed) {
-                        var edId = ed.getAttribute('data-edit-offer');
-                        var found = state.offers.filter(function (o) { return o.id === edId; })[0];
-                        if (found) openOfferModal(found);
-                        return;
-                    }
-                    var dl = e.target.closest('[data-del-offer]');
-                    if (dl) {
-                        var delId = dl.getAttribute('data-del-offer');
-                        state.offers = state.offers.filter(function (o) { return o.id !== delId; });
-                        saveStateSafely();
-                        renderOffersView();
-                        showToast('تم حذف العرض');
-                    }
-                });
-
-                document.getElementById('off_daysInput').addEventListener('input', function () {
-                    renderOfferSelectedDatesSummary();
-                });
-
-                document.getElementById('off_selectedDatesSummary').addEventListener('click', function (e) {
-                    var remExact = e.target.closest('[data-remove-offer-exact]');
-                    if (remExact) {
-                        var targetDate = remExact.getAttribute('data-remove-offer-exact');
-                        var curExacts = parseSpecificDatesInput(document.getElementById('off_specificDatesInput').value);
-                        curExacts = curExacts.filter(function (d) { return d !== targetDate; });
-                        document.getElementById('off_specificDatesInput').value = curExacts.join(', ');
-                        renderOfferSelectedDatesSummary();
-                        return;
-                    }
-                    var remDay = e.target.closest('[data-remove-offer-day]');
-                    if (remDay) {
-                        var targetDay = parseInt(remDay.getAttribute('data-remove-offer-day'), 10);
-                        var curDays = parseDaysInputToArray(document.getElementById('off_daysInput').value);
-                        curDays = curDays.filter(function (d) { return d !== targetDay; });
-                        document.getElementById('off_daysInput').value = curDays.join(', ');
-                        renderOfferSelectedDatesSummary();
-                    }
-                });
-
-                document.getElementById('openOfferCalendarPickerBtn').addEventListener('click', function () {
-                    openOfferCalendarPicker();
-                });
+                document.getElementById('openOfferCalendarPickerBtn').addEventListener('click', openOfferCalendarPicker);
 
                 document.getElementById('offerCalPrevMonthBtn').addEventListener('click', function () {
                     offerCalMonthIndex--;
@@ -5082,9 +5644,14 @@
                     var btn = e.target.closest('[data-offer-cal-date]');
                     if (!btn) return;
                     var fDate = btn.getAttribute('data-offer-cal-date');
-                    var idx = offerPickerExactDates.indexOf(fDate);
-                    if (idx !== -1) {
-                        offerPickerExactDates.splice(idx, 1);
+                    var dNum = parseInt(btn.getAttribute('data-offer-cal-day'), 10);
+
+                    var exIdx = offerPickerExactDates.indexOf(fDate);
+                    var dayIdx = offerPickerDayNums.indexOf(dNum);
+
+                    if (exIdx !== -1 || dayIdx !== -1) {
+                        if (exIdx !== -1) offerPickerExactDates.splice(exIdx, 1);
+                        if (dayIdx !== -1) offerPickerDayNums.splice(dayIdx, 1);
                     } else {
                         offerPickerExactDates.push(fDate);
                         offerPickerExactDates.sort();
@@ -5093,52 +5660,131 @@
                 });
 
                 document.getElementById('offerCalClearAllBtn').addEventListener('click', function () {
-                    offerPickerExactDates = [];
                     offerPickerDayNums = [];
+                    offerPickerExactDates = [];
                     renderOfferCalendarPickerModal();
                 });
 
                 document.getElementById('offerCalApplyBtn').addEventListener('click', function () {
-                    document.getElementById('off_specificDatesInput').value = offerPickerExactDates.join(', ');
                     document.getElementById('off_daysInput').value = offerPickerDayNums.join(', ');
+                    document.getElementById('off_specificDatesInput').value = offerPickerExactDates.join(', ');
                     renderOfferSelectedDatesSummary();
                     document.getElementById('modal_offer_calendar').classList.add('hidden');
                 });
 
+                document.getElementById('off_daysInput').addEventListener('input', renderOfferSelectedDatesSummary);
+
+                document.getElementById('off_selectedDatesSummary').addEventListener('click', function (e) {
+                    var remExact = e.target.closest('[data-remove-offer-exact]');
+                    if (remExact) {
+                        var targetDate = remExact.getAttribute('data-remove-offer-exact');
+                        var list = parseSpecificDatesInput(document.getElementById('off_specificDatesInput').value)
+                            .filter(function (d) { return d !== targetDate; });
+                        document.getElementById('off_specificDatesInput').value = list.join(', ');
+                        renderOfferSelectedDatesSummary();
+                        return;
+                    }
+                    var remDay = e.target.closest('[data-remove-offer-day]');
+                    if (remDay) {
+                        var targetDay = parseInt(remDay.getAttribute('data-remove-offer-day'), 10);
+                        var dList = parseDaysInputToArray(document.getElementById('off_daysInput').value)
+                            .filter(function (n) { return n !== targetDay; });
+                        document.getElementById('off_daysInput').value = dList.join(', ');
+                        renderOfferSelectedDatesSummary();
+                    }
+                });
+
                 document.getElementById('form_offer').addEventListener('submit', function (e) {
                     e.preventDefault();
-                    var editId = document.getElementById('off_id').value;
-                    var targetIds = [];
-                    document.querySelectorAll('.off-pkg-cb:checked').forEach(function (cb) {
-                        targetIds.push(cb.value);
-                    });
+                    var idVal = document.getElementById('off_id').value;
+                    var titleVal = (document.getElementById('off_title').value || '').trim();
+                    var typeVal = document.getElementById('off_discountType').value;
+                    var valNum = Math.max(1, Number(document.getElementById('off_discountValue').value) || 0);
+                    var daysArr = parseDaysInputToArray(document.getElementById('off_daysInput').value);
+                    var exactArr = parseSpecificDatesInput(document.getElementById('off_specificDatesInput').value);
+                    var activeBool = document.getElementById('off_active').checked;
 
-                    var offObj = {
-                        id: editId || ('off_' + Date.now()),
-                        title: document.getElementById('off_title').value.trim(),
-                        discountType: document.getElementById('off_discountType').value,
-                        discountValue: Number(document.getElementById('off_discountValue').value) || 0,
-                        targetPackageIds: targetIds,
-                        activeDays: parseDaysInputToArray(document.getElementById('off_daysInput').value),
-                        specificDates: parseSpecificDatesInput(document.getElementById('off_specificDatesInput').value),
-                        active: document.getElementById('off_active').checked
-                    };
+                    var targets = [];
+                    var cbs = document.querySelectorAll('.off-pkg-cb:checked');
+                    for (var c = 0; c < cbs.length; c++) {
+                        targets.push(cbs[c].value);
+                    }
 
-                    if (editId) {
+                    if (!titleVal) {
+                        showToast('من فضلك أدخل عنوان العرض');
+                        return;
+                    }
+
+                    if (idVal) {
                         for (var i = 0; i < state.offers.length; i++) {
-                            if (state.offers[i].id === editId) {
-                                state.offers[i] = offObj;
+                            if (state.offers[i].id === idVal) {
+                                state.offers[i] = {
+                                    id: idVal,
+                                    title: titleVal,
+                                    discountType: typeVal,
+                                    discountValue: valNum,
+                                    targetPackageIds: targets,
+                                    activeDays: daysArr,
+                                    specificDates: exactArr,
+                                    active: activeBool
+                                };
                                 break;
                             }
                         }
+                        showToast('تم تحديث العرض');
                     } else {
-                        state.offers.unshift(offObj);
+                        state.offers.unshift({
+                            id: 'off_' + Date.now(),
+                            title: titleVal,
+                            discountType: typeVal,
+                            discountValue: valNum,
+                            targetPackageIds: targets,
+                            activeDays: daysArr,
+                            specificDates: exactArr,
+                            active: activeBool
+                        });
+                        showToast('تم إنشاء العرض بنجاح');
                     }
 
                     saveStateSafely();
                     document.getElementById('modal_offer').classList.add('hidden');
                     renderOffersView();
-                    showToast('تم حفظ العرض بنجاح');
+                    if (activeTab === 'calendar') renderCalendarView();
+                    if (activeTab === 'groom') renderGroomView();
+                });
+
+                document.getElementById('offersListContainer').addEventListener('click', function (e) {
+                    var togBtn = e.target.closest('[data-toggle-offer]');
+                    if (togBtn) {
+                        var tid = togBtn.getAttribute('data-toggle-offer');
+                        for (var i = 0; i < state.offers.length; i++) {
+                            if (state.offers[i].id === tid) {
+                                state.offers[i].active = !state.offers[i].active;
+                                break;
+                            }
+                        }
+                        saveStateSafely();
+                        renderOffersView();
+                        return;
+                    }
+                    var edBtn = e.target.closest('[data-edit-offer]');
+                    if (edBtn) {
+                        var eid = edBtn.getAttribute('data-edit-offer');
+                        var found = null;
+                        for (var j = 0; j < state.offers.length; j++) {
+                            if (state.offers[j].id === eid) { found = state.offers[j]; break; }
+                        }
+                        if (found) openOfferModal(found);
+                        return;
+                    }
+                    var dlBtn = e.target.closest('[data-del-offer]');
+                    if (dlBtn) {
+                        var did = dlBtn.getAttribute('data-del-offer');
+                        state.offers = state.offers.filter(function (o) { return o.id !== did; });
+                        saveStateSafely();
+                        renderOffersView();
+                        showToast('تم حذف العرض');
+                    }
                 });
 
                 document.getElementById('saveUnitCostsBtn').addEventListener('click', function () {
@@ -5147,17 +5793,22 @@
                     state.unitCosts.orderDayExpenseCost = Math.max(0, Number(document.getElementById('cost_orderDayExpense').value) || 0);
                     saveStateSafely();
                     renderAccountsView();
-                    showToast('تم حفظ أسعار التكلفة وتحديث الحسابات');
+                    showToast('تم حفظ أسعار التكلفة وتحديث الجرد');
                 });
 
-                document.getElementById('accountsMonthSelect').addEventListener('change', function (e) {
-                    selectedAccountsMonth = e.target.value;
+                document.getElementById('accountsMonthSelect').addEventListener('change', function () {
+                    selectedAccountsMonth = this.value;
                     renderAccountsView();
                 });
 
-                document.getElementById('accountsYearSelect').addEventListener('change', function (e) {
-                    selectedAccountsYear = e.target.value;
+                document.getElementById('accountsYearSelect').addEventListener('change', function () {
+                    selectedAccountsYear = this.value;
                     renderAccountsView();
+                });
+
+                document.getElementById('toggleAccountsStatementBtn').addEventListener('click', function () {
+                    accountsStatementOpen = !accountsStatementOpen;
+                    syncAccountsStatementToggle();
                 });
 
                 document.getElementById('openAddExpenseBtn').addEventListener('click', function () {
@@ -5168,201 +5819,174 @@
 
                 document.getElementById('form_expense').addEventListener('submit', function (e) {
                     e.preventDefault();
+                    var titleVal = (document.getElementById('exp_title').value || '').trim();
+                    var amtVal = Math.max(1, Number(document.getElementById('exp_amount').value) || 0);
+                    var dateVal = document.getElementById('exp_date').value || getTodayStr();
+                    if (!titleVal) return;
+
                     state.expenses.unshift({
                         id: 'exp_' + Date.now(),
-                        title: document.getElementById('exp_title').value.trim(),
-                        amount: Number(document.getElementById('exp_amount').value) || 0,
-                        date: document.getElementById('exp_date').value || getTodayStr()
+                        title: titleVal,
+                        amount: amtVal,
+                        date: dateVal
                     });
                     saveStateSafely();
                     document.getElementById('modal_expense').classList.add('hidden');
                     renderAccountsView();
-                    showToast('تمت إضافة المصروف');
+                    showToast('تم إضافة المصروف');
                 });
 
                 document.getElementById('expensesListContainer').addEventListener('click', function (e) {
-                    var delBtn = e.target.closest('[data-del-exp]');
-                    if (!delBtn) return;
-                    var eid = delBtn.getAttribute('data-del-exp');
-                    state.expenses = state.expenses.filter(function (x) { return x.id !== eid; });
+                    var delExp = e.target.closest('[data-del-exp]');
+                    if (!delExp) return;
+                    var exId = delExp.getAttribute('data-del-exp');
+                    state.expenses = state.expenses.filter(function (ex) { return ex.id !== exId; });
                     saveStateSafely();
                     renderAccountsView();
                     showToast('تم حذف المصروف');
                 });
 
-                document.getElementById('toggleAccountsStatementBtn').addEventListener('click', function () {
-                    accountsStatementOpen = !accountsStatementOpen;
-                    syncAccountsStatementToggle();
+                document.getElementById('downloadReceiptBtn').addEventListener('click', function () {
+                    var imgSrc = document.getElementById('receiptPreviewImage').src;
+                    if (!imgSrc) return;
+                    var a = document.createElement('a');
+                    a.href = imgSrc;
+                    a.download = 'dego-oways-receipt-' + (activeReceiptBookingId || Date.now()) + '.png';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    showToast('تم تحميل صورة الإيصال PNG');
                 });
 
-                document.getElementById('groomEventDate').addEventListener('change', function (e) {
-                    groomDateSelected = Boolean((e.target.value || '').trim());
+                document.getElementById('shareReceiptWhatsappBtn').addEventListener('click', function () {
+                    var bk = null;
+                    for (var i = 0; i < state.bookings.length; i++) {
+                        if (state.bookings[i].id === activeReceiptBookingId) { bk = state.bookings[i]; break; }
+                    }
+                    if (!bk) return;
+                    var rem = Math.max(0, (Number(bk.totalPrice) || 0) - (Number(bk.paidAmount) || 0));
+                    var msg = 'مرحباً ' + (bk.groomName || '') + '\n' +
+                        'تم تأكيد حجزكم في DEGO OWAYS PHOTOGRAPHY\n' +
+                        'التاريخ: ' + (bk.date || '') + '\n' +
+                        'الإجمالي: ' + fmtMoney(bk.totalPrice) + '\n' +
+                        'العربون: ' + fmtMoney(bk.paidAmount) + '\n' +
+                        'المتبقي: ' + fmtMoney(rem);
+                    var waUrl = 'https://wa.me/' + normalizeWhatsappPhone(bk.phone) + '?text=' + encodeURIComponent(msg);
+                    window.open(waUrl, '_blank', 'noopener,noreferrer');
+                });
+
+                document.getElementById('groomEventDate').addEventListener('change', function () {
+                    groomDateSelected = Boolean((this.value || '').trim());
                     renderGroomView();
                 });
 
                 document.getElementById('groomCatalogContainer').addEventListener('click', function (e) {
-                    var card = e.target.closest('[data-groom-card-id]');
+                    var card = e.target.closest('[data-groom-select-id]');
                     if (!card) return;
-                    toggleGroomCardSelection(
-                        card.getAttribute('data-groom-card-id'),
-                        card.getAttribute('data-groom-card-kind'),
-                        card.getAttribute('data-groom-card-cat')
-                    );
+                    var itemId = card.getAttribute('data-groom-select-id');
+                    var kind = card.getAttribute('data-groom-select-kind');
+                    var cat = card.getAttribute('data-groom-select-cat');
+                    toggleGroomItemSelection(itemId, kind, cat);
                 });
 
-                document.getElementById('groomInputDeposit').addEventListener('input', function () {
-                    recalcGroomSummaryAndTotals();
-                });
+                document.getElementById('groomInputDeposit').addEventListener('input', updateGroomLiveSummary);
 
-                document.querySelectorAll('[data-groom-pay-method]').forEach(function (btn) {
-                    btn.addEventListener('click', function () {
-                        selectGroomPaymentMethod(btn.getAttribute('data-groom-pay-method'));
+                var payBtns = document.querySelectorAll('[data-groom-pay-method]');
+                for (var pb = 0; pb < payBtns.length; pb++) {
+                    payBtns[pb].addEventListener('click', function () {
+                        setGroomPaymentMethod(this.getAttribute('data-groom-pay-method'));
                     });
-                });
+                }
 
                 document.getElementById('groomPaymentInteractivePanel').addEventListener('click', function (e) {
                     if (e.target.closest('#copyVodafoneNumberBtn')) {
-                        copyTextToClipboard(STUDIO_PHONE, 'تم نسخ رقم فودافون كاش: ' + STUDIO_PHONE);
-                    } else if (e.target.closest('#copyInstapayNumberBtn')) {
-                        copyTextToClipboard(STUDIO_PHONE, 'تم نسخ رقم إنستا باي: ' + STUDIO_PHONE);
+                        copyTextToClipboard(STUDIO_PHONE, 'تم نسخ رقم فودافون كاش');
+                    }
+                    if (e.target.closest('#copyInstapayNumberBtn')) {
+                        copyTextToClipboard(STUDIO_PHONE, 'تم نسخ رقم إنستا باي');
                     }
                 });
 
                 document.getElementById('groomBookingSubmitForm').addEventListener('submit', function (e) {
                     e.preventDefault();
-                    var booking = collectGroomBookingPayload();
-                    if (!booking.groomName || !booking.phone || !booking.date) {
-                        showToast('يرجى إدخال بيانات الحجز المطلوبة');
-                        return;
-                    }
-                    state.bookings.unshift(booking);
+                    var record = buildGroomBookingRecordFromForm();
+                    if (!record) return;
+
+                    state.bookings.unshift(record);
                     saveStateSafely();
-                    broadcastBookingSync(booking);
+                    pushBookingToFirestore(record);
+                    broadcastBookingSync(record);
                     updateFloatingClientRequestBadge();
-                    showToast('تم إرسال طلب الحجز بنجاح وهو الآن بانتظار قبول الإدارة');
-                    document.getElementById('groomBookingSubmitForm').reset();
-                    document.getElementById('groomInputDeposit').value = 1000;
-                    groomSelectedBasePhotoId = '';
-                    groomExtraSelections = [];
-                    selectGroomPaymentMethod('نقدي');
-                    renderGroomView();
+                    resetGroomFormAfterSubmit();
+                    showToast('تم إرسال طلب الحجز وتسجيله في المعلق بانتظار قبول الإدارة');
                 });
 
                 document.getElementById('groomSendWhatsappDirectBtn').addEventListener('click', function () {
-                    var booking = collectGroomBookingPayload();
-                    if (!booking.groomName || !booking.phone || !booking.date) {
-                        showToast('يرجى إكمال بيانات الحجز الأساسية أولاً');
-                        return;
-                    }
-                    state.bookings.unshift(booking);
+                    var record = buildGroomBookingRecordFromForm();
+                    if (!record) return;
+
+                    state.bookings.unshift(record);
                     saveStateSafely();
-                    broadcastBookingSync(booking);
+                    pushBookingToFirestore(record);
+                    broadcastBookingSync(record);
+                    updateFloatingClientRequestBadge();
+                    resetGroomFormAfterSubmit();
+                    showToast('تم إرسال طلب الحجز وتسجيله في المعلق بانتظار قبول الإدارة');
+                });
+
+                document.getElementById('groomSendWhatsappDirectBtn').addEventListener('click', function () {
+                    var record = buildGroomBookingRecordFromForm();
+                    if (!record) return;
+
+                    state.bookings.unshift(record);
+                    saveStateSafely();
+                    broadcastBookingSync(record);
                     updateFloatingClientRequestBadge();
 
-                    var pkgLabels = [];
-                    booking.packageIds.forEach(function (pid) {
-                        var p = findPkg(pid);
-                        if (p) pkgLabels.push(p.name);
-                    });
-                    booking.addonIds.forEach(function (aid) {
-                        var a = findAddon(aid);
-                        if (a) pkgLabels.push(a.name);
-                    });
+                    var rem = Math.max(0, (Number(record.totalPrice) || 0) - (Number(record.paidAmount) || 0));
+                    var syncUrl = encodeBookingToSyncHash(record);
+                    var msg = 'طلب حجز جديد من صفحة العميل (DEGO OWAYS PHOTOGRAPHY)\n' +
+                        'اسم العريس: ' + record.groomName + '\n' +
+                        'اسم العروسة: ' + record.brideName + '\n' +
+                        'رقم العريس: ' + record.phone + '\n' +
+                        (record.secondPhone ? 'رقم آخر: ' + record.secondPhone + '\n' : '') +
+                        'تاريخ اليوم: ' + record.date + '\n' +
+                        'لوكيشن التصوير: ' + record.photoLocation + '\n' +
+                        'الإجمالي: ' + fmtMoney(record.totalPrice) + '\n' +
+                        'العربون: ' + fmtMoney(record.paidAmount) + '\n' +
+                        'المتبقي: ' + fmtMoney(rem) + '\n' +
+                        'طريقة الدفع: ' + record.paymentMethod + '\n' +
+                        (record.notes ? 'ملاحظات: ' + record.notes + '\n' : '') +
+                        'رابط مزامنة الطلب في النظام: ' + syncUrl;
 
-                    var syncLink = encodeBookingToSyncHash(booking);
-                    var msgLines = [
-                        'طلب حجز جديد - DEGO OWAYS PHOTOGRAPHY',
-                        'اسم العريس: ' + booking.groomName,
-                        'اسم العروسة: ' + (booking.brideName || '-'),
-                        'رقم العريس: ' + booking.phone,
-                        'تاريخ المناسبة: ' + booking.date,
-                        'لوكيشن التصوير: ' + (booking.photoLocation || '-'),
-                        'الباكدج: ' + (pkgLabels.join(' + ') || '-'),
-                        'الإجمالي: ' + fmtMoney(booking.totalPrice),
-                        'العربون: ' + fmtMoney(booking.paidAmount),
-                        'طريقة الدفع: ' + booking.paymentMethod,
-                        'رابط المزامنة التلقائية للإدارة:',
-                        syncLink
-                    ];
-                    var waUrl = 'https://wa.me/' + STUDIO_WA_INTL + '?text=' + encodeURIComponent(msgLines.join('\n'));
+                    resetGroomFormAfterSubmit();
+                    showToast('تم حفظ الطلب ومزامنته؛ جاري فتح واتساب المكتب');
+                    var waUrl = 'https://wa.me/' + STUDIO_WA_INTL + '?text=' + encodeURIComponent(msg);
                     window.open(waUrl, '_blank', 'noopener,noreferrer');
-                    showToast('تم تسجيل الحجز في المعلق وفتح واتساب المكتب');
-                });
-
-                document.getElementById('downloadReceiptBtn').addEventListener('click', function () {
-                    var img = document.getElementById('receiptPreviewImage');
-                    if (!img || !img.src) return;
-                    var a = document.createElement('a');
-                    a.href = img.src;
-                    a.download = 'DEGO_OWAYS_RECEIPT_' + (activeReceiptBookingId || Date.now()) + '.png';
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    showToast('تم تحميل صورة الإيصال (PNG)');
-                });
-
-                document.getElementById('shareReceiptWhatsappBtn').addEventListener('click', function () {
-                    var bk = state.bookings.filter(function (b) { return b.id === activeReceiptBookingId; })[0];
-                    if (!bk) return;
-                    var waNum = normalizeWhatsappPhone(bk.phone);
-                    var msg = 'إيصال حجز DEGO OWAYS PHOTOGRAPHY\n' +
-                        'العريس: ' + bk.groomName + '\n' +
-                        'التاريخ: ' + bk.date + '\n' +
-                        'الإجمالي: ' + fmtMoney(bk.totalPrice) + '\n' +
-                        'العربون: ' + fmtMoney(bk.paidAmount) + '\n' +
-                        'المتبقي: ' + fmtMoney(Math.max(0, (Number(bk.totalPrice) || 0) - (Number(bk.paidAmount) || 0)));
-                    window.open('https://wa.me/' + waNum + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
-                });
-
-                if (syncChannel) {
-                    syncChannel.onmessage = function (ev) {
-                        var data = ev && ev.data;
-                        if (!data || data.type !== 'NEW_CLIENT_BOOKING' || !data.booking) return;
-                        var added = upsertIncomingClientBooking(data.booking, true);
-                        if (added && !isViewOnlyPackagesMode && activeTab === 'bookings') {
-                            renderBookingsView();
-                        }
-                    };
-                }
-
-                window.addEventListener('storage', function (e) {
-                    if (e.key !== STORAGE_KEY || !e.newValue) return;
-                    var prevIds = {};
-                    for (var i = 0; i < state.bookings.length; i++) {
-                        prevIds[state.bookings[i].id] = true;
-                    }
-                    loadStateSafely();
-                    archivePastBookings();
-
-                    var newlyArrived = null;
-                    for (var j = 0; j < state.bookings.length; j++) {
-                        var b = state.bookings[j];
-                        if (!prevIds[b.id] && classifyBookingSection(b.status) === 'pending') {
-                            newlyArrived = b;
-                            break;
-                        }
-                    }
-
-                    updateFloatingClientRequestBadge();
-                    if (!isViewOnlyPackagesMode && activeTab === 'bookings') {
-                        renderBookingsView();
-                    }
-                    if (newlyArrived && !isViewOnlyPackagesMode && activeTab !== 'groom') {
-                        showToast('وصل طلب حجز جديد من: ' + (newlyArrived.groomName || 'عميل') + ' (في المعلق)');
-                    }
                 });
 
                 window.addEventListener('hashchange', applyUrlRoute);
             }
 
-            // Boot sequence
-            loadStateSafely();
-            archivePastBookings();
-            startAutomaticRolloverWatcher();
-            isAdminSessionUnlocked = !(state.adminLockEnabled && state.adminPassword);
-            bindAllEvents();
-            applyUrlRoute();
-            updateFloatingClientRequestBadge();
+            // =====================================================================
+            // 13. INITIALIZATION
+            // =====================================================================
+            function init() {
+                loadStateSafely();
+                archivePastBookings();
+                startAutomaticRolloverWatcher();
+                bindAllEvents();
+                setGroomPaymentMethod('نقدي');
+                applyUrlRoute();
+                updateFloatingClientRequestBadge();
+                restartCloudSyncPolling();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
         })();
     </script>
 </body>
