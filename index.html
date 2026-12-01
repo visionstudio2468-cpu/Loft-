@@ -2841,7 +2841,7 @@
                     if (currentH.toLowerCase().indexOf('#p') !== 0) {
                         var savedHash = '';
                         try {
-                            savedHash = sessionStorage.getItem('dego_client_locked_hash') || localStorage.getItem('dego_client_locked_hash') || '';
+                            savedHash = sessionStorage.getItem('dego_client_locked_hash') || '';
                         } catch (e) {}
                         var targetHash = (savedHash && savedHash.toLowerCase().indexOf('#p') === 0) ? savedHash : '#p=1';
                         try {
@@ -2916,17 +2916,22 @@
                 var rawHash = String(window.location.hash || '');
                 var h = rawHash.toLowerCase();
                 var search = String(window.location.search || '').toLowerCase();
-                var isSharedLink = (h.indexOf('#p=') === 0 || h.indexOf('#p') === 0 || h.indexOf('#packages-view') === 0 || search.indexOf('view=packages') !== -1);
+                var isExplicitClientLink = (h.indexOf('#p=') === 0 || h.indexOf('#p') === 0 || h.indexOf('#packages-view') === 0 || search.indexOf('view=packages') !== -1);
 
-                if (isSharedLink) {
+                // Clean up any legacy persistent lock key so direct GitHub / app URL always opens the full application
+                try {
+                    localStorage.removeItem('dego_client_only_lock');
+                    localStorage.removeItem('dego_client_locked_hash');
+                    localStorage.removeItem('dego_client_catalog_cache');
+                } catch (e) {}
+
+                if (isExplicitClientLink) {
                     isStrictClientLockMode = true;
                     isAdminSessionUnlocked = false;
                     try {
                         sessionStorage.setItem('dego_client_only_lock', '1');
-                        localStorage.setItem('dego_client_only_lock', '1');
                         if (h.indexOf('#p') === 0) {
                             sessionStorage.setItem('dego_client_locked_hash', rawHash);
-                            localStorage.setItem('dego_client_locked_hash', rawHash);
                         }
                     } catch (e) {}
                     parseSharedCatalogFromHash(rawHash).then(function (parsedCatalog) {
@@ -2934,11 +2939,10 @@
                             sharedClientCatalogSnapshot = parsedCatalog;
                             try {
                                 sessionStorage.setItem('dego_client_catalog_cache', JSON.stringify(parsedCatalog));
-                                localStorage.setItem('dego_client_catalog_cache', JSON.stringify(parsedCatalog));
                             } catch (e) {}
                         } else if (!sharedClientCatalogSnapshot) {
                             try {
-                                var cachedRaw = sessionStorage.getItem('dego_client_catalog_cache') || localStorage.getItem('dego_client_catalog_cache');
+                                var cachedRaw = sessionStorage.getItem('dego_client_catalog_cache');
                                 if (cachedRaw) sharedClientCatalogSnapshot = JSON.parse(cachedRaw);
                             } catch (e) {}
                         }
@@ -2948,17 +2952,18 @@
                     return;
                 }
 
-                var persistedClientLock = false;
+                // If the user opened a client link in this tab and then manually deleted the #p=... hash to try breaking into admin
+                var tabClientLock = false;
                 try {
-                    persistedClientLock = (sessionStorage.getItem('dego_client_only_lock') === '1' || localStorage.getItem('dego_client_only_lock') === '1');
+                    tabClientLock = (sessionStorage.getItem('dego_client_only_lock') === '1');
                 } catch (e) {}
 
-                if (isStrictClientLockMode || persistedClientLock) {
+                if (isStrictClientLockMode || tabClientLock) {
                     isStrictClientLockMode = true;
                     isAdminSessionUnlocked = false;
                     if (!sharedClientCatalogSnapshot) {
                         try {
-                            var cachedStr = sessionStorage.getItem('dego_client_catalog_cache') || localStorage.getItem('dego_client_catalog_cache');
+                            var cachedStr = sessionStorage.getItem('dego_client_catalog_cache');
                             if (cachedStr) sharedClientCatalogSnapshot = JSON.parse(cachedStr);
                         } catch (e) {}
                     }
@@ -2967,6 +2972,7 @@
                     return;
                 }
 
+                // Normal direct app URL (e.g. GitHub Pages root URL): open full studio application
                 sharedClientCatalogSnapshot = null;
                 if (isViewOnlyPackagesMode) {
                     exitViewOnlyPackagesMode();
