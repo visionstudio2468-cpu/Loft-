@@ -546,11 +546,34 @@
 
         .booking-actions-col {
             display: grid;
-            grid-template-columns: 34px 34px;
-            gap: 8px;
+            grid-template-columns: 34px 34px 28px;
+            gap: 6px;
             align-items: center;
             justify-items: center;
             flex-shrink: 0;
+        }
+
+        .circle-trash-red {
+            width: 28px;
+            height: 28px;
+            border-radius: 9999px;
+            background-color: rgba(142, 11, 30, 0.45);
+            border: 1.2px solid rgba(225, 29, 72, 0.7);
+            color: #FDA4AF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .circle-trash-red:hover {
+            background-color: #E11D48;
+            border-color: #FDA4AF;
+            color: #FFFFFF;
+        }
+        .circle-trash-red:active {
+            transform: scale(0.92);
         }
 
         .circle-call-blue {
@@ -596,31 +619,24 @@
         }
 
         .status-check-circle {
-            width: 22px;
-            height: 22px;
-            border-radius: 9999px;
+            width: 17px;
+            height: 17px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
         }
         .status-check-confirmed {
-            background-color: #2563EB;
-            border: 1.5px solid #93C5FD;
-            color: #FFFFFF;
-            box-shadow: 0 0 10px rgba(37, 99, 235, 0.45);
+            color: #3B82F6;
+            filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.45));
         }
         .status-check-pending {
-            background-color: #EAB308;
-            border: 1.5px solid #FEF08A;
-            color: #121418;
-            box-shadow: 0 0 10px rgba(234, 179, 8, 0.4);
+            color: #EAB308;
+            filter: drop-shadow(0 0 6px rgba(234, 179, 8, 0.4));
         }
         .status-check-finished {
-            background-color: #2A2F3A;
-            border: 1.5px solid #9CA3AF;
-            color: #F3F4F6;
-            box-shadow: 0 0 8px rgba(156, 163, 175, 0.25);
+            color: #9CA3AF;
+            filter: drop-shadow(0 0 5px rgba(156, 163, 175, 0.25));
         }
 
         .modal-overlay {
@@ -774,19 +790,6 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
                 </svg>
                 <span>إرسال الرابط</span>
-            </button>
-            <button type="button" id="lockNowTopBtn" data-top-pill="locknow"
-                class="top-action-pill-item cursor-pointer"
-                title="قفل الإدارة الآن">
-                <svg class="w-3 h-3 text-current shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                </svg>
-                <span>قفل الإدارة</span>
-            </button>
-            <button type="button" id="openAdminPinSettingsBtn" data-top-pill="password"
-                class="top-action-pill-item cursor-pointer"
-                title="إدارة كلمة المرور">
-                <span>كلمة المرور</span>
             </button>
             <button type="button" id="openBackupModalBtn" data-top-pill="backup"
                 class="top-action-pill-item cursor-pointer"
@@ -1204,64 +1207,6 @@
                 </div>
             </div>
         </section>
-    </div>
-
-    <!-- ======================================================================= -->
-    <!-- FULL-SCREEN STARTUP ADMIN LOCK OVERLAY (ZERO PASSWORD HINTS)         -->
-    <!-- ======================================================================= -->
-    <div id="admin_lock_screen" class="hidden fixed inset-0 z-[110] bg-[#121418] flex items-center justify-center p-4">
-        <div class="studio-card w-full max-w-sm p-6 text-center space-y-5 border-[#3B82F6]/50">
-            <div class="flex flex-col items-center">
-                <div class="brand-avatar-circle mb-3" dir="ltr">
-                    <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DEGO OWAYS WEDDING PHOTOGRAPHY">
-                        <circle cx="100" cy="100" r="98" fill="#FFFFFF"/>
-                        <text x="100" y="96" text-anchor="middle" fill="#636363" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="22" letter-spacing="1.2">DEGO OWAYS</text>
-                        <text x="100" y="114" text-anchor="middle" fill="#6B6B6B" font-family="Cinzel, Georgia, serif" font-weight="600" font-size="9.2" letter-spacing="0.9">WEDDING PHOTOGRAPHY</text>
-                    </svg>
-                </div>
-                <div class="font-en text-xs sm:text-sm font-extrabold tracking-widest text-white uppercase" dir="ltr">
-                    DEGO OWAYS PHOTOGRAPHY
-                </div>
-            </div>
-
-            <div class="space-y-1">
-                <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#2563EB]/20 border border-[#3B82F6]/60 text-[#60A5FA] mb-1">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                    </svg>
-                </div>
-                <h2 class="text-base font-black text-white">أدخل كلمة المرور للدخول</h2>
-            </div>
-
-            <form id="startupLockForm" class="space-y-3 text-right">
-                <div class="relative">
-                    <input type="password" id="startupLockPasswordInput" required autocomplete="current-password"
-                        placeholder="••••••••"
-                        class="studio-input w-full py-3 pl-10 pr-3.5 text-sm text-center tabular-price font-bold" dir="ltr">
-                    <button type="button" id="toggleStartupPasswordVisibilityBtn" aria-label="إظهار أو إخفاء كلمة المرور"
-                        class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9CA3AF] hover:text-white p-1 cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                        </svg>
-                    </button>
-                </div>
-
-                <div id="startupLockErrorMsg" class="hidden text-xs font-extrabold text-rose-400 text-center">
-                    كلمة المرور غير صحيحة
-                </div>
-
-                <button type="submit" class="btn-blue-primary w-full py-3 text-sm font-black cursor-pointer">
-                    فتح الإدارة
-                </button>
-            </form>
-
-            <div class="pt-2 border-t border-[#2E3340] flex items-center justify-center gap-3 text-[11px] font-bold text-[#9CA3AF]">
-                <button type="button" id="lockScreenGoPackagesBtn" class="hover:text-[#FBBF24] transition cursor-pointer">
-                    عرض الباكدجات
-                </button>
-            </div>
-        </div>
     </div>
 
     <!-- ======================================================================= -->
@@ -1722,68 +1667,28 @@
     </div>
 
     <!-- ======================================================================= -->
-    <!-- MODAL 8: ADMIN PASSWORD & LOCK SETTINGS (#modal_password_settings)      -->
+    <!-- MODAL 8: CONFIRM DELETE BOOKING (#modal_confirm_delete_booking)         -->
     <!-- ======================================================================= -->
-    <div id="modal_password_settings" class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center p-3 overflow-y-auto">
-        <div class="modal-card w-full max-w-sm p-4 sm:p-5 space-y-3.5 my-auto">
-            <div class="flex items-center justify-between pb-2.5 border-b border-[#2E3340]">
-                <h3 class="text-base font-black text-white">قفل وكلمة مرور الإدارة</h3>
-                <button type="button" data-close-modal="modal_password_settings" class="w-8 h-8 rounded-lg bg-[#16181D] border border-[#2E3340] text-[#9CA3AF] hover:text-white font-bold cursor-pointer">✕</button>
+    <div id="modal_confirm_delete_booking" class="hidden fixed inset-0 z-[110] modal-overlay flex items-center justify-center p-3 overflow-y-auto">
+        <div class="modal-card w-full max-w-sm p-4 sm:p-5 space-y-4 my-auto border-[#E11D48]/65 text-center">
+            <div class="w-12 h-12 rounded-full bg-[#8E0B1E]/45 border border-[#E11D48] text-rose-200 flex items-center justify-center mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
             </div>
-
-            <div class="p-2.5 rounded-xl bg-[#16181D] border border-[#2E3340] flex items-center justify-between text-xs font-extrabold">
-                <span class="text-[#9CA3AF]">حالة القفل:</span>
-                <span id="pwdStatusLabel" class="text-[#9CA3AF]">غير مفعّل</span>
+            <div class="space-y-1">
+                <h3 class="text-base sm:text-lg font-black text-white">هل تريد الحذف؟</h3>
+                <p id="confirmDeleteBookingGroomText" class="text-xs sm:text-sm font-bold text-[#9CA3AF]"></p>
             </div>
-
-            <form id="form_enable_password" class="space-y-3">
-                <div>
-                    <label for="pwd_new_initial" class="block text-xs font-bold text-[#9CA3AF] mb-1">كلمة المرور الجديدة *</label>
-                    <input type="password" id="pwd_new_initial" required autocomplete="new-password" placeholder="أدخل كلمة المرور"
-                        class="studio-input w-full py-2.5 px-3 text-sm tabular-price" dir="ltr">
-                </div>
-                <div>
-                    <label for="pwd_confirm_initial" class="block text-xs font-bold text-[#9CA3AF] mb-1">تأكيد كلمة المرور *</label>
-                    <input type="password" id="pwd_confirm_initial" required autocomplete="new-password" placeholder="أعد إدخال كلمة المرور"
-                        class="studio-input w-full py-2.5 px-3 text-sm tabular-price" dir="ltr">
-                </div>
-                <button type="submit" class="btn-blue-primary w-full py-2.5 text-xs sm:text-sm font-black cursor-pointer">
-                    حفظ وتفعيل القفل
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" id="confirmDeleteBookingYesBtn"
+                    class="py-2.5 px-4 rounded-xl bg-[#E11D48] hover:bg-[#BE123C] text-white text-xs sm:text-sm font-black cursor-pointer transition shadow">
+                    نعم
                 </button>
-            </form>
-
-            <div id="panel_manage_existing_password" class="hidden space-y-3">
-                <form id="form_change_password" class="space-y-2.5">
-                    <div>
-                        <label for="pwd_current_verify" class="block text-xs font-bold text-[#9CA3AF] mb-1">كلمة المرور الحالية *</label>
-                        <input type="password" id="pwd_current_verify" required autocomplete="current-password" placeholder="أدخل كلمة المرور الحالية"
-                            class="studio-input w-full py-2 px-3 text-sm tabular-price" dir="ltr">
-                    </div>
-                    <div>
-                        <label for="pwd_new_change" class="block text-xs font-bold text-[#9CA3AF] mb-1">كلمة المرور الجديدة *</label>
-                        <input type="password" id="pwd_new_change" required autocomplete="new-password" placeholder="أدخل كلمة المرور الجديدة"
-                            class="studio-input w-full py-2 px-3 text-sm tabular-price" dir="ltr">
-                    </div>
-                    <div>
-                        <label for="pwd_confirm_change" class="block text-xs font-bold text-[#9CA3AF] mb-1">تأكيد كلمة المرور الجديدة *</label>
-                        <input type="password" id="pwd_confirm_change" required autocomplete="new-password" placeholder="أعد إدخال كلمة المرور الجديدة"
-                            class="studio-input w-full py-2 px-3 text-sm tabular-price" dir="ltr">
-                    </div>
-                    <button type="submit" class="btn-blue-primary w-full py-2.5 text-xs sm:text-sm font-black cursor-pointer">
-                        تغيير وحفظ كلمة المرور
-                    </button>
-                </form>
-
-                <div class="pt-2.5 border-t border-[#2E3340] space-y-2">
-                    <button type="button" id="lockAppImmediatelyBtn"
-                        class="btn-dark-pill w-full py-2 text-xs font-black text-[#93C5FD] cursor-pointer">
-                        🔒 قفل الإدارة الآن
-                    </button>
-                    <button type="button" id="disableAdminPasswordBtn"
-                        class="w-full py-2.5 px-3 rounded-xl bg-[#8E0B1E] hover:bg-[#740818] border border-[#E11D48] text-white text-xs font-black cursor-pointer transition">
-                        إلغاء كلمة المرور (فتح بدون كلمة مرور)
-                    </button>
-                </div>
+                <button type="button" id="confirmDeleteBookingNoBtn"
+                    class="btn-dark-pill py-2.5 px-4 text-xs sm:text-sm font-black text-white cursor-pointer">
+                    لا
+                </button>
             </div>
         </div>
     </div>
@@ -1819,8 +1724,6 @@
                 var currentMonthKey = getTodayStr().slice(0, 7);
 
                 return {
-                    adminLockEnabled: false,
-                    adminPassword: '',
                     unitCosts: {
                         album30x80Cost: 650,
                         tabluo50x70Cost: 350,
@@ -2042,7 +1945,6 @@
             }
 
             var state = buildDefaultRichState();
-            var isAdminSessionUnlocked = true;
             var activeTab = 'bookings';
             var activeBookingSection = 'confirmed';
             var activeDetailBookingId = null;
@@ -2101,8 +2003,6 @@
                         return;
                     }
                     state = {
-                        adminLockEnabled: Boolean(parsed.adminLockEnabled && parsed.adminPassword),
-                        adminPassword: parsed.adminPassword ? String(parsed.adminPassword) : '',
                         unitCosts: Object.assign({}, fallback.unitCosts, parsed.unitCosts || {}),
                         shareConfig: Object.assign({}, fallback.shareConfig, parsed.shareConfig || {}),
                         packages: Array.isArray(parsed.packages) && parsed.packages.length > 0 ? parsed.packages : fallback.packages,
@@ -2189,7 +2089,7 @@
                         lastObservedDayStr = currentDay;
                         calSelectedDateStr = currentDay;
                         archivePastBookings();
-                        if (!isViewOnlyPackagesMode && !isAdminGateBlocked()) {
+                        if (!isViewOnlyPackagesMode) {
                             if (activeDetailBookingId) {
                                 openFullBookingDetailPage(activeDetailBookingId);
                             } else if (activeTab === 'bookings') {
@@ -2316,7 +2216,7 @@
                 var alertText = document.getElementById('upcomingOrderCornerAlertText');
                 if (!alertBox || !alertText) return;
 
-                if (isViewOnlyPackagesMode || isAdminGateBlocked()) {
+                if (isViewOnlyPackagesMode) {
                     alertBox.classList.add('hidden');
                     currentUpcomingAlertBookingId = null;
                     return;
@@ -2788,49 +2688,6 @@
                 }
             }
 
-            function isAdminGateBlocked() {
-                return Boolean(state.adminLockEnabled && state.adminPassword && !isAdminSessionUnlocked);
-            }
-
-            function showStartupLockScreen() {
-                var lockEl = document.getElementById('admin_lock_screen');
-                var inputEl = document.getElementById('startupLockPasswordInput');
-                var errEl = document.getElementById('startupLockErrorMsg');
-                if (errEl) errEl.classList.add('hidden');
-                if (inputEl) inputEl.value = '';
-                if (lockEl) lockEl.classList.remove('hidden');
-            }
-
-            function hideStartupLockScreen() {
-                var lockEl = document.getElementById('admin_lock_screen');
-                if (lockEl) lockEl.classList.add('hidden');
-            }
-
-            function openPasswordSettingsModal() {
-                setActiveTopPill('password');
-                var hasPass = Boolean(state.adminLockEnabled && state.adminPassword);
-                var statusLabel = document.getElementById('pwdStatusLabel');
-                var enableForm = document.getElementById('form_enable_password');
-                var managePanel = document.getElementById('panel_manage_existing_password');
-
-                document.getElementById('form_enable_password').reset();
-                document.getElementById('form_change_password').reset();
-
-                if (hasPass) {
-                    statusLabel.textContent = 'مفعّل ومقفول بكلمة مرور';
-                    statusLabel.className = 'text-[#10B981]';
-                    enableForm.classList.add('hidden');
-                    managePanel.classList.remove('hidden');
-                } else {
-                    statusLabel.textContent = 'غير مفعّل (فتح مباشر)';
-                    statusLabel.className = 'text-[#9CA3AF]';
-                    enableForm.classList.remove('hidden');
-                    managePanel.classList.add('hidden');
-                }
-
-                document.getElementById('modal_password_settings').classList.remove('hidden');
-            }
-
             function enterViewOnlyPackagesMode(fromHash) {
                 isViewOnlyPackagesMode = true;
                 isViewOnlyPackagesFromHash = Boolean(fromHash);
@@ -2861,7 +2718,6 @@
                     }
                 }
 
-                hideStartupLockScreen();
                 document.getElementById('standardStudioHeader').classList.add('hidden');
                 document.getElementById('standardAdminTopBar').classList.add('hidden');
                 document.getElementById('mainStudioNav').classList.add('hidden');
@@ -2900,11 +2756,6 @@
 
                 document.getElementById('view_packages_only').classList.add('hidden');
 
-                if (isAdminGateBlocked()) {
-                    showStartupLockScreen();
-                    return;
-                }
-
                 document.getElementById('standardStudioHeader').classList.remove('hidden');
                 document.getElementById('standardAdminTopBar').classList.remove('hidden');
                 document.getElementById('mainStudioNav').classList.remove('hidden');
@@ -2927,7 +2778,6 @@
 
                 if (isExplicitClientLink) {
                     isStrictClientLockMode = true;
-                    isAdminSessionUnlocked = false;
                     try {
                         sessionStorage.setItem('dego_client_only_lock', '1');
                         if (h.indexOf('#p') === 0) {
@@ -2960,7 +2810,6 @@
 
                 if (isStrictClientLockMode || tabClientLock) {
                     isStrictClientLockMode = true;
-                    isAdminSessionUnlocked = false;
                     if (!sharedClientCatalogSnapshot) {
                         try {
                             var cachedStr = sessionStorage.getItem('dego_client_catalog_cache');
@@ -2978,28 +2827,15 @@
                     exitViewOnlyPackagesMode();
                     return;
                 }
-                if (isAdminGateBlocked()) {
-                    document.getElementById('standardStudioHeader').classList.add('hidden');
-                    document.getElementById('standardAdminTopBar').classList.add('hidden');
-                    document.getElementById('mainStudioNav').classList.add('hidden');
-                    showStartupLockScreen();
-                    refreshUpcomingCornerAlert();
-                } else {
-                    hideStartupLockScreen();
-                    document.getElementById('standardStudioHeader').classList.remove('hidden');
-                    document.getElementById('standardAdminTopBar').classList.remove('hidden');
-                    document.getElementById('mainStudioNav').classList.remove('hidden');
-                    switchMainTab(activeTab || 'bookings');
-                    refreshUpcomingCornerAlert();
-                }
+                document.getElementById('standardStudioHeader').classList.remove('hidden');
+                document.getElementById('standardAdminTopBar').classList.remove('hidden');
+                document.getElementById('mainStudioNav').classList.remove('hidden');
+                switchMainTab(activeTab || 'bookings');
+                refreshUpcomingCornerAlert();
             }
 
             function switchMainTab(tabName) {
                 if (isViewOnlyPackagesMode || isStrictClientLockMode) return;
-                if (isAdminGateBlocked()) {
-                    showStartupLockScreen();
-                    return;
-                }
 
                 activeTab = tabName;
                 activeDetailBookingId = null;
@@ -3329,24 +3165,23 @@
             // 4. BOOKINGS TAB (3 SECTIONS + VERTICAL COLUMNS + FULL DETAIL VIEW)
             // =====================================================================
             function renderStatusIndicatorBadge(sectionKey) {
+                var verifiedStarburstSvg = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+                    '<path d="M12 2L14.85 4.15L18.4 3.85L19.65 7.2L22.65 9.25L21.95 12.75L23.5 16L20.9 18.45L20.4 21.95L16.85 22.4L14.5 24L12 21.85L9.5 24L7.15 22.4L3.6 21.95L3.1 18.45L0.5 16L2.05 12.75L1.35 9.25L4.35 7.2L5.6 3.85L9.15 4.15L12 2ZM10.35 16.35L17.1 9.6L15.7 8.2L10.35 13.55L7.95 11.15L6.55 12.55L10.35 16.35Z"/>' +
+                    '</svg>';
+
                 if (sectionKey === 'pending') {
                     return '<span class="status-check-circle status-check-pending" title="معلق" aria-label="معلق">' +
-                        '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">' +
-                        '<line x1="12" y1="7" x2="12" y2="13"/>' +
-                        '<circle cx="12" cy="17.5" r="1.2" fill="currentColor" stroke="none"/>' +
-                        '</svg></span>';
+                        verifiedStarburstSvg +
+                        '</span>';
                 }
                 if (sectionKey === 'finished') {
                     return '<span class="status-check-circle status-check-finished" title="منتهي" aria-label="منتهي">' +
-                        '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
-                        '<circle cx="12" cy="12" r="7"/>' +
-                        '<line x1="9" y1="12" x2="15" y2="12"/>' +
-                        '</svg></span>';
+                        verifiedStarburstSvg +
+                        '</span>';
                 }
                 return '<span class="status-check-circle status-check-confirmed" title="مؤكد" aria-label="مؤكد">' +
-                    '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">' +
-                    '<polyline points="20 6 9 17 4 12"/>' +
-                    '</svg></span>';
+                    verifiedStarburstSvg +
+                    '</span>';
             }
 
             function renderBookingsView() {
@@ -3442,6 +3277,11 @@
                         '<path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.45.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.69-.17 1.37z"/>' +
                         '</svg>' +
                         '</a>' +
+                        '<button type="button" data-quick-del-bk="' + escapeHtml(bk.id) + '" aria-label="حذف الحجز" title="حذف الحجز" class="circle-trash-red">' +
+                        '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">' +
+                        '<path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>' +
+                        '</svg>' +
+                        '</button>' +
                         '</div>';
 
                     html += '</div>';
@@ -3497,7 +3337,7 @@
             }
 
             function openFullBookingDetailPage(bookingId) {
-                if (isViewOnlyPackagesMode || isAdminGateBlocked()) return;
+                if (isViewOnlyPackagesMode) return;
                 archivePastBookings();
 
                 var bk = null;
@@ -3790,7 +3630,7 @@
             }
 
             function openBookingModal(existingBooking, presetDate) {
-                if (isViewOnlyPackagesMode || isAdminGateBlocked()) return;
+                if (isViewOnlyPackagesMode) return;
                 var form = document.getElementById('form_booking');
                 form.reset();
                 modalExtraPickerOpen = false;
@@ -4095,7 +3935,7 @@
             }
 
             function openCatalogItemModal(item, isAddon) {
-                if (isViewOnlyPackagesMode || isAdminGateBlocked()) return;
+                if (isViewOnlyPackagesMode) return;
                 document.getElementById('form_catalog_item').reset();
                 if (item) {
                     document.getElementById('modalCatalogItemHeading').textContent = 'تعديل العنصر';
@@ -4233,7 +4073,7 @@
             }
 
             function openOfferModal(existingOffer) {
-                if (isViewOnlyPackagesMode || isAdminGateBlocked()) return;
+                if (isViewOnlyPackagesMode) return;
                 document.getElementById('form_offer').reset();
 
                 var checklist = document.getElementById('off_packagesChecklist');
@@ -4900,10 +4740,6 @@
                 document.getElementById('upcomingOrderCornerAlertOpenBtn').addEventListener('click', function () {
                     if (upcomingAlertDragState.moved) return;
                     if (!currentUpcomingAlertBookingId) return;
-                    if (isAdminGateBlocked()) {
-                        showStartupLockScreen();
-                        return;
-                    }
                     switchMainTab('bookings');
                     openFullBookingDetailPage(currentUpcomingAlertBookingId);
                 });
@@ -4930,7 +4766,6 @@
                 }
 
                 document.getElementById('quickPackagesTopBtn').addEventListener('click', function () {
-                    if (isAdminGateBlocked()) return;
                     enterViewOnlyPackagesMode(false);
                 });
 
@@ -4938,123 +4773,7 @@
                     exitViewOnlyPackagesMode();
                 });
 
-                document.getElementById('lockScreenGoPackagesBtn').addEventListener('click', function () {
-                    enterViewOnlyPackagesMode(false);
-                });
-
-                document.getElementById('lockNowTopBtn').addEventListener('click', function () {
-                    if (!state.adminLockEnabled || !state.adminPassword) {
-                        showToast('قم بتعيين كلمة المرور أولاً لتفعيل قفل الإدارة');
-                        openPasswordSettingsModal();
-                        return;
-                    }
-                    isAdminSessionUnlocked = false;
-                    setActiveTopPill('');
-                    showStartupLockScreen();
-                    showToast('تم قفل الإدارة');
-                });
-
-                document.getElementById('openAdminPinSettingsBtn').addEventListener('click', function () {
-                    openPasswordSettingsModal();
-                });
-
-                document.getElementById('toggleStartupPasswordVisibilityBtn').addEventListener('click', function () {
-                    var inp = document.getElementById('startupLockPasswordInput');
-                    if (!inp) return;
-                    inp.type = (inp.type === 'password') ? 'text' : 'password';
-                });
-
-                document.getElementById('startupLockForm').addEventListener('submit', function (e) {
-                    e.preventDefault();
-                    var entered = (document.getElementById('startupLockPasswordInput').value || '').trim();
-                    var errEl = document.getElementById('startupLockErrorMsg');
-                    if (state.adminPassword && entered === state.adminPassword) {
-                        isAdminSessionUnlocked = true;
-                        isStrictClientLockMode = false;
-                        errEl.classList.add('hidden');
-                        hideStartupLockScreen();
-                        document.getElementById('standardStudioHeader').classList.remove('hidden');
-                        document.getElementById('standardAdminTopBar').classList.remove('hidden');
-                        document.getElementById('mainStudioNav').classList.remove('hidden');
-                        switchMainTab(activeTab || 'bookings');
-                        refreshUpcomingCornerAlert();
-                        showToast('تم فتح الإدارة');
-                    } else {
-                        errEl.classList.remove('hidden');
-                        document.getElementById('startupLockPasswordInput').focus();
-                    }
-                });
-
-                document.getElementById('form_enable_password').addEventListener('submit', function (e) {
-                    e.preventDefault();
-                    var p1 = (document.getElementById('pwd_new_initial').value || '').trim();
-                    var p2 = (document.getElementById('pwd_confirm_initial').value || '').trim();
-                    if (!p1) {
-                        showToast('من فضلك أدخل كلمة مرور');
-                        return;
-                    }
-                    if (p1 !== p2) {
-                        showToast('كلمتا المرور غير متطابقتين');
-                        return;
-                    }
-                    state.adminPassword = p1;
-                    state.adminLockEnabled = true;
-                    isAdminSessionUnlocked = true;
-                    saveStateSafely();
-                    document.getElementById('modal_password_settings').classList.add('hidden');
-                    setActiveTopPill('');
-                    showToast('تم حفظ وتفعيل كلمة مرور الإدارة');
-                });
-
-                document.getElementById('form_change_password').addEventListener('submit', function (e) {
-                    e.preventDefault();
-                    var cur = (document.getElementById('pwd_current_verify').value || '').trim();
-                    var n1 = (document.getElementById('pwd_new_change').value || '').trim();
-                    var n2 = (document.getElementById('pwd_confirm_change').value || '').trim();
-                    if (cur !== state.adminPassword) {
-                        showToast('كلمة المرور الحالية غير صحيحة');
-                        return;
-                    }
-                    if (!n1) {
-                        showToast('من فضلك أدخل كلمة المرور الجديدة');
-                        return;
-                    }
-                    if (n1 !== n2) {
-                        showToast('تأكيد كلمة المرور الجديدة غير متطابق');
-                        return;
-                    }
-                    state.adminPassword = n1;
-                    state.adminLockEnabled = true;
-                    saveStateSafely();
-                    document.getElementById('modal_password_settings').classList.add('hidden');
-                    setActiveTopPill('');
-                    showToast('تم تحديث كلمة المرور بنجاح');
-                });
-
-                document.getElementById('lockAppImmediatelyBtn').addEventListener('click', function () {
-                    if (!state.adminLockEnabled || !state.adminPassword) {
-                        showToast('كلمة المرور غير مفعّلة');
-                        return;
-                    }
-                    document.getElementById('modal_password_settings').classList.add('hidden');
-                    isAdminSessionUnlocked = false;
-                    setActiveTopPill('');
-                    showStartupLockScreen();
-                    showToast('تم قفل الإدارة');
-                });
-
-                document.getElementById('disableAdminPasswordBtn').addEventListener('click', function () {
-                    state.adminLockEnabled = false;
-                    state.adminPassword = '';
-                    isAdminSessionUnlocked = true;
-                    saveStateSafely();
-                    document.getElementById('modal_password_settings').classList.add('hidden');
-                    setActiveTopPill('');
-                    showToast('تم إلغاء كلمة المرور؛ الإدارة تفتح مباشرة الآن');
-                });
-
                 document.getElementById('copyShareLinksBtn').addEventListener('click', function () {
-                    if (isAdminGateBlocked()) return;
                     setActiveTopPill('share');
                     document.getElementById('sharePackagesWaPhoneInput').value = state.shareConfig.packagesPhone || '';
                     document.getElementById('sharePackagesPreLinkMsgInput').value = state.shareConfig.packagesPreMessage || '';
@@ -5085,7 +4804,6 @@
                 });
 
                 document.getElementById('openBackupModalBtn').addEventListener('click', function () {
-                    if (isAdminGateBlocked()) return;
                     setActiveTopPill('backup');
                     document.getElementById('modal_backup').classList.remove('hidden');
                 });
@@ -5117,8 +4835,6 @@
                             if (!imported || typeof imported !== 'object') throw new Error('Invalid JSON');
                             var base = buildDefaultRichState();
                             state = {
-                                adminLockEnabled: Boolean(imported.adminLockEnabled && imported.adminPassword),
-                                adminPassword: imported.adminPassword ? String(imported.adminPassword) : '',
                                 unitCosts: Object.assign({}, base.unitCosts, imported.unitCosts || {}),
                                 shareConfig: Object.assign({}, base.shareConfig, imported.shareConfig || {}),
                                 packages: Array.isArray(imported.packages) ? imported.packages : base.packages,
@@ -5142,7 +4858,6 @@
 
                 document.getElementById('resetDefaultDataBtn').addEventListener('click', function () {
                     state = buildDefaultRichState();
-                    isAdminSessionUnlocked = true;
                     saveStateSafely();
                     document.getElementById('modal_backup').classList.add('hidden');
                     setActiveTopPill('');
@@ -5156,7 +4871,7 @@
                         var modalId = this.getAttribute('data-close-modal');
                         var el = document.getElementById(modalId);
                         if (el) el.classList.add('hidden');
-                        if (modalId === 'modal_share_links' || modalId === 'modal_backup' || modalId === 'modal_password_settings') {
+                        if (modalId === 'modal_share_links' || modalId === 'modal_backup') {
                             setActiveTopPill('');
                         }
                     });
@@ -5222,6 +4937,27 @@
                 document.getElementById('bookingsCardsContainer').addEventListener('click', function (e) {
                     if (e.target.closest('a')) return;
 
+                    var quickDelBtn = e.target.closest('[data-quick-del-bk]');
+                    if (quickDelBtn) {
+                        var delTargetId = quickDelBtn.getAttribute('data-quick-del-bk');
+                        var targetBk = null;
+                        for (var idx = 0; idx < state.bookings.length; idx++) {
+                            if (state.bookings[idx].id === delTargetId) {
+                                targetBk = state.bookings[idx];
+                                break;
+                            }
+                        }
+                        if (targetBk) {
+                            pendingDeleteBookingId = targetBk.id;
+                            var subTxt = document.getElementById('confirmDeleteBookingGroomText');
+                            if (subTxt) {
+                                subTxt.textContent = 'حجز العريس: ' + (targetBk.groomName || 'بدون اسم');
+                            }
+                            document.getElementById('modal_confirm_delete_booking').classList.remove('hidden');
+                        }
+                        return;
+                    }
+
                     var acceptPendingBtn = e.target.closest('[data-accept-pending-bk]');
                     if (acceptPendingBtn) {
                         acceptPendingClientBooking(acceptPendingBtn.getAttribute('data-accept-pending-bk'));
@@ -5240,11 +4976,29 @@
                     }
                 });
 
-                document.getElementById('bk_basePackagesTrigger').addEventListener('click', function () {
-                    var panel = document.getElementById('bk_basePackagesPanel');
-                    if (!panel) return;
-                    panel.classList.toggle('hidden');
-                    syncModalBaseAccordion();
+                var pendingDeleteBookingId = null;
+
+                document.getElementById('confirmDeleteBookingYesBtn').addEventListener('click', function () {
+                    if (pendingDeleteBookingId) {
+                        var removedId = pendingDeleteBookingId;
+                        pendingDeleteBookingId = null;
+                        state.bookings = state.bookings.filter(function (b) { return b.id !== removedId; });
+                        saveStateSafely();
+                        document.getElementById('modal_confirm_delete_booking').classList.add('hidden');
+                        refreshUpcomingCornerAlert();
+                        renderBookingsView();
+                        if (activeTab === 'calendar') renderCalendarView();
+                        if (activeTab === 'accounts') renderAccountsView();
+                        showToast('تم حذف الحجز');
+                        promptManualBackupForBookingChange('تم حذف حجز من الحجوزات');
+                    } else {
+                        document.getElementById('modal_confirm_delete_booking').classList.add('hidden');
+                    }
+                });
+
+                document.getElementById('confirmDeleteBookingNoBtn').addEventListener('click', function () {
+                    pendingDeleteBookingId = null;
+                    document.getElementById('modal_confirm_delete_booking').classList.add('hidden');
                 });
 
                 document.getElementById('bk_packageSelect').addEventListener('click', function (e) {
