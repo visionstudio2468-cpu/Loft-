@@ -2048,6 +2048,7 @@
             var activeDetailBookingId = null;
             var isViewOnlyPackagesMode = false;
             var isViewOnlyPackagesFromHash = false;
+            var sharedClientCatalogSnapshot = null;
             var activeReceiptBookingId = null;
 
             var nowInit = new Date();
@@ -2383,7 +2384,52 @@
 
             function getPackagesShareUrl() {
                 var base = window.location.href.split('#')[0].split('?')[0];
-                return base + '#packages-view';
+                try {
+                    var payload = {
+                        packages: state.packages,
+                        addons: state.addons,
+                        offers: state.offers
+                    };
+                    var jsonStr = JSON.stringify(payload);
+                    var utf8Bytes = new TextEncoder().encode(jsonStr);
+                    var binStr = '';
+                    for (var i = 0; i < utf8Bytes.length; i++) {
+                        binStr += String.fromCharCode(utf8Bytes[i]);
+                    }
+                    var b64 = btoa(binStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+                    return base + '#packages-view?data=' + b64;
+                } catch (e) {
+                    return base + '#packages-view';
+                }
+            }
+
+            function parseSharedCatalogFromHash(rawHash) {
+                var h = String(rawHash || '');
+                var idx = h.indexOf('data=');
+                if (idx === -1) return null;
+                try {
+                    var b64 = h.slice(idx + 5).split('&')[0].replace(/-/g, '+').replace(/_/g, '/');
+                    while (b64.length % 4 !== 0) {
+                        b64 += '=';
+                    }
+                    var binStr = atob(b64);
+                    var bytes = new Uint8Array(binStr.length);
+                    for (var i = 0; i < binStr.length; i++) {
+                        bytes[i] = binStr.charCodeAt(i);
+                    }
+                    var jsonStr = new TextDecoder().decode(bytes);
+                    var parsed = JSON.parse(jsonStr);
+                    if (parsed && typeof parsed === 'object') {
+                        return {
+                            packages: Array.isArray(parsed.packages) ? parsed.packages : null,
+                            addons: Array.isArray(parsed.addons) ? parsed.addons : null,
+                            offers: Array.isArray(parsed.offers) ? parsed.offers : null
+                        };
+                    }
+                } catch (e) {
+                    return null;
+                }
+                return null;
             }
 
             function sendShareLinkViaWhatsapp(phoneInputVal, preLinkMsgVal, urlVal) {
@@ -2482,7 +2528,8 @@
 
             function exitViewOnlyPackagesMode() {
                 isViewOnlyPackagesMode = false;
-                if (isViewOnlyPackagesFromHash && window.location.hash === '#packages-view') {
+                sharedClientCatalogSnapshot = null;
+                if (isViewOnlyPackagesFromHash && window.location.hash.toLowerCase().indexOf('#packages-view') === 0) {
                     try {
                         history.replaceState(null, '', window.location.pathname + window.location.search);
                     } catch (e) {
@@ -2506,13 +2553,16 @@
             }
 
             function applyUrlRoute() {
-                var h = String(window.location.hash || '').toLowerCase();
+                var rawHash = String(window.location.hash || '');
+                var h = rawHash.toLowerCase();
                 var search = String(window.location.search || '').toLowerCase();
-                if (h === '#packages-view' || search.indexOf('view=packages') !== -1) {
+                if (h.indexOf('#packages-view') === 0 || search.indexOf('view=packages') !== -1) {
+                    sharedClientCatalogSnapshot = parseSharedCatalogFromHash(rawHash);
                     enterViewOnlyPackagesMode(true);
                     refreshUpcomingCornerAlert();
                     return;
                 }
+                sharedClientCatalogSnapshot = null;
                 if (isViewOnlyPackagesMode) {
                     exitViewOnlyPackagesMode();
                     return;
@@ -2658,10 +2708,13 @@
             }
 
             function getActiveOffersForDate(dateStr) {
+                var offersSource = (isViewOnlyPackagesMode && sharedClientCatalogSnapshot && Array.isArray(sharedClientCatalogSnapshot.offers))
+                    ? sharedClientCatalogSnapshot.offers
+                    : state.offers;
                 var list = [];
-                for (var i = 0; i < state.offers.length; i++) {
-                    if (isOfferActiveOnDate(state.offers[i], dateStr)) {
-                        list.push(state.offers[i]);
+                for (var i = 0; i < offersSource.length; i++) {
+                    if (isOfferActiveOnDate(offersSource[i], dateStr)) {
+                        list.push(offersSource[i]);
                     }
                 }
                 return list;
@@ -3504,13 +3557,19 @@
             // 6. CATALOG TAB (CLEAN PACKAGES) & VIEW-ONLY CLIENT SHOWCASE
             // =====================================================================
             function getOrderedCatalogGroups() {
+                var pkgsSource = (isViewOnlyPackagesMode && sharedClientCatalogSnapshot && Array.isArray(sharedClientCatalogSnapshot.packages))
+                    ? sharedClientCatalogSnapshot.packages
+                    : state.packages;
+                var addonsSource = (isViewOnlyPackagesMode && sharedClientCatalogSnapshot && Array.isArray(sharedClientCatalogSnapshot.addons))
+                    ? sharedClientCatalogSnapshot.addons
+                    : state.addons;
                 var categories = ['Photo Packages', 'Engagement Packages', 'Promo Packages', 'Add-ons'];
                 var groups = [];
                 for (var c = 0; c < categories.length; c++) {
                     var catName = categories[c];
                     var items = (catName === 'Add-ons')
-                        ? state.addons.map(function (a) { return Object.assign({}, a, { _isAddon: true }); })
-                        : state.packages.filter(function (p) { return p.category === catName; })
+                        ? addonsSource.map(function (a) { return Object.assign({}, a, { _isAddon: true }); })
+                        : pkgsSource.filter(function (p) { return p.category === catName; })
                             .map(function (p) { return Object.assign({}, p, { _isAddon: false }); });
                     groups.push({
                         category: catName,
