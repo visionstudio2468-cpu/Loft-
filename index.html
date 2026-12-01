@@ -2048,6 +2048,7 @@
             var activeDetailBookingId = null;
             var isViewOnlyPackagesMode = false;
             var isViewOnlyPackagesFromHash = false;
+            var isStrictClientLockMode = false;
             var sharedClientCatalogSnapshot = null;
             var activeReceiptBookingId = null;
 
@@ -2385,21 +2386,112 @@
             function getPackagesShareUrl() {
                 var base = window.location.href.split('#')[0].split('?')[0];
                 try {
-                    var payload = {
-                        packages: state.packages,
-                        addons: state.addons,
-                        offers: state.offers
+                    var activeOffersOnly = state.offers.filter(function (o) { return Boolean(o && o.active); });
+                    var compactPayload = {
+                        p: state.packages.map(function (x) {
+                            return [x.id, x.category, x.name, x.badge || '', Number(x.price) || 0, x.details || ''];
+                        }),
+                        a: state.addons.map(function (x) {
+                            return [x.id, x.name, x.badge || '', Number(x.price) || 0, x.details || ''];
+                        }),
+                        o: activeOffersOnly.map(function (x) {
+                            return [
+                                x.id,
+                                x.title,
+                                x.durationType || 'specific_days',
+                                x.countdownDays || 0,
+                                x.expiresAt || '',
+                                x.discountType || 'fixed',
+                                Number(x.discountValue) || 0,
+                                x.targetPackageIds || [],
+                                x.activeDays || [],
+                                x.specificDates || []
+                            ];
+                        })
                     };
-                    var jsonStr = JSON.stringify(payload);
+                    var jsonStr = JSON.stringify(compactPayload);
                     var utf8Bytes = new TextEncoder().encode(jsonStr);
                     var binStr = '';
                     for (var i = 0; i < utf8Bytes.length; i++) {
                         binStr += String.fromCharCode(utf8Bytes[i]);
                     }
                     var b64 = btoa(binStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-                    return base + '#packages-view?data=' + b64;
+                    return base + '#p=' + b64;
                 } catch (e) {
-                    return base + '#packages-view';
+                    return base + '#p=1';
+                }
+            }
+
+            function parseSharedCatalogFromHash(rawHash) {
+                var h = String(rawHash || '');
+                var token = '';
+                if (h.indexOf('#p=') === 0) {
+                    token = h.slice(3).split('&')[0];
+                } else if (h.indexOf('data=') !== -1) {
+                    token = h.slice(h.indexOf('data=') + 5).split('&')[0];
+                }
+                if (!token || token === '1') return null;
+                try {
+                    var b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+                    while (b64.length % 4 !== 0) {
+                        b64 += '=';
+                    }
+                    var binStr = atob(b64);
+                    var bytes = new Uint8Array(binStr.length);
+                    for (var i = 0; i < binStr.length; i++) {
+                        bytes[i] = binStr.charCodeAt(i);
+                    }
+                    var jsonStr = new TextDecoder().decode(bytes);
+                    var parsed = JSON.parse(jsonStr);
+                    if (!parsed || typeof parsed !== 'object') return null;
+
+                    if (Array.isArray(parsed.p)) {
+                        return {
+                            packages: parsed.p.map(function (arr) {
+                                return {
+                                    id: arr[0],
+                                    category: arr[1],
+                                    name: arr[2],
+                                    badge: arr[3] || '',
+                                    price: Number(arr[4]) || 0,
+                                    details: arr[5] || ''
+                                };
+                            }),
+                            addons: Array.isArray(parsed.a) ? parsed.a.map(function (arr) {
+                                return {
+                                    id: arr[0],
+                                    category: 'Add-ons',
+                                    name: arr[1],
+                                    badge: arr[2] || '',
+                                    price: Number(arr[3]) || 0,
+                                    details: arr[4] || ''
+                                };
+                            }) : [],
+                            offers: Array.isArray(parsed.o) ? parsed.o.map(function (arr) {
+                                return {
+                                    id: arr[0],
+                                    title: arr[1],
+                                    durationType: arr[2] || 'specific_days',
+                                    countdownDays: Number(arr[3]) || 0,
+                                    expiresAt: arr[4] || '',
+                                    discountType: arr[5] || 'fixed',
+                                    discountValue: Number(arr[6]) || 0,
+                                    targetPackageIds: Array.isArray(arr[7]) ? arr[7] : [],
+                                    activeDays: Array.isArray(arr[8]) ? arr[8] : [],
+                                    specificDates: Array.isArray(arr[9]) ? arr[9] : [],
+                                    active: true
+                                };
+                            }) : []
+                        };
+                    }
+
+                    return {
+                        packages: Array.isArray(parsed.packages) ? parsed.packages : null,
+                        addons: Array.isArray(parsed.addons) ? parsed.addons : null,
+                        offers: Array.isArray(parsed.offers) ? parsed.offers : null
+                    };
+                } catch (e) {
+                    return null;
                 }
             }
 
@@ -2506,6 +2598,15 @@
                 isViewOnlyPackagesFromHash = Boolean(fromHash);
                 activeDetailBookingId = null;
 
+                var backBtn = document.getElementById('packagesViewBackBtn');
+                if (backBtn) {
+                    if (isStrictClientLockMode) {
+                        backBtn.classList.add('hidden');
+                    } else {
+                        backBtn.classList.remove('hidden');
+                    }
+                }
+
                 hideStartupLockScreen();
                 document.getElementById('standardStudioHeader').classList.add('hidden');
                 document.getElementById('standardAdminTopBar').classList.add('hidden');
@@ -2527,6 +2628,11 @@
             }
 
             function exitViewOnlyPackagesMode() {
+                if (isStrictClientLockMode) {
+                    enterViewOnlyPackagesMode(true);
+                    return;
+                }
+
                 isViewOnlyPackagesMode = false;
                 sharedClientCatalogSnapshot = null;
                 if (isViewOnlyPackagesFromHash && window.location.hash.toLowerCase().indexOf('#packages-view') === 0) {
@@ -2556,12 +2662,50 @@
                 var rawHash = String(window.location.hash || '');
                 var h = rawHash.toLowerCase();
                 var search = String(window.location.search || '').toLowerCase();
-                if (h.indexOf('#packages-view') === 0 || search.indexOf('view=packages') !== -1) {
-                    sharedClientCatalogSnapshot = parseSharedCatalogFromHash(rawHash);
+                var isSharedLink = (h.indexOf('#p=') === 0 || h.indexOf('#p') === 0 || h.indexOf('#packages-view') === 0 || search.indexOf('view=packages') !== -1);
+
+                if (isSharedLink) {
+                    isStrictClientLockMode = true;
+                    isAdminSessionUnlocked = false;
+                    try {
+                        sessionStorage.setItem('dego_client_only_lock', '1');
+                    } catch (e) {}
+                    var parsedCatalog = parseSharedCatalogFromHash(rawHash);
+                    if (parsedCatalog) {
+                        sharedClientCatalogSnapshot = parsedCatalog;
+                        try {
+                            sessionStorage.setItem('dego_client_catalog_cache', JSON.stringify(parsedCatalog));
+                        } catch (e) {}
+                    } else if (!sharedClientCatalogSnapshot) {
+                        try {
+                            var cachedRaw = sessionStorage.getItem('dego_client_catalog_cache');
+                            if (cachedRaw) sharedClientCatalogSnapshot = JSON.parse(cachedRaw);
+                        } catch (e) {}
+                    }
                     enterViewOnlyPackagesMode(true);
                     refreshUpcomingCornerAlert();
                     return;
                 }
+
+                var persistedClientLock = false;
+                try {
+                    persistedClientLock = (sessionStorage.getItem('dego_client_only_lock') === '1');
+                } catch (e) {}
+
+                if (isStrictClientLockMode || persistedClientLock) {
+                    isStrictClientLockMode = true;
+                    isAdminSessionUnlocked = false;
+                    if (!sharedClientCatalogSnapshot) {
+                        try {
+                            var cachedStr = sessionStorage.getItem('dego_client_catalog_cache');
+                            if (cachedStr) sharedClientCatalogSnapshot = JSON.parse(cachedStr);
+                        } catch (e) {}
+                    }
+                    enterViewOnlyPackagesMode(true);
+                    refreshUpcomingCornerAlert();
+                    return;
+                }
+
                 sharedClientCatalogSnapshot = null;
                 if (isViewOnlyPackagesMode) {
                     exitViewOnlyPackagesMode();
@@ -2584,7 +2728,7 @@
             }
 
             function switchMainTab(tabName) {
-                if (isViewOnlyPackagesMode) return;
+                if (isViewOnlyPackagesMode || isStrictClientLockMode) return;
                 if (isAdminGateBlocked()) {
                     showStartupLockScreen();
                     return;
@@ -4556,11 +4700,16 @@
                     e.preventDefault();
                     var entered = (document.getElementById('startupLockPasswordInput').value || '').trim();
                     var errEl = document.getElementById('startupLockErrorMsg');
-                    if (entered === state.adminPassword) {
+                    if (state.adminPassword && entered === state.adminPassword) {
                         isAdminSessionUnlocked = true;
+                        isStrictClientLockMode = false;
                         errEl.classList.add('hidden');
                         hideStartupLockScreen();
+                        document.getElementById('standardStudioHeader').classList.remove('hidden');
+                        document.getElementById('standardAdminTopBar').classList.remove('hidden');
+                        document.getElementById('mainStudioNav').classList.remove('hidden');
                         switchMainTab(activeTab || 'bookings');
+                        refreshUpcomingCornerAlert();
                         showToast('تم فتح الإدارة');
                     } else {
                         errEl.classList.remove('hidden');
