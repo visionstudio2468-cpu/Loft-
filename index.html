@@ -3151,6 +3151,7 @@
                     }
                 }
 
+                var bestTargets = (bestOffer && Array.isArray(bestOffer.targetPackageIds)) ? bestOffer.targetPackageIds : [];
                 var isCountdownGeneralOffer = Boolean(bestOffer && getOfferDurationMode(bestOffer) === 'countdown_days');
 
                 return {
@@ -3158,7 +3159,7 @@
                     finalPrice: bestFinal,
                     hasDiscount: Boolean(bestOffer && bestFinal < basePrice),
                     offer: bestOffer,
-                    showCardRibbon: Boolean(bestOffer && (!isCountdownGeneralOffer || targets.length > 0))
+                    showCardRibbon: Boolean(bestOffer && (!isCountdownGeneralOffer || bestTargets.length > 0))
                 };
             }
 
