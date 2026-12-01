@@ -2386,39 +2386,369 @@
             function getPackagesShareUrl() {
                 var base = window.location.href.split('#')[0].split('?')[0];
                 try {
-                    var activeOffersOnly = state.offers.filter(function (o) { return Boolean(o && o.active); });
-                    var compactPayload = {
-                        p: state.packages.map(function (x) {
-                            return [x.id, x.category, x.name, x.badge || '', Number(x.price) || 0, x.details || ''];
-                        }),
-                        a: state.addons.map(function (x) {
-                            return [x.id, x.name, x.badge || '', Number(x.price) || 0, x.details || ''];
-                        }),
-                        o: activeOffersOnly.map(function (x) {
-                            return [
-                                x.id,
-                                x.title,
-                                x.durationType || 'specific_days',
-                                x.countdownDays || 0,
-                                x.expiresAt || '',
-                                x.discountType || 'fixed',
-                                Number(x.discountValue) || 0,
-                                x.targetPackageIds || [],
-                                x.activeDays || [],
-                                x.specificDates || []
-                            ];
-                        })
+                    var defaults = buildDefaultRichState();
+                    var defaultPkgMap = {};
+                    for (var dp = 0; dp < defaults.packages.length; dp++) {
+                        defaultPkgMap[defaults.packages[dp].id] = defaults.packages[dp];
+                    }
+                    var defaultAddonMap = {};
+                    for (var da = 0; da < defaults.addons.length; da++) {
+                        defaultAddonMap[defaults.addons[da].id] = defaults.addons[da];
+                    }
+
+                    var activeOffersOnly = state.offers.filter(function (o) {
+                        return Boolean(o && o.active) && isOfferActiveOnDate(o, getTodayStr());
+                    });
+
+                    var catCodeMap = {
+                        'Photo Packages': 0,
+                        'Engagement Packages': 1,
+                        'Promo Packages': 2
                     };
+
+                    // Encode only packages modified from defaults or newly created
+                    var pkgDiffs = [];
+                    var currentPkgIds = {};
+                    for (var pIdx = 0; pIdx < state.packages.length; pIdx++) {
+                        var pkg = state.packages[pIdx];
+                        currentPkgIds[pkg.id] = true;
+                        var defPkg = defaultPkgMap[pkg.id];
+                        if (!defPkg) {
+                            pkgDiffs.push([
+                                pkg.id,
+                                catCodeMap[pkg.category] !== undefined ? catCodeMap[pkg.category] : pkg.category,
+                                pkg.name,
+                                pkg.badge || '',
+                                Number(pkg.price) || 0,
+                                pkg.details || ''
+                            ]);
+                        } else {
+                            var diffObj = [pkg.id];
+                            var hasChange = false;
+                            if (Number(pkg.price) !== Number(defPkg.price)) {
+                                diffObj[1] = Number(pkg.price) || 0;
+                                hasChange = true;
+                            }
+                            if (pkg.name !== defPkg.name) {
+                                diffObj[2] = pkg.name;
+                                hasChange = true;
+                            }
+                            if ((pkg.badge || '') !== (defPkg.badge || '')) {
+                                diffObj[3] = pkg.badge || '';
+                                hasChange = true;
+                            }
+                            if ((pkg.details || '') !== (defPkg.details || '')) {
+                                diffObj[4] = pkg.details || '';
+                                hasChange = true;
+                            }
+                            if (pkg.category !== defPkg.category) {
+                                diffObj[5] = catCodeMap[pkg.category] !== undefined ? catCodeMap[pkg.category] : pkg.category;
+                                hasChange = true;
+                            }
+                            if (hasChange) {
+                                pkgDiffs.push(diffObj);
+                            }
+                        }
+                    }
+
+                    var removedDefaultPkgs = [];
+                    for (var rIdx = 0; rIdx < defaults.packages.length; rIdx++) {
+                        if (!currentPkgIds[defaults.packages[rIdx].id]) {
+                            removedDefaultPkgs.push(defaults.packages[rIdx].id);
+                        }
+                    }
+
+                    // Encode only addons modified from defaults or newly created
+                    var addonDiffs = [];
+                    var currentAddonIds = {};
+                    for (var aIdx = 0; aIdx < state.addons.length; aIdx++) {
+                        var adn = state.addons[aIdx];
+                        currentAddonIds[adn.id] = true;
+                        var defAdn = defaultAddonMap[adn.id];
+                        if (!defAdn) {
+                            addonDiffs.push([adn.id, adn.name, adn.badge || '', Number(adn.price) || 0, adn.details || '']);
+                        } else if (
+                            Number(adn.price) !== Number(defAdn.price) ||
+                            adn.name !== defAdn.name ||
+                            (adn.badge || '') !== (defAdn.badge || '') ||
+                            (adn.details || '') !== (defAdn.details || '')
+                        ) {
+                            addonDiffs.push([adn.id, adn.name, adn.badge || '', Number(adn.price) || 0, adn.details || '']);
+                        }
+                    }
+
+                    var removedDefaultAddons = [];
+                    for (var raIdx = 0; raIdx < defaults.addons.length; raIdx++) {
+                        if (!currentAddonIds[defaults.addons[raIdx].id]) {
+                            removedDefaultAddons.push(defaults.addons[raIdx].id);
+                        }
+                    }
+
+                    // Compact active offers (timestamps in minutes to save digits)
+                    var compactOffers = activeOffersOnly.map(function (x) {
+                        var mode = getOfferDurationMode(x);
+                        var mCode = mode === 'countdown_days' ? 'c' : (mode === 'monthly' ? 'm' : (mode === 'annual' ? 'a' : (mode === 'weekly' ? 'w' : 'd')));
+                        var expMin = 0;
+                        if (mode === 'countdown_days' || mode === 'monthly') {
+                            var expMs = getOfferExpiryMs(x);
+                            expMin = expMs > 0 ? Math.floor(expMs / 60000) : 0;
+                        }
+                        var row = [
+                            x.title,
+                            mCode,
+                            x.discountType === 'percent' ? 1 : 0,
+                            Number(x.discountValue) || 0
+                        ];
+                        if (mode === 'countdown_days') {
+                            row.push(Math.max(1, parseInt(x.countdownDays, 10) || 1));
+                            row.push(expMin);
+                        } else if (mode === 'monthly') {
+                            row.push(0);
+                            row.push(expMin);
+                        } else if (mode === 'specific_days') {
+                            var tIds = Array.isArray(x.targetPackageIds) ? x.targetPackageIds : [];
+                            var aDays = Array.isArray(x.activeDays) ? x.activeDays : [];
+                            var sDates = Array.isArray(x.specificDates) ? x.specificDates : [];
+                            if (tIds.length || aDays.length || sDates.length) {
+                                row.push(tIds);
+                                if (aDays.length || sDates.length) {
+                                    row.push(aDays);
+                                    if (sDates.length) row.push(sDates);
+                                }
+                            }
+                        }
+                        return row;
+                    });
+
+                    var compactPayload = {};
+                    if (compactOffers.length > 0) compactPayload.o = compactOffers;
+                    if (pkgDiffs.length > 0) compactPayload.p = pkgDiffs;
+                    if (removedDefaultPkgs.length > 0) compactPayload.rp = removedDefaultPkgs;
+                    if (addonDiffs.length > 0) compactPayload.a = addonDiffs;
+                    if (removedDefaultAddons.length > 0) compactPayload.ra = removedDefaultAddons;
+
+                    // If nothing customized and no active offers, return ultra-short #p=1
+                    if (Object.keys(compactPayload).length === 0) {
+                        return Promise.resolve(base + '#p=1');
+                    }
+
                     var jsonStr = JSON.stringify(compactPayload);
                     var utf8Bytes = new TextEncoder().encode(jsonStr);
-                    var binStr = '';
-                    for (var i = 0; i < utf8Bytes.length; i++) {
-                        binStr += String.fromCharCode(utf8Bytes[i]);
+
+                    function bytesToBase64Url(bytesArr, prefixChar) {
+                        var binStr = '';
+                        for (var b = 0; b < bytesArr.length; b++) {
+                            binStr += String.fromCharCode(bytesArr[b]);
+                        }
+                        var b64 = btoa(binStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+                        return base + '#p=' + prefixChar + b64;
                     }
-                    var b64 = btoa(binStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-                    return base + '#p=' + b64;
+
+                    if (typeof CompressionStream !== 'undefined') {
+                        var cs = new CompressionStream('deflate-raw');
+                        var writer = cs.writable.getWriter();
+                        writer.write(utf8Bytes);
+                        writer.close();
+                        return new Response(cs.readable).arrayBuffer().then(function (compressedBuf) {
+                            var compressedBytes = new Uint8Array(compressedBuf);
+                            if (compressedBytes.length < utf8Bytes.length) {
+                                return bytesToBase64Url(compressedBytes, 'z');
+                            }
+                            return bytesToBase64Url(utf8Bytes, 'u');
+                        }).catch(function () {
+                            return bytesToBase64Url(utf8Bytes, 'u');
+                        });
+                    }
+
+                    return Promise.resolve(bytesToBase64Url(utf8Bytes, 'u'));
                 } catch (e) {
-                    return base + '#p=1';
+                    return Promise.resolve(base + '#p=1');
+                }
+            }
+
+            function parseSharedCatalogFromHash(rawHash) {
+                var h = String(rawHash || '');
+                var token = '';
+                if (h.indexOf('#p=') === 0) {
+                    token = h.slice(3).split('&')[0];
+                } else if (h.indexOf('data=') !== -1) {
+                    token = h.slice(h.indexOf('data=') + 5).split('&')[0];
+                }
+                if (!token || token === '1') return Promise.resolve(null);
+
+                try {
+                    var encodingFlag = '';
+                    var payloadToken = token;
+                    if (token.charAt(0) === 'z' || token.charAt(0) === 'u') {
+                        encodingFlag = token.charAt(0);
+                        payloadToken = token.slice(1);
+                    }
+
+                    var b64 = payloadToken.replace(/-/g, '+').replace(/_/g, '/');
+                    while (b64.length % 4 !== 0) {
+                        b64 += '=';
+                    }
+                    var binStr = atob(b64);
+                    var rawBytes = new Uint8Array(binStr.length);
+                    for (var i = 0; i < binStr.length; i++) {
+                        rawBytes[i] = binStr.charCodeAt(i);
+                    }
+
+                    function decodeJsonBytes(bytesArr) {
+                        var jsonStr = new TextDecoder().decode(bytesArr);
+                        var parsed = JSON.parse(jsonStr);
+                        if (!parsed || typeof parsed !== 'object') return null;
+
+                        var modeCodeMap = {
+                            'c': 'countdown_days',
+                            'm': 'monthly',
+                            'a': 'annual',
+                            'w': 'weekly',
+                            'd': 'specific_days'
+                        };
+
+                        var revCatMap = ['Photo Packages', 'Engagement Packages', 'Promo Packages'];
+
+                        var restoredOffers = Array.isArray(parsed.o) ? parsed.o.map(function (row, idx) {
+                            if (!Array.isArray(row)) {
+                                return Object.assign({}, row, { active: true });
+                            }
+                            var mappedMode = modeCodeMap[row[1]] || row[1] || 'specific_days';
+                            var isPercent = (row[2] === 1 || row[2] === 'p' || row[2] === 'percent');
+                            var expIso = '';
+                            var targetIds = [];
+                            var actDays = [];
+                            var specDates = [];
+
+                            if (mappedMode === 'countdown_days' || mappedMode === 'monthly') {
+                                var expRaw = Number(row[5]) || 0;
+                                var expMsVal = expRaw > 0 ? (expRaw < 10000000000 ? expRaw * 60000 : expRaw) : 0;
+                                expIso = expMsVal > 0 ? new Date(expMsVal).toISOString() : '';
+                            } else if (mappedMode === 'specific_days') {
+                                if (Array.isArray(row[4])) targetIds = row[4];
+                                if (Array.isArray(row[5])) actDays = row[5];
+                                if (Array.isArray(row[6])) specDates = row[6];
+                                if (Array.isArray(row[6]) && row.length > 7) {
+                                    targetIds = Array.isArray(row[6]) ? row[6] : [];
+                                    actDays = Array.isArray(row[7]) ? row[7] : [];
+                                    specDates = Array.isArray(row[8]) ? row[8] : [];
+                                }
+                            }
+
+                            return {
+                                id: 'shared_off_' + idx,
+                                title: row[0] || 'عرض خاص',
+                                durationType: mappedMode,
+                                discountType: isPercent ? 'percent' : 'fixed',
+                                discountValue: Number(row[3]) || 0,
+                                countdownDays: (mappedMode === 'countdown_days') ? (Number(row[4]) || 1) : 0,
+                                expiresAt: expIso,
+                                targetPackageIds: targetIds,
+                                activeDays: actDays,
+                                specificDates: specDates,
+                                active: true
+                            };
+                        }) : (Array.isArray(parsed.offers) ? parsed.offers : []);
+
+                        var baseCatalog = buildDefaultRichState();
+                        var removedPSet = {};
+                        if (Array.isArray(parsed.rp)) {
+                            for (var rp = 0; rp < parsed.rp.length; rp++) {
+                                removedPSet[parsed.rp[rp]] = true;
+                            }
+                        }
+                        var mergedPackages = baseCatalog.packages.filter(function (item) {
+                            return !removedPSet[item.id];
+                        });
+
+                        if (Array.isArray(parsed.p)) {
+                            for (var p = 0; p < parsed.p.length; p++) {
+                                var parr = parsed.p[p];
+                                if (!Array.isArray(parr)) continue;
+                                var pId = parr[0];
+                                var existingIdx = mergedPackages.findIndex(function (item) { return item.id === pId; });
+                                if (existingIdx !== -1) {
+                                    var curItem = Object.assign({}, mergedPackages[existingIdx]);
+                                    if (parr[1] !== undefined && parr[1] !== null && typeof parr[1] === 'number') {
+                                        curItem.price = parr[1];
+                                    }
+                                    if (parr[2] !== undefined && parr[2] !== null) curItem.name = parr[2];
+                                    if (parr[3] !== undefined && parr[3] !== null) curItem.badge = parr[3];
+                                    if (parr[4] !== undefined && parr[4] !== null) curItem.details = parr[4];
+                                    if (parr[5] !== undefined && parr[5] !== null) {
+                                        curItem.category = typeof parr[5] === 'number' ? (revCatMap[parr[5]] || curItem.category) : parr[5];
+                                    }
+                                    mergedPackages[existingIdx] = curItem;
+                                } else {
+                                    mergedPackages.push({
+                                        id: pId,
+                                        category: typeof parr[1] === 'number' ? (revCatMap[parr[1]] || 'Photo Packages') : (parr[1] || 'Photo Packages'),
+                                        name: parr[2] || '',
+                                        badge: parr[3] || '',
+                                        price: Number(parr[4]) || 0,
+                                        details: parr[5] || ''
+                                    });
+                                }
+                            }
+                        } else if (Array.isArray(parsed.packages)) {
+                            mergedPackages = parsed.packages;
+                        }
+
+                        var removedASet = {};
+                        if (Array.isArray(parsed.ra)) {
+                            for (var ra = 0; ra < parsed.ra.length; ra++) {
+                                removedASet[parsed.ra[ra]] = true;
+                            }
+                        }
+                        var mergedAddons = baseCatalog.addons.filter(function (item) {
+                            return !removedASet[item.id];
+                        });
+
+                        if (Array.isArray(parsed.a)) {
+                            for (var a = 0; a < parsed.a.length; a++) {
+                                var aarr = parsed.a[a];
+                                if (!Array.isArray(aarr)) continue;
+                                var aObj = {
+                                    id: aarr[0],
+                                    category: 'Add-ons',
+                                    name: aarr[1] || '',
+                                    badge: aarr[2] || '',
+                                    price: Number(aarr[3]) || 0,
+                                    details: aarr[4] || ''
+                                };
+                                var exAIdx = mergedAddons.findIndex(function (item) { return item.id === aObj.id; });
+                                if (exAIdx !== -1) {
+                                    mergedAddons[exAIdx] = aObj;
+                                } else {
+                                    mergedAddons.push(aObj);
+                                }
+                            }
+                        } else if (Array.isArray(parsed.addons)) {
+                            mergedAddons = parsed.addons;
+                        }
+
+                        return {
+                            packages: mergedPackages,
+                            addons: mergedAddons,
+                            offers: restoredOffers
+                        };
+                    }
+
+                    if (encodingFlag === 'z' && typeof DecompressionStream !== 'undefined') {
+                        var ds = new DecompressionStream('deflate-raw');
+                        var writer = ds.writable.getWriter();
+                        writer.write(rawBytes);
+                        writer.close();
+                        return new Response(ds.readable).arrayBuffer().then(function (decompressedBuf) {
+                            return decodeJsonBytes(new Uint8Array(decompressedBuf));
+                        }).catch(function () {
+                            return null;
+                        });
+                    }
+
+                    return Promise.resolve(decodeJsonBytes(rawBytes));
+                } catch (e) {
+                    return Promise.resolve(null);
                 }
             }
 
@@ -2445,83 +2775,77 @@
                     var parsed = JSON.parse(jsonStr);
                     if (!parsed || typeof parsed !== 'object') return null;
 
-                    if (Array.isArray(parsed.p)) {
+                    var modeCodeMap = {
+                        'c': 'countdown_days',
+                        'm': 'monthly',
+                        'a': 'annual',
+                        'w': 'weekly',
+                        'd': 'specific_days'
+                    };
+
+                    var restoredOffers = Array.isArray(parsed.o) ? parsed.o.map(function (row, idx) {
+                        if (!Array.isArray(row)) {
+                            return Object.assign({}, row, { active: true });
+                        }
+                        var mappedMode = modeCodeMap[row[1]] || row[1] || 'specific_days';
+                        var expMsVal = Number(row[5]) || 0;
                         return {
-                            packages: parsed.p.map(function (arr) {
-                                return {
-                                    id: arr[0],
-                                    category: arr[1],
-                                    name: arr[2],
-                                    badge: arr[3] || '',
-                                    price: Number(arr[4]) || 0,
-                                    details: arr[5] || ''
-                                };
-                            }),
-                            addons: Array.isArray(parsed.a) ? parsed.a.map(function (arr) {
-                                return {
-                                    id: arr[0],
-                                    category: 'Add-ons',
-                                    name: arr[1],
-                                    badge: arr[2] || '',
-                                    price: Number(arr[3]) || 0,
-                                    details: arr[4] || ''
-                                };
-                            }) : [],
-                            offers: Array.isArray(parsed.o) ? parsed.o.map(function (arr) {
-                                return {
-                                    id: arr[0],
-                                    title: arr[1],
-                                    durationType: arr[2] || 'specific_days',
-                                    countdownDays: Number(arr[3]) || 0,
-                                    expiresAt: arr[4] || '',
-                                    discountType: arr[5] || 'fixed',
-                                    discountValue: Number(arr[6]) || 0,
-                                    targetPackageIds: Array.isArray(arr[7]) ? arr[7] : [],
-                                    activeDays: Array.isArray(arr[8]) ? arr[8] : [],
-                                    specificDates: Array.isArray(arr[9]) ? arr[9] : [],
-                                    active: true
-                                };
-                            }) : []
+                            id: 'shared_off_' + idx,
+                            title: row[0] || 'عرض خاص',
+                            durationType: mappedMode,
+                            discountType: (row[2] === 'p' || row[2] === 'percent') ? 'percent' : 'fixed',
+                            discountValue: Number(row[3]) || 0,
+                            countdownDays: Number(row[4]) || 0,
+                            expiresAt: expMsVal > 0 ? new Date(expMsVal).toISOString() : '',
+                            targetPackageIds: Array.isArray(row[6]) ? row[6] : [],
+                            activeDays: Array.isArray(row[7]) ? row[7] : [],
+                            specificDates: Array.isArray(row[8]) ? row[8] : [],
+                            active: true
                         };
+                    }) : (Array.isArray(parsed.offers) ? parsed.offers : []);
+
+                    var baseCatalog = buildDefaultRichState();
+                    var mergedPackages = baseCatalog.packages.slice();
+                    if (Array.isArray(parsed.p)) {
+                        for (var p = 0; p < parsed.p.length; p++) {
+                            var parr = parsed.p[p];
+                            if (!Array.isArray(parr)) continue;
+                            var pObj = {
+                                id: parr[0],
+                                category: parr[1],
+                                name: parr[2],
+                                badge: parr[3] || '',
+                                price: Number(parr[4]) || 0,
+                                details: parr[5] || ''
+                            };
+                            var existingIdx = mergedPackages.findIndex(function (item) { return item.id === pObj.id; });
+                            if (existingIdx !== -1) {
+                                mergedPackages[existingIdx] = pObj;
+                            } else {
+                                mergedPackages.push(pObj);
+                            }
+                        }
+                    } else if (Array.isArray(parsed.packages)) {
+                        mergedPackages = parsed.packages;
                     }
 
                     return {
-                        packages: Array.isArray(parsed.packages) ? parsed.packages : null,
-                        addons: Array.isArray(parsed.addons) ? parsed.addons : null,
-                        offers: Array.isArray(parsed.offers) ? parsed.offers : null
+                        packages: mergedPackages,
+                        addons: Array.isArray(parsed.a) ? parsed.a.map(function (arr) {
+                            return {
+                                id: arr[0],
+                                category: 'Add-ons',
+                                name: arr[1],
+                                badge: arr[2] || '',
+                                price: Number(arr[3]) || 0,
+                                details: arr[4] || ''
+                            };
+                        }) : (Array.isArray(parsed.addons) ? parsed.addons : baseCatalog.addons),
+                        offers: restoredOffers
                     };
                 } catch (e) {
                     return null;
                 }
-            }
-
-            function parseSharedCatalogFromHash(rawHash) {
-                var h = String(rawHash || '');
-                var idx = h.indexOf('data=');
-                if (idx === -1) return null;
-                try {
-                    var b64 = h.slice(idx + 5).split('&')[0].replace(/-/g, '+').replace(/_/g, '/');
-                    while (b64.length % 4 !== 0) {
-                        b64 += '=';
-                    }
-                    var binStr = atob(b64);
-                    var bytes = new Uint8Array(binStr.length);
-                    for (var i = 0; i < binStr.length; i++) {
-                        bytes[i] = binStr.charCodeAt(i);
-                    }
-                    var jsonStr = new TextDecoder().decode(bytes);
-                    var parsed = JSON.parse(jsonStr);
-                    if (parsed && typeof parsed === 'object') {
-                        return {
-                            packages: Array.isArray(parsed.packages) ? parsed.packages : null,
-                            addons: Array.isArray(parsed.addons) ? parsed.addons : null,
-                            offers: Array.isArray(parsed.offers) ? parsed.offers : null
-                        };
-                    }
-                } catch (e) {
-                    return null;
-                }
-                return null;
             }
 
             function sendShareLinkViaWhatsapp(phoneInputVal, preLinkMsgVal, urlVal) {
@@ -2670,20 +2994,21 @@
                     try {
                         sessionStorage.setItem('dego_client_only_lock', '1');
                     } catch (e) {}
-                    var parsedCatalog = parseSharedCatalogFromHash(rawHash);
-                    if (parsedCatalog) {
-                        sharedClientCatalogSnapshot = parsedCatalog;
-                        try {
-                            sessionStorage.setItem('dego_client_catalog_cache', JSON.stringify(parsedCatalog));
-                        } catch (e) {}
-                    } else if (!sharedClientCatalogSnapshot) {
-                        try {
-                            var cachedRaw = sessionStorage.getItem('dego_client_catalog_cache');
-                            if (cachedRaw) sharedClientCatalogSnapshot = JSON.parse(cachedRaw);
-                        } catch (e) {}
-                    }
-                    enterViewOnlyPackagesMode(true);
-                    refreshUpcomingCornerAlert();
+                    parseSharedCatalogFromHash(rawHash).then(function (parsedCatalog) {
+                        if (parsedCatalog) {
+                            sharedClientCatalogSnapshot = parsedCatalog;
+                            try {
+                                sessionStorage.setItem('dego_client_catalog_cache', JSON.stringify(parsedCatalog));
+                            } catch (e) {}
+                        } else if (!sharedClientCatalogSnapshot) {
+                            try {
+                                var cachedRaw = sessionStorage.getItem('dego_client_catalog_cache');
+                                if (cachedRaw) sharedClientCatalogSnapshot = JSON.parse(cachedRaw);
+                            } catch (e) {}
+                        }
+                        enterViewOnlyPackagesMode(true);
+                        refreshUpcomingCornerAlert();
+                    });
                     return;
                 }
 
@@ -4788,11 +5113,32 @@
                 document.getElementById('copyShareLinksBtn').addEventListener('click', function () {
                     if (isAdminGateBlocked()) return;
                     setActiveTopPill('share');
-                    var pkgUrl = getPackagesShareUrl();
-                    document.getElementById('sharePackagesUrlField').value = pkgUrl;
                     document.getElementById('sharePackagesWaPhoneInput').value = state.shareConfig.packagesPhone || '';
                     document.getElementById('sharePackagesPreLinkMsgInput').value = state.shareConfig.packagesPreMessage || '';
+                    document.getElementById('sharePackagesUrlField').value = '...';
                     document.getElementById('modal_share_links').classList.remove('hidden');
+                    getPackagesShareUrl().then(function (pkgUrl) {
+                        document.getElementById('sharePackagesUrlField').value = pkgUrl;
+                    });
+                });
+
+                document.getElementById('copyPackagesUrlNowBtn').addEventListener('click', function () {
+                    getPackagesShareUrl().then(function (pkgUrl) {
+                        document.getElementById('sharePackagesUrlField').value = pkgUrl;
+                        copyTextToClipboard(pkgUrl, 'تم نسخ رابط عرض الباكدجات');
+                    });
+                });
+
+                document.getElementById('sendPackagesUrlWhatsappBtn').addEventListener('click', function () {
+                    var ph = document.getElementById('sharePackagesWaPhoneInput').value;
+                    var preMsg = document.getElementById('sharePackagesPreLinkMsgInput').value;
+                    state.shareConfig.packagesPhone = ph.trim();
+                    state.shareConfig.packagesPreMessage = preMsg;
+                    saveStateSafely();
+                    getPackagesShareUrl().then(function (pkgUrl) {
+                        document.getElementById('sharePackagesUrlField').value = pkgUrl;
+                        sendShareLinkViaWhatsapp(ph, preMsg, pkgUrl);
+                    });
                 });
 
                 document.getElementById('copyPackagesUrlNowBtn').addEventListener('click', function () {
