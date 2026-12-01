@@ -2484,7 +2484,7 @@
                         }
                     }
 
-                    // Compact active offers (timestamps in minutes to save digits)
+                    // Compact active offers (preserve exact targetPackageIds across all offer modes)
                     var compactOffers = activeOffersOnly.map(function (x) {
                         var mode = getOfferDurationMode(x);
                         var mCode = mode === 'countdown_days' ? 'c' : (mode === 'monthly' ? 'm' : (mode === 'annual' ? 'a' : (mode === 'weekly' ? 'w' : 'd')));
@@ -2493,6 +2493,7 @@
                             var expMs = getOfferExpiryMs(x);
                             expMin = expMs > 0 ? Math.floor(expMs / 60000) : 0;
                         }
+                        var tIds = Array.isArray(x.targetPackageIds) ? x.targetPackageIds : [];
                         var row = [
                             x.title,
                             mCode,
@@ -2502,11 +2503,16 @@
                         if (mode === 'countdown_days') {
                             row.push(Math.max(1, parseInt(x.countdownDays, 10) || 1));
                             row.push(expMin);
+                            if (tIds.length) row.push(tIds);
                         } else if (mode === 'monthly') {
                             row.push(0);
                             row.push(expMin);
-                        } else if (mode === 'specific_days') {
-                            var tIds = Array.isArray(x.targetPackageIds) ? x.targetPackageIds : [];
+                            if (tIds.length) row.push(tIds);
+                        } else if (mode === 'annual' || mode === 'weekly') {
+                            if (tIds.length) {
+                                row.push(tIds);
+                            }
+                        } else {
                             var aDays = Array.isArray(x.activeDays) ? x.activeDays : [];
                             var sDates = Array.isArray(x.specificDates) ? x.specificDates : [];
                             if (tIds.length || aDays.length || sDates.length) {
@@ -2554,13 +2560,13 @@
                             if (compressedBytes.length < utf8Bytes.length) {
                                 return bytesToBase64Url(compressedBytes, 'z');
                             }
-                            return bytesToBase64Url(utf8Bytes, 'u');
+                            return bytesToBase64Url(utf8Bytes, 'j');
                         }).catch(function () {
-                            return bytesToBase64Url(utf8Bytes, 'u');
+                            return bytesToBase64Url(utf8Bytes, 'j');
                         });
                     }
 
-                    return Promise.resolve(bytesToBase64Url(utf8Bytes, 'u'));
+                    return Promise.resolve(bytesToBase64Url(utf8Bytes, 'j'));
                 } catch (e) {
                     return Promise.resolve(base + '#p=1');
                 }
@@ -2579,8 +2585,9 @@
                 try {
                     var encodingFlag = '';
                     var payloadToken = token;
-                    if (token.charAt(0) === 'z' || token.charAt(0) === 'u') {
-                        encodingFlag = token.charAt(0);
+                    var firstChar = token.charAt(0);
+                    if (firstChar === 'z' || firstChar === 'j' || firstChar === 'u') {
+                        encodingFlag = firstChar;
                         payloadToken = token.slice(1);
                     }
 
@@ -2624,7 +2631,10 @@
                                 var expRaw = Number(row[5]) || 0;
                                 var expMsVal = expRaw > 0 ? (expRaw < 10000000000 ? expRaw * 60000 : expRaw) : 0;
                                 expIso = expMsVal > 0 ? new Date(expMsVal).toISOString() : '';
-                            } else if (mappedMode === 'specific_days') {
+                                if (Array.isArray(row[6])) targetIds = row[6];
+                            } else if (mappedMode === 'annual' || mappedMode === 'weekly') {
+                                if (Array.isArray(row[4])) targetIds = row[4];
+                            } else {
                                 if (Array.isArray(row[4])) targetIds = row[4];
                                 if (Array.isArray(row[5])) actDays = row[5];
                                 if (Array.isArray(row[6])) specDates = row[6];
@@ -2826,6 +2836,22 @@
                 isViewOnlyPackagesFromHash = Boolean(fromHash);
                 activeDetailBookingId = null;
 
+                if (isStrictClientLockMode) {
+                    var currentH = String(window.location.hash || '');
+                    if (currentH.toLowerCase().indexOf('#p') !== 0) {
+                        var savedHash = '';
+                        try {
+                            savedHash = sessionStorage.getItem('dego_client_locked_hash') || localStorage.getItem('dego_client_locked_hash') || '';
+                        } catch (e) {}
+                        var targetHash = (savedHash && savedHash.toLowerCase().indexOf('#p') === 0) ? savedHash : '#p=1';
+                        try {
+                            history.replaceState(null, '', window.location.pathname + window.location.search + targetHash);
+                        } catch (e) {
+                            window.location.hash = targetHash;
+                        }
+                    }
+                }
+
                 var backBtn = document.getElementById('packagesViewBackBtn');
                 if (backBtn) {
                     if (isStrictClientLockMode) {
@@ -2897,16 +2923,22 @@
                     isAdminSessionUnlocked = false;
                     try {
                         sessionStorage.setItem('dego_client_only_lock', '1');
+                        localStorage.setItem('dego_client_only_lock', '1');
+                        if (h.indexOf('#p') === 0) {
+                            sessionStorage.setItem('dego_client_locked_hash', rawHash);
+                            localStorage.setItem('dego_client_locked_hash', rawHash);
+                        }
                     } catch (e) {}
                     parseSharedCatalogFromHash(rawHash).then(function (parsedCatalog) {
                         if (parsedCatalog) {
                             sharedClientCatalogSnapshot = parsedCatalog;
                             try {
                                 sessionStorage.setItem('dego_client_catalog_cache', JSON.stringify(parsedCatalog));
+                                localStorage.setItem('dego_client_catalog_cache', JSON.stringify(parsedCatalog));
                             } catch (e) {}
                         } else if (!sharedClientCatalogSnapshot) {
                             try {
-                                var cachedRaw = sessionStorage.getItem('dego_client_catalog_cache');
+                                var cachedRaw = sessionStorage.getItem('dego_client_catalog_cache') || localStorage.getItem('dego_client_catalog_cache');
                                 if (cachedRaw) sharedClientCatalogSnapshot = JSON.parse(cachedRaw);
                             } catch (e) {}
                         }
@@ -2918,7 +2950,7 @@
 
                 var persistedClientLock = false;
                 try {
-                    persistedClientLock = (sessionStorage.getItem('dego_client_only_lock') === '1');
+                    persistedClientLock = (sessionStorage.getItem('dego_client_only_lock') === '1' || localStorage.getItem('dego_client_only_lock') === '1');
                 } catch (e) {}
 
                 if (isStrictClientLockMode || persistedClientLock) {
@@ -2926,7 +2958,7 @@
                     isAdminSessionUnlocked = false;
                     if (!sharedClientCatalogSnapshot) {
                         try {
-                            var cachedStr = sessionStorage.getItem('dego_client_catalog_cache');
+                            var cachedStr = sessionStorage.getItem('dego_client_catalog_cache') || localStorage.getItem('dego_client_catalog_cache');
                             if (cachedStr) sharedClientCatalogSnapshot = JSON.parse(cachedStr);
                         } catch (e) {}
                     }
@@ -3126,7 +3158,7 @@
                     finalPrice: bestFinal,
                     hasDiscount: Boolean(bestOffer && bestFinal < basePrice),
                     offer: bestOffer,
-                    showCardRibbon: Boolean(bestOffer && !isCountdownGeneralOffer)
+                    showCardRibbon: Boolean(bestOffer && (!isCountdownGeneralOffer || targets.length > 0))
                 };
             }
 
@@ -5582,7 +5614,6 @@
                     var existingExpires = document.getElementById('off_expiresAtInput').value;
                     if (durationType === 'countdown_days') {
                         expiresAtIso = existingExpires || new Date(computeCountdownExpiryMs(countdownDaysVal, new Date())).toISOString();
-                        targetPackageIds = [];
                     } else if (durationType === 'monthly') {
                         expiresAtIso = existingExpires || new Date(computeEndOfCurrentMonthMs(new Date())).toISOString();
                     }
