@@ -4,28 +4,237 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Loft Mohamed El Kerdawy</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-            serifLux: ['Georgia', 'Times New Roman', 'serif']
-          },
-          colors: {
-            obsidian: '#09090b',
-            charcoal: '#141418',
-            surface: '#1b1b21',
-            gold: '#d4af37',
-            goldLight: '#f3d778',
-            goldDark: '#8e6d13'
-          }
-        }
-      }
-    };
-  </script>
   <style>
+    /* Pure offline utility & layout classes */
+    .hidden { display: none !important; }
+    .fixed { position: fixed; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-4 { top: 1rem; }
+    .left-1\/2 { left: 50%; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .z-50 { z-index: 50; }
+
+    .min-h-screen { min-height: 100vh; }
+    .w-full { width: 100%; }
+    .w-10 { width: 2.5rem; }
+    .w-3\.5 { width: 0.875rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-10 { height: 2.5rem; }
+    .h-auto { height: auto; }
+    .h-full { height: 100%; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-4xl { max-width: 56rem; }
+    .max-w-5xl { max-width: 64rem; }
+    .max-h-60 { max-height: 15rem; }
+    .w-\[92\%\] { width: 92%; }
+    .w-28 { width: 7rem; }
+    .h-28 { height: 7rem; }
+
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-6 { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-1\.5 { padding-top: 0.375rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-2\.5 { padding-top: 0.625rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .p-\[3px\] { padding: 3px; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .block { display: block; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-start { justify-content: flex-start; }
+    .justify-end { justify-content: flex-end; }
+    .shrink-0 { flex-shrink: 0; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-6 { gap: 1.5rem; }
+
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .col-span-1 { grid-column: span 1 / span 1; }
+    .col-span-4 { grid-column: span 4 / span 4; }
+    .col-span-7 { grid-column: span 7 / span 7; }
+    .col-span-8 { grid-column: span 8 / span 8; }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    .border { border: 1px solid rgba(255,255,255,0.12); }
+    .border-t { border-top: 1px solid rgba(255,255,255,0.12); }
+    .border-b { border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .border-obsidian { border-color: #09090b; }
+    .border-gold { border-color: #d4af37; }
+    .border-gold\/15 { border-color: rgba(212, 175, 55, 0.15); }
+    .border-gold\/20 { border-color: rgba(212, 175, 55, 0.2); }
+    .border-gold\/25 { border-color: rgba(212, 175, 55, 0.25); }
+    .border-gold\/30 { border-color: rgba(212, 175, 55, 0.3); }
+    .border-gold\/35 { border-color: rgba(212, 175, 55, 0.35); }
+    .border-gold\/40 { border-color: rgba(212, 175, 55, 0.4); }
+    .border-gold\/45 { border-color: rgba(212, 175, 55, 0.45); }
+    .border-gold\/50 { border-color: rgba(212, 175, 55, 0.5); }
+    .border-gold\/60 { border-color: rgba(212, 175, 55, 0.6); }
+    .border-blue-500\/35 { border-color: rgba(59, 130, 246, 0.35); }
+    .border-rose-500\/35 { border-color: rgba(244, 63, 94, 0.35); }
+    .border-red-500\/40 { border-color: rgba(239, 68, 68, 0.4); }
+    .border-red-500\/50 { border-color: rgba(239, 68, 68, 0.5); }
+
+    .bg-white { background-color: #ffffff; }
+    .bg-black { background-color: #000000; }
+    .bg-black\/80 { background-color: rgba(0, 0, 0, 0.8); }
+    .bg-black\/90 { background-color: rgba(0, 0, 0, 0.9); }
+    .bg-obsidian { background-color: #09090b; }
+    .bg-obsidian\/80 { background-color: rgba(9, 9, 11, 0.8); }
+    .bg-obsidian\/90 { background-color: rgba(9, 9, 11, 0.9); }
+    .bg-obsidian\/95 { background-color: rgba(9, 9, 11, 0.95); }
+    .bg-charcoal { background-color: #141418; }
+    .bg-charcoal\/60 { background-color: rgba(20, 20, 24, 0.6); }
+    .bg-charcoal\/90 { background-color: rgba(20, 20, 24, 0.9); }
+    .bg-surface { background-color: #1b1b21; }
+    .bg-zinc-800 { background-color: #27272a; }
+    .bg-zinc-900 { background-color: #18181b; }
+    .bg-zinc-950 { background-color: #09090b; }
+    .bg-gold { background-color: #d4af37; }
+    .bg-gold\/15 { background-color: rgba(212, 175, 55, 0.15); }
+    .bg-gold\/20 { background-color: rgba(212, 175, 55, 0.2); }
+    .bg-amber-400 { background-color: #fbbf24; }
+    .bg-emerald-500 { background-color: #10b981; }
+    .bg-red-950\/60 { background-color: rgba(69, 10, 10, 0.6); }
+    .bg-red-950\/70 { background-color: rgba(69, 10, 10, 0.7); }
+
+    .text-white { color: #ffffff; }
+    .text-obsidian { color: #09090b; }
+    .text-zinc-950 { color: #09090b; }
+    .text-zinc-200 { color: #e4e4e7; }
+    .text-zinc-300 { color: #d4d4d8; }
+    .text-zinc-400 { color: #a1a1aa; }
+    .text-zinc-500 { color: #71717a; }
+    .text-zinc-400\/80 { color: rgba(161, 161, 170, 0.8); }
+    .text-goldLight { color: #f3d778; }
+    .text-blue-400 { color: #60a5fa; }
+    .text-rose-400 { color: #fb7185; }
+    .text-red-200 { color: #fecaca; }
+    .text-red-500 { color: #ef4444; }
+    .placeholder-zinc-400::placeholder { color: #a1a1aa; }
+    .placeholder-zinc-500::placeholder { color: #71717a; }
+
+    .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    .font-serifLux { font-family: Georgia, 'Times New Roman', serif; }
+    .text-\[7px\] { font-size: 7px; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-base { font-size: 1rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-xl { font-size: 1.25rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .tracking-\[0\.14em\] { letter-spacing: 0.14em; }
+    .tracking-\[0\.24em\] { letter-spacing: 0.24em; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .whitespace-pre-line { white-space: pre-line; }
+    .break-words { word-break: break-word; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .resize-none { resize: none; }
+    .select-none { user-select: none; }
+    .outline-none { outline: none; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-default { cursor: default; }
+    .cursor-crosshair { cursor: crosshair; }
+    .touch-none { touch-action: none; }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75); }
+    .transition { transition: all 0.18s ease; }
+    .transition-colors { transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease; }
+
+    button:hover, label:hover { filter: brightness(1.06); }
+    input:focus, select:focus, textarea:focus { border-color: #d4af37 !important; }
+
+    @media (min-width: 640px) {
+      .sm\:p-3 { padding: 0.75rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+      .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+      .sm\:px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+      .sm\:gap-4 { gap: 1rem; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:col-span-3 { grid-column: span 3 / span 3; }
+      .sm\:col-span-8 { grid-column: span 8 / span 8; }
+      .sm\:w-32 { width: 8rem; }
+      .sm\:h-32 { height: 8rem; }
+      .sm\:text-sm { font-size: 0.875rem; }
+      .sm\:text-base { font-size: 1rem; }
+      .sm\:text-lg { font-size: 1.125rem; }
+      .sm\:text-xl { font-size: 1.25rem; }
+      .sm\:text-2xl { font-size: 1.5rem; }
+      .sm\:text-3xl { font-size: 1.875rem; }
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -122,6 +331,48 @@
       }
     }
 
+    .cock-flame-glow {
+      color: #60a5fa;
+      animation: cockFlamePulse 1.35s ease-in-out infinite;
+    }
+
+    @keyframes cockFlamePulse {
+      0%, 100% {
+        opacity: 0.45;
+        filter: brightness(0.85);
+        text-shadow: 0 0 4px rgba(59, 130, 246, 0.25);
+      }
+      50% {
+        opacity: 1;
+        filter: brightness(1.45);
+        text-shadow:
+          0 0 12px rgba(96, 165, 250, 0.95),
+          0 0 24px rgba(37, 99, 235, 0.8),
+          0 0 36px rgba(29, 78, 216, 0.55);
+      }
+    }
+
+    .hen-flame-glow {
+      color: #b91c1c;
+      animation: henFlamePulse 1.35s ease-in-out infinite;
+    }
+
+    @keyframes henFlamePulse {
+      0%, 100% {
+        opacity: 0.45;
+        filter: brightness(0.8);
+        text-shadow: 0 0 4px rgba(185, 28, 28, 0.25);
+      }
+      50% {
+        opacity: 1;
+        filter: brightness(1.35);
+        text-shadow:
+          0 0 12px rgba(220, 38, 38, 0.9),
+          0 0 24px rgba(153, 27, 27, 0.8),
+          0 0 36px rgba(127, 29, 29, 0.55);
+      }
+    }
+
     @media print {
       body > *:not(#pedigreeImageViewerModal) {
         display: none !important;
@@ -147,11 +398,11 @@
   <div id="autoBackupPromptModal" class="fixed inset-0 z-50 hidden bg-black/80 p-4 flex items-center justify-center" dir="rtl">
     <div class="w-full max-w-md bg-charcoal border border-gold/60 rounded-2xl p-5 flex flex-col gap-3.5 shadow-2xl">
       <div class="flex items-center justify-between border-b border-gold/20 pb-2.5">
-        <h3 class="text-base font-bold text-goldLight">حفظ نسخة احتياطية على Google Drive</h3>
+        <h3 class="text-base font-bold text-goldLight">حفظ نسخة احتياطية (ملف أو Drive)</h3>
         <button type="button" onclick="closeAutoBackupPromptModal()" class="text-zinc-400 hover:text-white cursor-pointer">✕</button>
       </div>
       <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">
-        تم حفظ التعديل بنجاح. يُفضَّل تصدير نسخة احتياطية الآن ورفعها على <strong class="text-goldLight">Google Drive</strong> لضمان عدم ضياع البيانات.
+        تم حفظ التعديل محلياً على جهازك بدون نت. يمكنك تصدير ملف <strong class="text-goldLight">JSON</strong> الآن لحفظه على الهاتف أو رفعه على <strong class="text-goldLight">Drive</strong>.
       </p>
       <div class="flex flex-wrap items-center justify-start gap-2 pt-1">
         <button type="button" onclick="triggerExportAndOpenDrive()" class="px-4 py-2 rounded-xl bg-gold text-obsidian text-xs font-extrabold hover:bg-goldLight cursor-pointer">
@@ -171,10 +422,10 @@
   <main id="homeView" class="min-h-screen w-full max-w-2xl mx-auto px-4 py-6 sm:py-8 flex flex-col items-center justify-between gap-6">
     <header class="w-full flex flex-col items-center gap-3 pt-2">
       <!-- Center Golden Pigeon Emblem -->
-      <div class="relative mt-2 flex flex-col items-center justify-center gap-3">
-        <div class="emblem-ring w-48 h-48 sm:w-56 sm:h-56 rounded-full p-[3px] flex items-center justify-center">
+      <div class="relative mt-2 flex flex-col items-center justify-center gap-2.5">
+        <div class="emblem-ring w-28 h-28 sm:w-32 sm:h-32 rounded-full p-[3px] flex items-center justify-center">
           <div class="w-full h-full rounded-full overflow-hidden bg-charcoal border border-obsidian flex items-center justify-center relative">
-            <svg viewBox="0 0 240 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Loft Mohamed El Kerdawy Emblem">
+            <svg viewBox="0 0 240 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Loft Emblem">
               <defs>
                 <radialGradient id="minLogoBg" cx="50%" cy="42%" r="62%">
                   <stop offset="0%" stop-color="#1c1c23" />
@@ -188,60 +439,34 @@
               </defs>
 
               <rect width="240" height="240" fill="url(#minLogoBg)" />
-              <circle cx="120" cy="120" r="110" fill="none" stroke="rgba(212, 175, 55, 0.35)" stroke-width="1.3" />
-              <circle cx="120" cy="120" r="103" fill="none" stroke="rgba(212, 175, 55, 0.16)" stroke-width="0.8" />
+              <circle cx="120" cy="120" r="108" fill="none" stroke="rgba(212, 175, 55, 0.35)" stroke-width="1.5" />
+              <circle cx="120" cy="120" r="100" fill="none" stroke="rgba(212, 175, 55, 0.18)" stroke-width="1" />
 
-              <!-- LOFT -->
+              <!-- LOFT Centered Inside Circle -->
               <text
                 x="120"
-                y="78"
+                y="133"
                 text-anchor="middle"
                 fill="url(#minGoldGrad)"
                 font-family="Georgia, 'Times New Roman', serif"
                 font-weight="bold"
-                font-size="22"
-                letter-spacing="4"
+                font-size="42"
+                letter-spacing="5"
               >
                 LOFT
-              </text>
-
-              <!-- Decorative Gold Divider -->
-              <line x1="65" y1="90" x2="175" y2="90" stroke="url(#minGoldGrad)" stroke-width="1.2" stroke-linecap="round" />
-
-              <!-- MOHAMED -->
-              <text
-                x="120"
-                y="123"
-                text-anchor="middle"
-                fill="url(#minGoldGrad)"
-                font-family="Georgia, 'Times New Roman', serif"
-                font-weight="bold"
-                font-size="23"
-                letter-spacing="1.2"
-              >
-                MOHAMED
-              </text>
-
-              <!-- EL KERDAWY -->
-              <text
-                x="120"
-                y="151"
-                text-anchor="middle"
-                fill="url(#minGoldGrad)"
-                font-family="Georgia, 'Times New Roman', serif"
-                font-weight="bold"
-                font-size="19"
-                letter-spacing="1"
-              >
-                EL KERDAWY
               </text>
             </svg>
           </div>
         </div>
 
-        <!-- RACING PIGEONS Below Circle -->
-        <div class="font-serifLux text-sm sm:text-base md:text-lg font-bold tracking-[0.22em] uppercase gold-text-shimmer racing-flash text-center">
-          RACING PIGEONS
+        <!-- MAHMOUD AWAD Above RACING PIGEONS -->
+        <div class="flex flex-col items-center justify-center gap-1 text-center mt-1">
+          <h1 class="font-serifLux text-xl sm:text-2xl font-extrabold tracking-[0.12em] uppercase gold-text-shimmer leading-tight whitespace-nowrap">
+            MOHAMED EL KERDAWY
+          </h1>
+          <div class="font-serifLux text-xs sm:text-sm font-bold tracking-[0.24em] uppercase gold-text-shimmer racing-flash">
+            RACING PIGEONS
+          </div>
         </div>
       </div>
     </header>
@@ -250,21 +475,21 @@
     <section class="w-full flex flex-col gap-4">
       <div class="grid grid-cols-2 gap-3 sm:gap-4">
         <button type="button" onclick="openView('stockHomeView')" class="gold-box nav-card-pulse rounded-2xl py-4 sm:py-5 px-3 flex items-center justify-center cursor-pointer">
-          <span class="font-serifLux text-base sm:text-xl font-bold tracking-wider gold-text-shimmer">STOCK</span>
+          <span class="font-serifLux text-base sm:text-xl font-bold tracking-wider text-white">STOCK</span>
         </button>
 
         <button type="button" onclick="openView('breedingView')" class="gold-box nav-card-pulse rounded-2xl py-4 sm:py-5 px-3 flex items-center justify-center cursor-pointer" style="animation-delay: 0.25s;">
-          <span class="font-serifLux text-base sm:text-xl font-bold tracking-wider gold-text-shimmer">BREEDING</span>
+          <span class="font-serifLux text-base sm:text-xl font-bold tracking-wider text-white">BREEDING</span>
         </button>
       </div>
 
       <div class="grid grid-cols-2 gap-3 sm:gap-4">
         <button type="button" onclick="openView('feedView')" class="gold-box nav-card-pulse rounded-2xl py-4 sm:py-5 px-3 flex items-center justify-center cursor-pointer" style="animation-delay: 0.5s;">
-          <span class="font-serifLux text-base sm:text-xl font-bold tracking-wider gold-text-shimmer">FEED</span>
+          <span class="font-serifLux text-base sm:text-xl font-bold tracking-wider text-white">FEED</span>
         </button>
 
         <button type="button" onclick="openView('treatmentsView')" class="gold-box nav-card-pulse rounded-2xl py-4 sm:py-5 px-3 flex items-center justify-center cursor-pointer" style="animation-delay: 0.75s;">
-          <span class="font-serifLux text-base sm:text-xl font-bold tracking-wider gold-text-shimmer">TREATMENTS</span>
+          <span class="font-serifLux text-base sm:text-xl font-bold tracking-wider text-white">TREATMENTS</span>
         </button>
       </div>
     </section>
@@ -294,27 +519,31 @@
 
   <!-- ==================== STOCK HOME VIEW ==================== -->
   <section id="stockHomeView" class="hidden min-h-screen w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-6">
-    <div class="flex items-center justify-between gap-3">
-      <button type="button" onclick="openView('homeView')" class="px-4 py-2 rounded-xl bg-charcoal border border-gold/40 text-goldLight text-sm font-semibold hover:border-gold cursor-pointer">
+    <div class="flex items-center justify-between gap-2">
+      <button type="button" onclick="openView('homeView')" class="px-2.5 py-1 rounded-lg bg-charcoal border border-gold/40 text-goldLight text-[11px] font-semibold hover:border-gold cursor-pointer whitespace-nowrap">
         ← Home
       </button>
-      <h2 class="font-serifLux text-xl sm:text-2xl font-bold gold-text-shimmer tracking-wider inline-block animate-pulse">STOCK</h2>
-      <button type="button" onclick="openAddBirdModal('male')" class="px-4 py-2 rounded-xl bg-gold/20 border border-gold text-goldLight text-sm font-semibold hover:bg-gold/30 cursor-pointer">
+      <h2 class="font-serifLux text-xl sm:text-2xl font-extrabold text-white tracking-wider text-center">STOCK</h2>
+      <button type="button" onclick="openAddBirdModal('male')" class="px-2 py-1 rounded-lg bg-gold/20 border border-gold text-goldLight text-[10px] font-bold hover:bg-gold/30 cursor-pointer whitespace-nowrap">
         + Add Bird
       </button>
     </div>
 
-    <div class="grid grid-cols-2 gap-4 my-auto py-6">
-      <button type="button" onclick="openStockCategoryPage('male')" class="gold-box nav-card-pulse rounded-2xl py-8 px-4 flex flex-col items-center justify-center gap-2 cursor-pointer">
-        <span class="font-serifLux text-xl sm:text-2xl font-bold gold-text-shimmer">COCKS</span>
-        <span class="text-sm text-zinc-200 font-semibold" dir="rtl">الذكور</span>
-        <span id="cocksBadge" class="mt-1 px-3 py-0.5 rounded-full bg-obsidian/80 border border-gold/30 text-xs text-goldLight">0</span>
+    <div class="flex flex-col gap-4 my-auto py-6">
+      <button type="button" onclick="openStockCategoryPage('male')" class="gold-box nav-card-pulse w-full rounded-2xl py-6 px-6 flex items-center justify-between gap-4 cursor-pointer">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-obsidian/90 border border-gold/40 flex items-center justify-center text-lg font-bold cock-flame-glow">♂</span>
+          <span class="font-serifLux text-lg sm:text-xl font-bold tracking-wider uppercase text-white">BREEDING COCKS</span>
+        </div>
+        <span id="cocksBadge" class="px-4 py-1 rounded-full bg-obsidian/90 border border-gold/40 text-sm font-bold text-goldLight">0</span>
       </button>
 
-      <button type="button" onclick="openStockCategoryPage('female')" class="gold-box nav-card-pulse rounded-2xl py-8 px-4 flex flex-col items-center justify-center gap-2 cursor-pointer" style="animation-delay: 0.3s;">
-        <span class="font-serifLux text-xl sm:text-2xl font-bold gold-text-shimmer">HENS</span>
-        <span class="text-sm text-zinc-200 font-semibold" dir="rtl">الإناث</span>
-        <span id="hensBadge" class="mt-1 px-3 py-0.5 rounded-full bg-obsidian/80 border border-gold/30 text-xs text-goldLight">0</span>
+      <button type="button" onclick="openStockCategoryPage('female')" class="gold-box nav-card-pulse w-full rounded-2xl py-6 px-6 flex items-center justify-between gap-4 cursor-pointer" style="animation-delay: 0.3s;">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-obsidian/90 border border-gold/40 flex items-center justify-center text-lg font-bold hen-flame-glow">♀</span>
+          <span class="font-serifLux text-lg sm:text-xl font-bold tracking-wider uppercase text-white">BREEDING HENS</span>
+        </div>
+        <span id="hensBadge" class="px-4 py-1 rounded-full bg-obsidian/90 border border-gold/40 text-sm font-bold text-goldLight">0</span>
       </button>
     </div>
   </section>
@@ -322,11 +551,11 @@
   <!-- ==================== STOCK SUB-LIST VIEW ==================== -->
   <section id="stockListView" class="hidden min-h-screen w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-4">
     <div class="flex items-center justify-between gap-2">
-      <button type="button" onclick="openView('stockHomeView')" class="px-3.5 py-2 rounded-xl bg-charcoal border border-gold/40 text-goldLight text-sm font-semibold hover:border-gold cursor-pointer">
+      <button type="button" onclick="openView('stockHomeView')" class="px-2.5 py-1 rounded-lg bg-charcoal border border-gold/40 text-goldLight text-[11px] font-semibold hover:border-gold cursor-pointer whitespace-nowrap">
         ← Stock
       </button>
-      <h2 id="stockListTitle" class="font-sans text-lg sm:text-xl font-extrabold text-white tracking-wide">COCKS</h2>
-      <div class="w-14"></div>
+      <h2 id="stockListTitle" class="font-sans text-xl sm:text-2xl font-extrabold text-white tracking-wide text-center">COCKS</h2>
+      <div class="w-10"></div>
     </div>
 
     <div class="flex gap-2">
@@ -375,11 +604,11 @@
   <!-- ==================== BREEDING VIEW ==================== -->
   <section id="breedingView" class="hidden min-h-screen w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-4">
     <div class="flex items-center justify-between gap-2">
-      <button type="button" onclick="openView('homeView')" class="px-3.5 py-2 rounded-xl bg-charcoal border border-gold/40 text-goldLight text-sm font-semibold hover:border-gold cursor-pointer">
+      <button type="button" onclick="openView('homeView')" class="px-2.5 py-1 rounded-lg bg-charcoal border border-gold/40 text-goldLight text-[11px] font-semibold hover:border-gold cursor-pointer whitespace-nowrap">
         ← Home
       </button>
-      <h2 class="font-serifLux text-xl font-bold gold-text-shimmer tracking-wider">BREEDING</h2>
-      <button type="button" onclick="openAddPairModal()" class="px-3.5 py-2 rounded-xl bg-gold/20 border border-gold text-goldLight text-sm font-semibold hover:bg-gold/30 cursor-pointer">
+      <h2 class="font-serifLux text-2xl sm:text-3xl font-extrabold text-white tracking-wider text-center">BREEDING</h2>
+      <button type="button" onclick="openAddPairModal()" class="px-2 py-1 rounded-lg bg-gold/20 border border-gold text-goldLight text-[10px] font-bold hover:bg-gold/30 cursor-pointer whitespace-nowrap">
         + New Pair
       </button>
     </div>
@@ -673,7 +902,7 @@
       <div class="bg-charcoal border border-gold/50 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 shadow-2xl">
         <div id="pedigreeImageModalTitle" class="text-sm font-bold text-goldLight">Pedigree - PDF</div>
         <div class="flex flex-wrap items-center gap-2">
-          <a id="downloadPedigreeImageLink" download="LOFT-MOHAMED-EL-KERDAWY-Pedigree.png" class="px-3.5 py-1.5 rounded-xl bg-gold text-obsidian text-xs font-extrabold hover:bg-goldLight cursor-pointer">
+          <a id="downloadPedigreeImageLink" download="LOFT-MAHMOUD-AWAD-Pedigree.png" class="px-3.5 py-1.5 rounded-xl bg-gold text-obsidian text-xs font-extrabold hover:bg-goldLight cursor-pointer">
             Download Image
           </a>
           <button type="button" onclick="printPedigreeImageModal()" class="px-3.5 py-1.5 rounded-xl bg-surface border border-gold/50 text-goldLight text-xs font-bold hover:border-gold cursor-pointer">
@@ -697,7 +926,7 @@
       stock: [
         {
           id: 'bird_1',
-          bredBy: 'محمد الكردواي',
+          bredBy: 'محمود عوض',
           origin: 'EG',
           year: '24',
           ring: '101',
@@ -735,7 +964,7 @@
         },
         {
           id: 'bird_2',
-          bredBy: 'محمد الكردواي',
+          bredBy: 'محمود عوض',
           origin: 'EG',
           year: '25',
           ring: '204',
@@ -773,7 +1002,7 @@
         },
         {
           id: 'bird_3',
-          bredBy: 'محمد الكردواي',
+          bredBy: 'محمود عوض',
           origin: 'NL',
           year: '24',
           ring: '309',
@@ -811,7 +1040,7 @@
         },
         {
           id: 'bird_4',
-          bredBy: 'محمد الكردواي',
+          bredBy: 'محمود عوض',
           origin: 'EG',
           year: '26',
           ring: '418',
@@ -849,7 +1078,7 @@
         },
         {
           id: 'bird_5',
-          bredBy: 'محمد الكردواي',
+          bredBy: 'محمود عوض',
           origin: 'BE',
           year: '25',
           ring: '512',
@@ -887,7 +1116,7 @@
         },
         {
           id: 'bird_6',
-          bredBy: 'محمد الكردواي',
+          bredBy: 'محمود عوض',
           origin: 'NL',
           year: '25',
           ring: '627',
@@ -1104,56 +1333,11 @@
           }
         } catch (e) {}
 
-        showToast(cleaned ? `تم استخراج النص ونسخه إلى ${slotLabel}` : `تم نسخ التحديد إلى ${slotLabel}`);
+        showToast(cleaned ? `تم نسخ النص إلى ${slotLabel}` : `تم نسخ التحديد إلى ${slotLabel}`);
       };
 
-      const img = document.getElementById('pedigreeSourcePickerImg');
-      if (!box || !img || !img.naturalWidth || !img.naturalHeight) {
-        writeExtractedText('');
-        return;
-      }
-
-      try {
-        const cropCanvas = document.createElement('canvas');
-        const sx = Math.max(0, Math.floor(box.x * img.naturalWidth));
-        const sy = Math.max(0, Math.floor(box.y * img.naturalHeight));
-        const sw = Math.max(1, Math.floor(box.w * img.naturalWidth));
-        const sh = Math.max(1, Math.floor(box.h * img.naturalHeight));
-        cropCanvas.width = sw;
-        cropCanvas.height = sh;
-        const cropCtx = cropCanvas.getContext('2d');
-        cropCtx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
-
-        const runTesseract = () => {
-          if (!window.Tesseract || typeof window.Tesseract.recognize !== 'function') {
-            writeExtractedText('');
-            return;
-          }
-          window.Tesseract.recognize(cropCanvas.toDataURL('image/png'), 'ara+eng')
-            .then((res) => {
-              const txt = (res?.data?.text || '')
-                .split(/\r?\n/)
-                .map(line => line.trim())
-                .filter(Boolean)
-                .join('\n');
-              writeExtractedText(txt);
-            })
-            .catch(() => writeExtractedText(''));
-        };
-
-        if (window.Tesseract && typeof window.Tesseract.recognize === 'function') {
-          runTesseract();
-        } else {
-          const script = document.createElement('script');
-          script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
-          script.onload = runTesseract;
-          script.onerror = () => writeExtractedText('');
-          document.head.appendChild(script);
-        }
-      } catch (err) {
-        console.error(err);
-        writeExtractedText('');
-      }
+      // Strictly offline box coordinate import (no external network script loading)
+      writeExtractedText('');
     }
 
     function applyBoxSelectionToForm(slotKey, box) {
@@ -1397,7 +1581,11 @@
     function triggerExportAndOpenDrive() {
       exportBackupJSON();
       closeAutoBackupPromptModal();
-      window.open('https://drive.google.com/drive/my-drive', '_blank', 'noopener');
+      if (navigator.onLine) {
+        window.open('https://drive.google.com/drive/my-drive', '_blank', 'noopener');
+      } else {
+        showToast('تم تصدير ملف JSON محلياً؛ يمكنك رفعه على Drive عند توفر النت.');
+      }
     }
 
     function showToast(msg) {
@@ -1483,11 +1671,15 @@
     }
 
     function formatColoredRingParts(birdOrRing, fallbackYear = '', fallbackOrigin = '') {
+      const isFemale = typeof birdOrRing === 'object' && birdOrRing !== null
+        ? birdOrRing.gender === 'female'
+        : false;
+      const prefixColorClass = isFemale ? 'text-red-500 font-extrabold' : 'text-blue-400 font-extrabold';
       const info = buildFullRingDisplay(birdOrRing, fallbackYear, fallbackOrigin);
       const prefixPart = [info.origin, info.year].filter(Boolean).join('/');
-      const redHtml = prefixPart ? `<span class="text-red-500 font-extrabold">${escapeHTML(prefixPart)}</span>` : '';
+      const prefixHtml = prefixPart ? `<span class="${prefixColorClass}">${escapeHTML(prefixPart)}</span>` : '';
       const numHtml = info.number ? `<span class="text-white font-bold">${escapeHTML(info.number)}</span>` : '';
-      return `${redHtml} ${numHtml}`.trim();
+      return `${prefixHtml} ${numHtml}`.trim();
     }
 
     function buildAncestorInputCard(slot) {
@@ -1565,7 +1757,7 @@
       currentStockGender = gender === 'female' ? 'female' : 'male';
       const titleEl = document.getElementById('stockListTitle');
       if (titleEl) {
-        titleEl.textContent = currentStockGender === 'male' ? 'COCKS / الذكور' : 'HENS / الإناث';
+        titleEl.textContent = currentStockGender === 'male' ? 'COCKS ♂' : 'HENS ♀';
       }
       const searchEl = document.getElementById('stockSearchInput');
       if (searchEl) searchEl.value = '';
@@ -1601,33 +1793,11 @@
 
       container.innerHTML = filtered.map(bird => {
         return `
-          <div class="bg-charcoal border border-gold/30 hover:border-gold/75 rounded-2xl px-3.5 py-3 shadow-lg transition flex items-center justify-between gap-2">
-            <div onclick="viewStockDetails('${escapeHTML(bird.id)}')" class="cursor-pointer flex-1 min-w-0 flex flex-col gap-1">
-              <span class="font-sans text-lg sm:text-xl font-bold tracking-wider whitespace-nowrap">
-                ${formatColoredRingParts(bird)}
-              </span>
-              ${bird.bredBy ? `<span class="text-xs text-goldLight font-semibold whitespace-nowrap" dir="rtl">فرخ ${escapeHTML(bird.bredBy)}</span>` : ''}
-            </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="openBirdPedigreeImageModal('${escapeHTML(bird.id)}')" class="px-2 py-1 rounded-lg bg-gold/20 hover:bg-gold/35 border border-gold/60 text-[10px] text-goldLight font-bold cursor-pointer whitespace-nowrap">
-                Pedigree • PDF
-              </button>
-              <button type="button" aria-label="Edit" title="Edit" onclick="openEditBirdModal('${escapeHTML(bird.id)}')" class="p-1.5 rounded-lg bg-surface hover:bg-zinc-800 border border-gold/30 text-goldLight cursor-pointer">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 20h9" />
-                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
-                </svg>
-              </button>
-              <button type="button" aria-label="Delete" title="Delete" onclick="deleteBird('${escapeHTML(bird.id)}')" class="p-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/70 border border-red-500/40 text-red-200 cursor-pointer">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="3 6 5 6 21 6" />
-                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-                  <path d="M10 11v6" />
-                  <path d="M14 11v6" />
-                  <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
-                </svg>
-              </button>
-            </div>
+          <div onclick="viewStockDetails('${escapeHTML(bird.id)}')" class="bg-charcoal border border-gold/30 hover:border-gold/75 rounded-2xl px-4 py-3.5 shadow-lg transition flex flex-col gap-2 cursor-pointer">
+            <span class="font-sans text-lg sm:text-xl font-bold tracking-wider whitespace-nowrap">
+              ${formatColoredRingParts(bird)}
+            </span>
+            ${bird.bredBy ? `<div class="bg-obsidian/90 border border-gold/35 rounded-xl px-3 py-2 text-center text-sm sm:text-base font-extrabold text-white leading-snug break-words" dir="rtl">${escapeHTML(bird.bredBy)}</div>` : ''}
           </div>
         `;
       }).join('');
@@ -1687,7 +1857,7 @@
               ${bird.gender === 'male' ? '♂' : '♀'}
             </span>
           </div>
-          ${bird.bredBy ? `<div class="text-sm text-goldLight font-semibold whitespace-nowrap" dir="rtl">فرخ ${escapeHTML(bird.bredBy)}</div>` : ''}
+          ${bird.bredBy ? `<div class="w-full text-center text-sm text-goldLight font-semibold leading-snug break-words" dir="rtl">${escapeHTML(bird.bredBy)}</div>` : ''}
           ${bird.color ? `<div class="text-sm text-zinc-200">Color: ${escapeHTML(bird.color)}</div>` : ''}
           ${bird.details ? `<div class="text-sm text-zinc-300 whitespace-pre-line">${escapeHTML(bird.details)}</div>` : ''}
           ${bird.notes ? `<div class="text-xs text-zinc-400 whitespace-pre-line">${escapeHTML(bird.notes)}</div>` : ''}
@@ -1852,29 +2022,44 @@
       }
 
       container.innerHTML = filteredPairs.map(pair => {
-        const ringHtml = formatColoredRingParts(pair) || escapeHTML(pair.ring || '');
+        const pairInfo = buildFullRingDisplay(pair);
+        const pairPrefix = [pairInfo.origin, pairInfo.year].filter(Boolean).join('/');
+        const ringHtml = (pairPrefix || pairInfo.number)
+          ? `${pairPrefix ? `<span class="text-red-500 font-extrabold">${escapeHTML(pairPrefix)}</span>` : ''} ${pairInfo.number ? `<span style="color: #09090b;" class="font-bold">${escapeHTML(pairInfo.number)}</span>` : ''}`.trim()
+          : escapeHTML(pair.ring || '');
         return `
           <div class="bg-charcoal border border-gold/30 hover:border-gold/75 rounded-2xl px-4 py-3 flex flex-col gap-2">
-            <button type="button" onclick="togglePairParents('${escapeHTML(pair.id)}')" class="w-full text-base sm:text-lg font-bold tracking-wider text-white hover:text-goldLight text-left cursor-pointer whitespace-nowrap">
+            <button type="button" onclick="togglePairParents('${escapeHTML(pair.id)}')" class="w-full bg-transparent text-base sm:text-lg font-bold tracking-wider text-white hover:text-goldLight text-left cursor-pointer whitespace-nowrap">
               ${ringHtml}
             </button>
-            <div id="pairParentsBox_${escapeHTML(pair.id)}" class="hidden border-t border-gold/20 pt-2.5 text-xs text-zinc-200 flex flex-col gap-2.5" dir="rtl">
-              <div class="flex flex-col gap-1.5">
+            <div id="pairParentsBox_${escapeHTML(pair.id)}" class="hidden bg-transparent pt-2.5 text-xs text-zinc-200 flex flex-col gap-2.5" dir="rtl">
+              <div class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-2">
-                  <div><strong class="text-goldLight">الأب:</strong> ${escapeHTML(pair.cock || '—')}</div>
-                  <span class="text-zinc-400">إنتاج ${escapeHTML(findStockBirdByRingText(pair.cock)?.bredBy || 'محمود عواض')}</span>
+                  <span class="text-xs sm:text-sm font-semibold text-zinc-300">${escapeHTML(formatProducerNameOnly(findStockBirdByRingText(pair.cock)?.bredBy || 'محمود عواض'))}</span>
+                  <div class="text-sm sm:text-base font-bold" dir="ltr"><strong class="text-goldLight text-base sm:text-lg">Sire:</strong> <span class="text-white text-base sm:text-lg">${escapeHTML(pair.cock || '—')}</span></div>
                 </div>
                 <div class="flex items-center justify-between gap-2">
-                  <div><strong class="text-goldLight">الأم:</strong> ${escapeHTML(pair.hen || '—')}</div>
-                  <span class="text-zinc-400">إنتاج ${escapeHTML(findStockBirdByRingText(pair.hen)?.bredBy || 'محمود عواض')}</span>
+                  <span class="text-xs sm:text-sm font-semibold text-zinc-300">${escapeHTML(formatProducerNameOnly(findStockBirdByRingText(pair.hen)?.bredBy || 'محمود عواض'))}</span>
+                  <div class="text-sm sm:text-base font-bold" dir="ltr"><strong class="text-goldLight text-base sm:text-lg">Dam:</strong> <span class="text-white text-base sm:text-lg">${escapeHTML(pair.hen || '—')}</span></div>
                 </div>
-                ${pair.notes ? `<div class="whitespace-pre-line"><strong class="text-goldLight">التفاصيل:</strong> ${escapeHTML(pair.notes)}</div>` : ''}
+                <div class="flex flex-col gap-1.5 pt-0.5" dir="ltr">
+                  <label for="pairInlineDetails_${escapeHTML(pair.id)}" class="text-xs sm:text-sm font-bold text-goldLight">Details</label>
+                  <textarea
+                    id="pairInlineDetails_${escapeHTML(pair.id)}"
+                    rows="2"
+                    readonly
+                    disabled
+                    oninput="updatePairInlineDetails('${escapeHTML(pair.id)}', this)"
+                    placeholder="No details..."
+                    class="w-full min-h-[64px] h-auto overflow-hidden resize-none bg-obsidian/95 border border-gold/35 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-white placeholder-zinc-400 leading-relaxed outline-none cursor-default"
+                  >${escapeHTML(pair.notes || '')}</textarea>
+                </div>
               </div>
               <div class="flex items-center justify-end gap-1.5 pt-1 border-t border-gold/15" dir="ltr">
                 <button type="button" onclick="openPairPedigreeImageModal('${escapeHTML(pair.id)}')" class="px-2.5 py-1 rounded-lg bg-gold/20 hover:bg-gold/35 border border-gold/60 text-[11px] text-goldLight font-bold cursor-pointer whitespace-nowrap">
                   Pedigree • PDF
                 </button>
-                <button type="button" aria-label="Edit" title="Edit" onclick="openEditPairModal('${escapeHTML(pair.id)}')" class="p-1.5 rounded-lg bg-surface hover:bg-zinc-800 border border-gold/30 text-goldLight cursor-pointer">
+                <button type="button" aria-label="Edit" title="Edit" onclick="enablePairInlineDetailsEdit('${escapeHTML(pair.id)}')" class="p-1.5 rounded-lg bg-surface hover:bg-zinc-800 border border-gold/30 text-goldLight cursor-pointer">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 20h9" />
                     <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
@@ -1906,6 +2091,42 @@
         }
       });
       box.classList.toggle('hidden', !shouldOpen);
+      if (shouldOpen) {
+        const ta = document.getElementById(`pairInlineDetails_${pairId}`);
+        if (ta) autoResizeTextarea(ta);
+      }
+    }
+
+    function autoResizeTextarea(el) {
+      if (!el) return;
+      el.style.height = 'auto';
+      el.style.height = `${Math.max(64, el.scrollHeight)}px`;
+    }
+
+    function enablePairInlineDetailsEdit(pairId) {
+      const ta = document.getElementById(`pairInlineDetails_${pairId}`);
+      if (!ta) return;
+      ta.readOnly = false;
+      ta.disabled = false;
+      ta.classList.remove('cursor-default', 'text-zinc-200');
+      ta.classList.add('focus:border-gold', 'text-white');
+      autoResizeTextarea(ta);
+      ta.focus();
+      const len = ta.value.length;
+      ta.setSelectionRange(len, len);
+    }
+
+    function updatePairInlineDetails(pairId, textareaEl) {
+      autoResizeTextarea(textareaEl);
+      const pair = appState.breeding.find(p => p.id === pairId);
+      if (!pair) return;
+      pair.notes = textareaEl.value;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        updateCounts();
+      } catch (e) {
+        console.error(e);
+      }
     }
 
     function findMatchingBirdForPair(pair) {
@@ -2031,10 +2252,19 @@
       const normalized = cleaned
         .replace(/^(?:إنتاج|انتاج|فرخ)\s*[:\-]?\s*/i, '')
         .trim();
-      if (!normalized || normalized === 'محمد الكردواي' || normalized === 'محمود عوض') {
-        return 'Production by Mohamed El Kerdawy';
+      if (!normalized || normalized === 'محمود عوض') {
+        return 'Production by Mahmoud Awad';
       }
       return `Production by ${normalized}`;
+    }
+
+    function formatProducerNameOnly(rawBredBy) {
+      const cleaned = String(rawBredBy || '').trim();
+      if (!cleaned) return 'محمود عواض';
+      const stripped = cleaned
+        .replace(/^(?:إنتاج|انتاج|فرخ|production\s+by)\s*[:\-]?\s*/i, '')
+        .trim();
+      return stripped || 'محمود عواض';
     }
 
     // Finds a matching bird record in stock by ring number or combined origin/year/ring
@@ -2147,6 +2377,7 @@
       const sexColor = bird?.gender === 'female' ? '#be123c' : '#1d4ed8';
 
       const birdDetailsBody = [
+        'Bred by Mohamed El Kerdawy',
         bird?.color || '',
         bird?.details || '',
         bird?.notes || ''
@@ -2185,11 +2416,11 @@
       // Top Header Left: Loft & Contact
       ctx.fillStyle = '#111827';
       ctx.font = 'bold 18px Inter, Arial, sans-serif';
-      ctx.fillText('LOFT MOHAMED EL KERDAWY', 18, 27);
+      ctx.fillText('LOFT MOHAMED EL KERDAWY', 18, 28);
 
       ctx.fillStyle = '#374151';
-      ctx.font = 'bold 13.5px Inter, Arial, sans-serif';
-      ctx.fillText('Kafr El Sheikh  •  Tel: 0101 5944792', 18, 47);
+      ctx.font = 'bold 15px Inter, Arial, sans-serif';
+      ctx.fillText('Kafr El Sheikh  0101 5944792', 18, 48);
 
       // Top Header Right: Ring Number only (no secondary pairing/date subtitle beneath it)
       ctx.textAlign = 'right';
@@ -2202,35 +2433,34 @@
       ctx.strokeStyle = '#18181b';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(18, 59);
-      ctx.lineTo(baseWidth - 18, 59);
+      ctx.moveTo(18, 57);
+      ctx.lineTo(baseWidth - 18, 57);
       ctx.stroke();
 
-      const topY = 70;
-      const bottomY = baseHeight - 18;
+      const topY = 82;
+      const bottomY = baseHeight - 26;
       const bodyH = bottomY - topY;
-      const colGap = 15;
+      const colGap = 18;
       const colCount = 4;
-      const colW = Math.floor((baseWidth - 36 - colGap * (colCount - 1)) / colCount);
+      const colW = Math.floor((baseWidth - 16 - colGap * (colCount - 1)) / colCount);
 
-      const col1X = 18;
+      const col1X = 8;
       const col2X = col1X + colW + colGap;
       const col3X = col2X + colW + colGap;
       const col4X = col3X + colW + colGap;
 
       // Col 1: Bird
-      const birdBoxH = 292;
+      const birdBoxH = 470;
       const birdBoxY = topY + Math.floor((bodyH - birdBoxH) / 2);
       drawPedigreeBoxOnCanvas(ctx, col1X, birdBoxY, colW, birdBoxH, ringLabel, birdDetailsBody, sexMark, sexColor);
       const birdRightMidY = birdBoxY + birdBoxH / 2;
 
-      // Col 2: Sire & Dam
+      // Col 2: Sire & Dam aligned on a single top line with equal bottom divider gap
       const sireParts = splitRingAndDetails(sireEntry.info);
       const damParts = splitRingAndDetails(damEntry.info);
-      const pBoxH = 266;
-      const pGroupGap = 96;
-      const pTotalH = pBoxH * 2 + pGroupGap;
-      const sireY = topY + Math.floor((bodyH - pTotalH) / 2);
+      const pGroupGap = 24;
+      const pBoxH = Math.floor((bodyH - pGroupGap) / 2);
+      const sireY = topY;
       const damY = sireY + pBoxH + pGroupGap;
       drawPedigreeBoxOnCanvas(ctx, col2X, sireY, colW, pBoxH, sireParts.ringTitle, sireParts.detailsBody, '♂', '#1d4ed8');
       drawPedigreeBoxOnCanvas(ctx, col2X, damY, colW, pBoxH, damParts.ringTitle, damParts.detailsBody, '♀', '#be123c');
@@ -2240,14 +2470,15 @@
       drawRedConnectorLine(ctx, col1X + colW, birdRightMidY, col2X, sireMidY);
       drawRedConnectorLine(ctx, col1X + colW, birdRightMidY, col2X, damMidY);
 
-      // Col 3: Grandparents
-      const g3BoxH = 152;
-      const g3PairGap = 14;
+      // Col 3: Grandparents aligned on the same top line with uniform vertical spacing
+      const g3PairGap = 12;
+      const g3MidGroupGap = 24;
+      const g3BoxH = Math.floor((bodyH - g3PairGap * 2 - g3MidGroupGap) / 4);
       const g3Positions = [
-        sireMidY - (g3BoxH + g3PairGap / 2),
-        sireMidY + g3PairGap / 2,
-        damMidY - (g3BoxH + g3PairGap / 2),
-        damMidY + g3PairGap / 2
+        topY,
+        topY + (g3BoxH + g3PairGap),
+        topY + (g3BoxH + g3PairGap) * 2 - g3PairGap + g3MidGroupGap,
+        topY + (g3BoxH + g3PairGap) * 2 - g3PairGap + g3MidGroupGap + (g3BoxH + g3PairGap)
       ];
       const g3Centers = {};
       g3Items.forEach((item, idx) => {
@@ -2259,17 +2490,16 @@
         drawRedConnectorLine(ctx, col2X + colW, item.parentSlot === 'sire' ? sireMidY : damMidY, col3X, midY);
       });
 
-      // Col 4: Gen 4 (two equal-sized boxes branching cleanly from each grandparent)
-      const g4PairGap = 8;
+      // Col 4: Gen 4 aligned from the same top line with equal spacing
+      const g4Gap = 8;
+      const g4BoxH = Math.floor((bodyH - g4Gap * 7) / 8);
       g3Items.forEach((g3Item, g3Idx) => {
-        const parentTop = g3Positions[g3Idx];
         const parentMid = g3Centers[g3Item.key];
-        const g4BoxH = Math.floor((g3BoxH - g4PairGap) / 2);
         const childIndices = [g3Idx * 2, g3Idx * 2 + 1];
 
-        childIndices.forEach((childIdx, subIdx) => {
+        childIndices.forEach((childIdx) => {
           const item = g4Items[childIdx];
-          const y = subIdx === 0 ? parentTop : (parentTop + g4BoxH + g4PairGap);
+          const y = topY + childIdx * (g4BoxH + g4Gap);
           const parts = splitRingAndDetails(getAncestorEntryByKey(p, item.key).info);
           drawPedigreeBoxOnCanvas(ctx, col4X, y, colW, g4BoxH, parts.ringTitle, parts.detailsBody, item.mark, item.color);
           const midY = y + g4BoxH / 2;
@@ -2362,7 +2592,7 @@
 
       const dataUrl = buildPedigreeTreeImageDataUrl(pairBirdRecord, {
         ringOverride: pair ? (buildFullRingDisplay(pair).combined || `${pair.cock} × ${pair.hen}`) : undefined,
-        rightTitle: pair?.date ? `Pairing: ${pair.date}` : 'LOFT MOHAMED EL KERDAWY'
+        rightTitle: pair?.date ? `Pairing: ${pair.date}` : 'LOFT MAHMOUD AWAD'
       });
       const modal = document.getElementById('pedigreeImageViewerModal');
       const imgEl = document.getElementById('pedigreeGeneratedImageEl');
@@ -2386,7 +2616,7 @@
         window.print();
         return;
       }
-      win.document.write(`<!DOCTYPE html><html><head><title>Pedigree - Loft Mohamed El Kerdawy</title><style>@page{size:20cm 30cm;margin:0}body{margin:0;padding:0;width:20cm;height:30cm;background:#fff;display:flex;justify-content:center;align-items:center}img{width:20cm;height:30cm;object-fit:contain;display:block}</style></head><body><img src="${imgEl.src}" onload="window.print();"/></body></html>`);
+      win.document.write(`<!DOCTYPE html><html><head><title>Pedigree - Loft Mahmoud Awad</title><style>@page{size:20cm 30cm;margin:0}body{margin:0;padding:0;width:20cm;height:30cm;background:#fff;display:flex;justify-content:center;align-items:center}img{width:20cm;height:30cm;object-fit:contain;display:block}</style></head><body><img src="${imgEl.src}" onload="window.print();"/></body></html>`);
       win.document.close();
     }
 
@@ -2773,7 +3003,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'loft-mohamed-el-kerdawy-backup.json';
+        a.download = 'loft-mahmoud-awad-backup.json';
         document.body.appendChild(a);
         a.click();
         a.remove();
